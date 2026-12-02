@@ -1,0 +1,41 @@
+{
+ "_leia_me": "Regras de vagas do Brasileirão 2027 (valem para Libertadores/Sul-Americana 2028). Todos os valores marcados com 'confirmar' devem ser conferidos no regulamento oficial da CBF e da CONMEBOL de 2027.",
+ "temporada": 2027,
+ "libertadores": {
+  "grupos_tabela": 4,
+  "preliminar_tabela": 2,
+  "_confirmar": "Pendência 1: vagas-base pela tabela (hoje 4 na fase de grupos + 2 na preliminar)."
+ },
+ "sulamericana": {
+  "vagas_tabela": 6,
+  "_confirmar": "Pendência 5: quantas vagas e onde começam (hoje: as 6 posições seguintes à última vaga da Libertadores)."
+ },
+ "rebaixamento": {"inicio": 17, "fim": 20},
+ "rebaixado_perde_vaga": true,
+ "_confirmar_rebaixado": "Pendência 3: se o rebaixamento anula também as rotas continentais (padrão: sim).",
+ "rotas": [
+  {"id": "lib_campeao", "competicao": "libertadores", "posicao": "campeao", "fase": "grupos", "ativa": true,
+   "rotulo": "título da Libertadores", "_confirmar": "Vaga extra ao Brasil quando o campeão é brasileiro."},
+  {"id": "cdb_campeao", "competicao": "copa_do_brasil", "posicao": "campeao", "fase": "grupos", "ativa": true,
+   "rotulo": "via Copa do Brasil", "_confirmar": "Pendência 1: quantas vagas a Copa do Brasil dá."},
+  {"id": "cdb_vice", "competicao": "copa_do_brasil", "posicao": "vice", "fase": "preliminar", "ativa": true,
+   "rotulo": "via Copa do Brasil (vice)", "herda_grupos_de": "cdb_campeao", "herda_ativo": false,
+   "_confirmar": "Pendência 2: se o vice herda a vaga direta (grupos) quando o campeão já está no G4. Ligue 'herda_ativo' se o regulamento confirmar."},
+  {"id": "sula_campeao", "competicao": "sulamericana", "posicao": "campeao", "fase": "grupos", "ativa": false,
+   "rotulo": "título da Sul-Americana", "_confirmar": "Pendência 4: se o campeão da Sul-Americana entra como rota (desligada por padrão)."}
+ ],
+ "copa_do_brasil": {
+  "fase_entrada_serie_a": 5,
+  "_confirmar": "Pendência 6: fase em que os 20 clubes da Série A entram na Copa do Brasil."
+ },
+ "rotulos_zona": {
+  "lib_grupos": "Libertadores — fase de grupos",
+  "lib_preliminar": "Libertadores — fase preliminar",
+  "sula": "Sul-Americana",
+  "rebaixamento": "Rebaixamento"
+ },
+ "rotulos_origem": {
+  "tabela": "pela tabela",
+  "herdada": "vaga herdada"
+ }
+}

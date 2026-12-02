@@ -1,0 +1,48 @@
+{
+ "_leia_me": "Limites e tempos de cache dos provedores. Ajuste 'limite_execucao' conforme o seu plano (gratuito: 100/dia; Pro: 7.500/dia).",
+ "api_football": {
+  "base_url": "https://v3.football.api-sports.io",
+  "liga_serie_a": 71,
+  "ligas_externas": {
+   "libertadores": 13,
+   "sulamericana": 11,
+   "copa_do_brasil": 73
+  },
+  "limite_execucao": 90,
+  "ttl_horas": {
+   "lista_partidas_dia_de_jogo": 0.4,
+   "lista_partidas_normal": 6,
+   "times": 168,
+   "ranking_jogadores": 12,
+   "lesionados": 12,
+   "transferencias": 168,
+   "forma_externa": 24,
+   "competicoes_externas": 12,
+   "classificacao_oficial": 24,
+   "confronto_direto": 72
+  },
+  "usar_endpoints_individuais": false,
+  "buscar_transferencias": true,
+  "buscar_confronto_direto": true,
+  "intervalo_seg": 2.1,
+  "_leia_me": "TTLs pensados para caber no plano gratuito (100/dia e 30/min). No plano Pro, pode reduzir forma_externa e ranking_jogadores para 6h."
+ },
+ "football_data": {
+  "base_url": "https://api.football-data.org/v4",
+  "competicao": "BSA",
+  "intervalo_seg": 6.5,
+  "limite_execucao": 60,
+  "codigos_externos": {
+   "libertadores": "CLI"
+  }
+ },
+ "historico": {
+  "inicio": 2006,
+  "temporada_atipica": 2020
+ },
+ "elo_externo": {
+  "libertadores": 1650,
+  "sulamericana": 1550,
+  "copa_do_brasil": 1450
+ }
+}

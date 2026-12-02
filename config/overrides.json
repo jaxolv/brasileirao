@@ -1,0 +1,13 @@
+{
+ "_leia_me": "Ajustes manuais. Chaves que começam com '_' são comentários e são ignoradas. Os ids de partida e de clube estão em data/partidas.json e data/times.json.",
+ "partidas": {
+  "_exemplo_123456": {"mando": "portoes_fechados", "_opcoes_mando": "normal | portoes_fechados | neutro | torcida_unica"},
+  "_exemplo_654321": {"nova_data": "2027-05-10T19:00:00-03:00", "status": "agendado"}
+ },
+ "desfalques": [
+  {"_exemplo": true, "time_id": 0, "jogador": "Nome do jogador", "jogador_id": null, "motivo": "lesão informada pelo clube", "ate": "2027-06-01"}
+ ],
+ "competicoes_externas": {
+  "_leia_me": "Use quando a API não trouxer o chaveamento. Exemplo de Copa do Brasil definida: {\"status\": \"definido\", \"campeao\": 127, \"vice\": \"BR:Clube da Série B\"}. Exemplo indefinido: {\"status\": \"indefinido\", \"participantes\": [{\"id\": 127, \"nome\": \"Clube\", \"tipo\": \"serie_a\"}, {\"id\": 9001, \"nome\": \"Rival\", \"tipo\": \"ext\", \"elo\": 1650}], \"chaveamento\": [[127, 9001]], \"ida_e_volta\": true, \"final_jogo_unico\": true}"
+ }
+}

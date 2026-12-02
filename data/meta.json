@@ -1,0 +1,37 @@
+{
+ "temporada": 2027,
+ "provedor": "demo",
+ "modo": "demo",
+ "atualizado_em": "02/12/2026 16:24",
+ "atualizado_em_iso": "2026-12-02T19:24:05Z",
+ "agora_referencia": "2027-07-18T20:15:00Z",
+ "agora_referencia_br": "18/07/2027 17:15",
+ "rodada_atual": 25,
+ "proxima_rodada": 25,
+ "total_rodadas": 38,
+ "requisicoes_usadas": 0,
+ "requisicoes_por_endpoint": {},
+ "plano": "demo",
+ "uso_api_hoje": 0,
+ "limite_api_dia": null,
+ "capacidades": {
+  "estatisticas": true,
+  "eventos": true,
+  "escalacoes": true,
+  "cartoes": true,
+  "forma_externa": true,
+  "desfalques": true,
+  "transferencias": true,
+  "competicoes_externas": true,
+  "historico": true,
+  "confronto_direto": true
+ },
+ "avisos": [
+  "MODO DEMO: clubes, jogadores e resultados são fictícios."
+ ],
+ "validacao_classificacao": {
+  "status": "sem tabela oficial para comparar"
+ },
+ "versao_modelo": "9ed3881c607c",
+ "duracao_seg": 6.8
+}

@@ -1,12 +1,14 @@
 # Painel do Brasileirão Série A 2027
 
-Site estático e interativo (GitHub Pages) com **6 abas** — Tabela, Confrontos, Histórico de posição, Palpites, Recortes e Previsão estatística — alimentado por arquivos JSON que um único comando gera a partir de uma API oficial de futebol.
+Site estático e interativo (GitHub Pages) com **5 abas** — Tabela (com recortes), Confrontos, Histórico de posição, Palpites e Previsão estatística — alimentado por arquivos JSON que um único comando gera a partir de uma API oficial de futebol.
 
 - `python rodar_api.py` consulta a API, calcula tudo e grava `data/*.json`.
 - `index.html` lê esses JSON. O navegador **nunca** chama a API (a chave fica protegida e não há problema de CORS).
 - Uma GitHub Action roda o script sozinha (a cada 30 min em dias de jogo, 1x por dia nos demais) e publica os dados.
 
 > As previsões são estimativas probabilísticas, não garantias, e não constituem recomendação de apostas.
+
+**Primeira vez aqui?** Vá direto para a seção [2. Primeiro uso](#2-primeiro-uso-passo-a-passo). Em 5 minutos, sem chave de API, você vê o painel funcionando com dados fictícios.
 
 ---
 
@@ -39,28 +41,64 @@ index.html                # o site inteiro (HTML + CSS + JS puro, sem build)
 .github/workflows/atualizar.yml
 ```
 
-## 2. Passo a passo
+## 2. Primeiro uso (passo a passo)
 
-### 2.1 Testar agora, sem chave (modo demo)
+### 2.1 O que você precisa ter instalado
+
+| Item | Para quê | Como conferir |
+|---|---|---|
+| **Python 3.10 ou mais novo** (a Action usa o 3.12) | rodar o script e o servidor local | `python --version` (no Windows também funciona `py --version`) |
+| **Git** | enviar o projeto para o GitHub | `git --version` |
+| Node.js (opcional) | só para os 3 testes de paridade Python × JavaScript; sem ele, esses testes são pulados | `node --version` |
+| Navegador atual (Chrome, Edge, Firefox, Safari) | abrir o painel | — |
+
+> No Windows, se `python` abrir a Microsoft Store, instale o Python pelo site **python.org** e marque *Add python.exe to PATH* na instalação.
+
+### 2.2 Testar agora, sem chave (modo demo)
+
+Abra o terminal **na pasta do projeto** (a que tem o `index.html`).
+
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv                 # opcional, mas recomendado: ambiente isolado
+.\.venv\Scripts\Activate.ps1         # ativa o ambiente (se der erro de política: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned)
+pip install -r requirements.txt
+python rodar_api.py --demo           # temporada fictícia: clubes, brasões e resultados inventados
+python -m http.server 8000           # deixe este terminal aberto
+```
+
+**macOS / Linux:**
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python rodar_api.py --demo
+python -m http.server 8000
+```
+
+Abra **http://localhost:8000** no navegador. O cabeçalho mostra o selo amarelo **"DADOS FICTÍCIOS (modo demo)"**. Para desligar o servidor, volte ao terminal e aperte `Ctrl+C`.
+
+> **Por que precisa do `http.server`?** O navegador bloqueia a leitura dos JSON quando o `index.html` é aberto com dois cliques (endereço `file://`). Nesse caso, o painel mostra "Não foi possível carregar os dados".
+
+**Quer mandar o painel para alguém sem servidor?** Rode `python gerar_preview.py`. O comando cria `preview.html`, um arquivo único com os dados embutidos que abre com dois cliques. Ele não vai para o GitHub (está no `.gitignore`) e precisa ser gerado de novo sempre que os dados mudarem.
+
+### 2.3 Conferir que está tudo certo
 
 ```bash
-pip install -r requirements.txt
-python rodar_api.py --demo          # temporada fictícia: clubes, brasões e resultados inventados
-python -m http.server 8000          # o navegador não lê JSON aberto direto do disco
+python -m pytest -q tests
 ```
-Abra **http://localhost:8000**. O cabeçalho mostra o selo "DADOS FICTÍCIOS".
+O esperado é que todos passem. Sem Node.js instalado, o resultado é `39 passed, 3 skipped`: os 3 testes pulados são os de paridade com o JavaScript.
 
-Quer mandar o painel para alguém sem servidor? `python gerar_preview.py` cria `preview.html` (um arquivo só, abre com dois cliques).
-
-### 2.2 Obter a chave da API
+### 2.4 Obter a chave da API
 
 1. Crie a conta em **https://dashboard.api-football.com** (plano gratuito: 100 requisições/dia e 30/min; Pro: US$ 19/mês, 7.500/dia).
 2. Copie a chave em *Account → My Access*.
-3. Copie `.env.example` para `.env` e cole: `API_FOOTBALL_KEY=sua_chave`.
+3. Copie `.env.example` para `.env` e cole a chave em `API_FOOTBALL_KEY=sua_chave`.
+   - Windows (PowerShell): `Copy-Item .env.example .env` e depois `notepad .env`.
+   - macOS / Linux: `cp .env.example .env`.
 
-> **Valide a temporada no seu plano antes de tudo.** Não foi possível testar com a sua chave daqui. O primeiro comando já faz essa checagem (`/status` e `/leagues?id=71&season=…`) e avisa com clareza se a temporada não estiver liberada. Segundo a própria API-Football, a diferença entre planos é o volume e o alcance histórico: o gratuito cobre só temporadas recentes, então a régua histórica de 2006 em diante provavelmente vai exigir o plano Pro (ou fica com menos temporadas, com aviso na tela).
+> **Valide a temporada no seu plano antes de tudo.** O primeiro comando já faz essa checagem (`/status` e `/leagues?id=71&season=…`) e avisa com clareza se a temporada não estiver liberada. Segundo a própria API-Football, a diferença entre planos é o volume e o alcance histórico. O gratuito cobre só temporadas recentes, então a régua histórica de 2006 em diante provavelmente vai exigir o plano Pro (sem ele, a régua usa menos temporadas e a tela avisa).
 
-### 2.3 Rodar com dados reais
+### 2.5 Rodar com dados reais
 
 ```bash
 python rodar_api.py --temporada 2026   # temporada real anterior: teste o site enquanto 2027 não começa
@@ -68,15 +106,25 @@ python rodar_api.py                    # temporada 2027 (padrão)
 python backtest.py                     # calibra o modelo nas temporadas passadas (rode de vez em quando)
 ```
 
-Opções: `--provedor football_data` (alternativa gratuita, precisa de `FOOTBALL_DATA_KEY`), `--forcar` (ignora o cache), `--reconstruir` (recalcula rodadas passadas, rotulado como retrospectivo), `--simulacoes N`.
+Opções: `--provedor football_data` (alternativa gratuita, precisa de `FOOTBALL_DATA_KEY`), `--forcar` (ignora o cache), `--reconstruir` (recalcula rodadas passadas, rotulado como retrospectivo), `--simulacoes N`, `--verbose` (log detalhado).
 
-### 2.4 Publicar no GitHub Pages
+A **primeira execução com dados reais demora mais e consome mais requisições**, porque baixa o histórico. As seguintes usam o cache (`cache/`) e buscam só o que mudou.
 
-1. Crie um repositório e envie esta pasta (o `.gitignore` já impede que `.env` e `cache/` subam).
+### 2.6 Publicar no GitHub Pages
+
+1. Crie um repositório vazio no GitHub e envie esta pasta. O `.gitignore` já impede que `.env`, `cache/` e `preview.html` subam.
+   ```bash
+   git add .
+   git commit -m "Painel do Brasileirão"
+   git branch -M main
+   git remote add origin https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
+   git push -u origin main
+   ```
+   Antes do commit, confira com `git status` que o `.env` **não** aparece na lista.
 2. **Settings → Pages → Build and deployment**: *Deploy from a branch*, branch `main`, pasta `/ (root)`.
-3. O endereço aparece na mesma tela (algo como `https://seu-usuario.github.io/seu-repositorio/`).
+3. O endereço aparece na mesma tela (algo como `https://seu-usuario.github.io/seu-repositorio/`). A primeira publicação leva de 1 a 2 minutos.
 
-### 2.5 Automação (GitHub Actions)
+### 2.7 Automação (GitHub Actions)
 
 1. **Settings → Secrets and variables → Actions → New repository secret**: nome `API_FOOTBALL_KEY`, valor = sua chave. (Se usar a alternativa: `FOOTBALL_DATA_KEY`.)
 2. Opcional, em *Variables*: `PROVEDOR` (`api_football` ou `football_data`) e `TEMPORADA` (`2027`).
@@ -85,7 +133,32 @@ Opções: `--provedor football_data` (alternativa gratuita, precisa de `FOOTBALL
 
 O cache das respostas da API é guardado entre execuções (`actions/cache`), por isso cada rodada da Action busca só o que mudou.
 
-## 3. Fontes de dados e orçamento de requisições
+### 2.8 Depois de configurado: o que fazer de vez em quando
+
+- **Nada, no dia a dia**: a Action atualiza os dados e o site sozinha.
+- **Uma vez por mês (ou quando mudar algo no modelo)**: `python backtest.py`, para recalibrar os pesos, e depois um commit do `config/modelo.json`.
+- **Quando a API não souber de algo** (portões fechados, jogo adiado, lesão não informada, chaveamento de copa): edite `config/overrides.json` (seção 8).
+- **Quando sair o regulamento de 2027**: revise `config/vagas.json` (seção 6, "Pendências").
+
+## 3. Guia rápido do painel
+
+| Aba | O que mostra | Como usar |
+|---|---|---|
+| **1. Tabela** | Classificação com zonas (Libertadores, Sul-Americana, rebaixamento), últimos 5 jogos e variação de posição. Embaixo, estatísticas: artilheiros, assistências, cartões e posse. | **Ver tabela**: "Atual" ou "Após rodada N" (como a tabela estava ao fim daquela rodada). **Recorte**: Geral, 1º turno, 2º turno, Mandante (só jogos em casa) ou Visitante (só jogos fora). Os recortes podem ser combinados com a rodada. O ⓘ de cada linha explica o critério que decidiu a posição. |
+| **2. Confrontos** | Os 20 clubes em **duas prateleiras de 10** (1º ao 10º e 11º ao 20º), na ordem atual da tabela, com posição, pontos e uma faixa no topo na cor da zona. | Clique num brasão para ver os jogos, os próximos jogos, a forma e os desfalques do clube. Clique num segundo brasão para ver o confronto direto. Os placares contra o clube selecionado aparecem nos brasões (C = em casa, F = fora). No celular, cada prateleira rola para o lado. |
+| **3. Histórico de posição** | Gráfico da posição de cada clube rodada a rodada (ou por data). | **Todos os clubes começam destacados**, cada um com sua cor: clique nos clubes para tirar ou recolocar o destaque. "Destacar todos" e "Limpar destaques" fazem isso de uma vez. À direita do gráfico ficam **sempre os 20 clubes na posição atual**; os não destacados aparecem em cinza. |
+| **4. Palpites** | Seus palpites rodada a rodada e a tabela projetada com eles. | Os palpites ficam salvos só no seu navegador. Exporte em PNG ou PDF para compartilhar. |
+| **5. Previsão estatística** | Próximos jogos, Temporada (Monte Carlo), Cenários "E se…", Evolução, Histórico de previsões, Régua histórica e Qualidade do modelo. | Passe o mouse (ou toque) nos **ⓘ** para ver como cada número é calculado. No fim da aba, o rodapé **"Como os cálculos são feitos"** traz o método completo, com as seções da visão atual já abertas. |
+
+## 4. Mudanças recentes (02/12/2026)
+
+- **Aba "Recortes" incorporada à aba 1.** Os recortes (Geral, 1º turno, 2º turno, Mandante, Visitante) viraram um seletor ao lado de "Ver tabela" e podem ser combinados com a rodada. As abas foram renumeradas: são 5, e a Previsão estatística passou a ser a aba 5. Links antigos com `#recortes` abrem a aba 1.
+- **"Ver tabela" com textos mais curtos:** "Atual" (antes "Atual (todos os jogos encerrados)") e "Após rodada N" (antes "Como estava após a rodada N").
+- **Histórico de posição:** todos os clubes vêm destacados por padrão, com paleta de 20 cores, e o usuário desmarca os que não quer ver. Novo botão "Destacar todos". Rótulos com escudo e posição atual de todos os clubes à direita do gráfico (antes, só os destacados).
+- **Confrontos:** brasões organizados em duas prateleiras de 10, na ordem da tabela, com posição, pontos e faixa da zona em cada cartão.
+- **Previsão estatística:** tooltips ⓘ explicando os cálculos (probabilidades, gols esperados, placar mais provável, confiança, retrospecto, explicação por fator, colunas da simulação, mapa de posições, pesos, métricas de acerto, calibração, régua e backtest) e rodapé "Como os cálculos são feitos", com os valores atuais do modelo.
+
+## 5. Fontes de dados e orçamento de requisições
 
 **SofaScore e Flashscore não são usados**: não têm API pública oficial, os endpoints mudam sem aviso, têm bloqueio anti-bot e raspar costuma violar os termos de uso.
 
@@ -102,9 +175,9 @@ O cache das respostas da API é guardado entre execuções (`actions/cache`), po
 
 Estimativa num dia de jogo com os tempos de cache padrão: ~65 a 75 chamadas (lista de partidas a cada execução, detalhes dos jogos encerrados, forma externa 1x/dia, rankings e copas 2x/dia). Cabe no plano gratuito com folga pequena; no primeiro dia, o download do histórico consome mais. Cada execução imprime no log e grava em `meta.json` quantas chamadas fez e em quais endpoints. Os limites ficam em `config/provedor.json` (`limite_execucao`, `ttl_horas`, `intervalo_seg`).
 
-## 4. Regras da tabela e das vagas
+## 6. Regras da tabela e das vagas
 
-**Desempate** (implementado uma vez em `classificacao.py` e espelhado no site; o teste `test_paridade_js.py` garante o mesmo resultado): pontos → vitórias → saldo → gols marcados → confronto direto (**só com exatamente dois clubes empatados** nos critérios anteriores) → menos vermelhos → menos amarelos → sorteio (ordem alfabética provisória com o selo "empate total — sorteio CBF"). O ⓘ de cada linha explica o critério que decidiu a posição.
+**Desempate** (implementado uma vez em `classificacao.py` e espelhado no site; o teste `test_paridade_js.py` garante o mesmo resultado): pontos → vitórias → saldo → gols marcados → confronto direto (**só com exatamente dois clubes empatados** nos critérios anteriores) → menos vermelhos → menos amarelos → sorteio (ordem alfabética provisória com o selo "empate total — sorteio CBF"). O ⓘ de cada linha explica o critério que decidiu a posição. Nos recortes da aba 1 valem os mesmos critérios, com o confronto direto considerando só os jogos do recorte; as zonas só aparecem na visão Geral.
 
 **Motor de vagas** (`vagas.py` + versão JS): cada rota externa ativa (campeão da Libertadores, campeão e vice da Copa do Brasil, campeão da Sul-Americana) abre uma vaga a mais; donos rebaixados perdem a vaga; um clube com duas rotas ocupa uma só; as vagas que sobram descem pela tabela ("vaga herdada"). Rotas ainda indefinidas deixam a borda tracejada e o selo "pode mudar".
 
@@ -121,9 +194,9 @@ Ficaram configuráveis em `config/vagas.json`, sem decisão no código:
 
 Regra de suspensão usada (`desfalques.py`): 3º amarelo acumulado = 1 jogo; vermelho = pelo menos 1 jogo (penas maiores do STJD não vêm da API — use `overrides.json`); amarelos do jogo da expulsão não acumulam. Confirme no regulamento.
 
-## 5. Modelo de previsão (aba 6)
+## 7. Modelo de previsão (aba 5)
 
-`log λ = μ + Σ peso × contribuição do fator`, com placares por Poisson e correção de Dixon-Coles. Cada fator tem peso e liga/desliga em `config/modelo.json` e nos sliders do site:
+`log λ = μ + Σ peso × contribuição do fator`, com placares por Poisson e correção de Dixon-Coles. Cada fator tem peso e liga/desliga em `config/modelo.json` e nos sliders do site. No próprio site, os ⓘ e o rodapé "Como os cálculos são feitos" explicam essas contas em linguagem simples, com os valores do modelo em uso.
 
 | Fator | O que mede | Validado no backtest? |
 |---|---|---|
@@ -135,6 +208,8 @@ Regra de suspensão usada (`desfalques.py`): 3º amarelo acumulado = 1 jogo; ver
 | Últimos anos (prior) | 3 temporadas anteriores, peso decrescente, regressão à média | sim |
 | Retrospecto do confronto | últimos 10 jogos entre os clubes, fraco e com encolhimento forte | sim |
 
+**Confiança da previsão** (selo em cada jogo): alta com 10+ jogos dos dois clubes no campeonato e fonte completa; média com 4 a 9 jogos ou fonte sem estatísticas, desfalques ou forma externa; baixa com menos de 4 jogos.
+
 **Simulação**: 10.000 temporadas (servidor em Python a cada execução; navegador em Web Worker ao mexer nos cenários), com desempate completo e motor de vagas em cada simulação, sorteando também os mata-matas das copas ainda indefinidas. O site mostra o erro de Monte Carlo (≈ ±1 p.p. perto de 50% com 10.000 simulações, no intervalo de 95%) e quanto da chance de Libertadores depende das copas.
 
 **Régua histórica e combinação**: `P_hist` vem de uma regressão logística regularizada com 6 variáveis (posição, aproveitamento, distância para o 1º, 4º e 16º escalada pelos jogos restantes, fração jogada), com intervalo de 95% e o número de temporadas. `P_final` combina simulação e régua por empilhamento (pesos aprendidos no `backtest.py`); até o primeiro backtest, usa só a simulação.
@@ -143,23 +218,23 @@ Regra de suspensão usada (`desfalques.py`): 3º amarelo acumulado = 1 jogo; ver
 
 **Calibração**: `python backtest.py` faz walk-forward nas últimas 8 temporadas, testa encolhimento e mistura com o Elo, ajusta os pesos validáveis, aprende o empilhamento e grava uma nova versão em `modelo.json` (use `--sem-ajuste` para só medir). No modo demo, o modelo empata com a base "só Elo" (o mundo fictício é gerado com uma força única por clube); com dados reais, rode o backtest para saber como ele se sai.
 
-## 6. Ajustes manuais (`config/overrides.json`)
+## 8. Ajustes manuais (`config/overrides.json`)
 
 - `partidas.<id>.mando`: `portoes_fechados`, `neutro` ou `torcida_unica` (muda o fator casa).
 - `partidas.<id>.nova_data` / `status`: jogo adiado com nova data.
 - `desfalques`: jogadores fora que a API não conhece (`time_id`, `jogador`, `motivo`, `ate`).
 - `competicoes_externas`: chaveamento ou campeão quando a API não traz (exemplos no próprio arquivo).
 
-## 7. Testes
+## 9. Testes
 
 ```bash
 python -m pytest -q tests
 ```
-Cobrem: os 7 critérios de desempate (incluindo confronto direto ignorado com três clubes e recortes), os casos obrigatórios do motor de vagas e propriedades aleatórias, **paridade Python × JavaScript** (classificação, vagas e simulação), suspensões, modelo, congelamento das previsões, normalização dos provedores com respostas simuladas e o pipeline demo completo.
+Cobrem: os 7 critérios de desempate (incluindo confronto direto ignorado com três clubes e recortes), os casos obrigatórios do motor de vagas e propriedades aleatórias, **paridade Python × JavaScript** (classificação, vagas e simulação), suspensões, modelo, congelamento das previsões, normalização dos provedores com respostas simuladas e o pipeline demo completo. Os testes de paridade precisam do Node.js; sem ele, são pulados (aparecem como `skipped`).
 
-## 8. O que ficou de fora ou degradado (limitações da fonte de dados)
+## 10. O que ficou de fora ou degradado (limitações da fonte de dados)
 
-- **Temporada 2027 e histórico não validados com a sua chave** (sem acesso daqui): o script checa na primeira execução.
+- **Temporada 2027 e histórico ainda não validados com a chave real**: o script checa na primeira execução.
 - **football-data.org**: sem cartões, estatísticas, escalações, lesionados e transferências; o desempate por cartões fica sem efeito e as telas mostram aviso. Copa do Brasil e Sul-Americana só via `overrides.json`.
 - **Viagens** no fator de cansaço usam "jogos fora nos últimos 14 dias" como aproximação (a API não dá distâncias).
 - **Cansaço** só é aplicado aos jogos dos próximos 10 dias (o calendário das outras copas mais à frente não é conhecido).
@@ -170,14 +245,16 @@ Cobrem: os 7 critérios de desempate (incluindo confronto direto ignorado com tr
 - **Endpoint `teams/statistics`**: não é chamado; tudo o que ele traria é calculado das partidas (economiza 20 chamadas por execução).
 - **Exportação PNG/PDF** precisa de internet na primeira visita (html2canvas e jsPDF vêm do cdnjs); depois fica no cache do navegador.
 
-## 9. Problemas comuns
+## 11. Problemas comuns
 
 | Sintoma | Causa provável |
 |---|---|
 | Site mostra "Não foi possível carregar os dados" | arquivo aberto direto do disco (use `python -m http.server`) ou `data/` não gerado |
+| `python` abre a Microsoft Store (Windows) | Python não instalado ou fora do PATH: instale pelo python.org marcando *Add python.exe to PATH* |
+| Erro ao ativar o `.venv` no PowerShell | política de execução: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
+| Porta 8000 ocupada | use outra: `python -m http.server 8080` e abra `http://localhost:8080` |
+| Painel não mostra as mudanças mais recentes | cache do navegador: recarregue com `Ctrl+F5` (no Mac, `Cmd+Shift+R`) |
 | `Acesso negado (401/403)` | chave errada ou ausente no `.env` / Secret |
 | "Temporada … não está disponível no seu plano" | plano sem acesso à temporada: teste `--temporada 2026` ou `--demo`, ou mude de plano |
 | "Cota da API esgotada" | limite diário atingido; os dados anteriores são mantidos e a próxima execução continua de onde parou |
 | Action falha no `git push` | falta *Read and write permissions* em Settings → Actions |
-#   b r a s i l e i r a o  
- 

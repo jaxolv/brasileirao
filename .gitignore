@@ -1,0 +1,9 @@
+# segredos
+.env
+# cache das respostas da API (persistido na Action pelo actions/cache)
+cache/
+# arquivos gerados localmente
+preview.html
+__pycache__/
+*.pyc
+.pytest_cache/

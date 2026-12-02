@@ -1,0 +1,77 @@
+name: Atualizar dados do painel
+
+on:
+  schedule:
+    # Horários em UTC (Brasília = UTC-3).
+    # A cada 30 min nos dias e horários típicos de jogo: quarta, quinta, sábado e domingo, das 14h às 01h59 (Brasília).
+    - cron: "*/30 17-23 * * 3,4,6,0"
+    - cron: "*/30 0-4 * * 4,5,0,1"
+    # Uma vez por dia nos demais dias (08h05 de Brasília).
+    - cron: "5 11 * * 1,2,5"
+  workflow_dispatch:
+    inputs:
+      reconstruir:
+        description: "Recalcular rodadas passadas (rotulado como retrospectivo)"
+        type: boolean
+        default: false
+
+# só uma atualização por vez: evita dois commits disputando os mesmos arquivos
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      # O cache de respostas da API sobrevive entre execuções: é o que mantém
+      # a atualização incremental e dentro da cota diária.
+      - name: Restaurar cache da API
+        uses: actions/cache@v4
+        with:
+          path: cache
+          key: api-cache-${{ github.run_id }}
+          restore-keys: api-cache-
+
+      - name: Testes
+        run: python -m pytest -q tests -k "not pipeline_demo"
+
+      - name: Atualizar dados
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
+          PROVEDOR: ${{ vars.PROVEDOR || 'api_football' }}
+          TEMPORADA: ${{ vars.TEMPORADA || '2027' }}
+        run: |
+          if [ "${{ inputs.reconstruir }}" = "true" ]; then
+            python rodar_api.py --reconstruir
+          else
+            python rodar_api.py
+          fi
+
+      - name: Publicar dados alterados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+          else
+            git commit -m "chore(data): atualiza dados $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git pull --rebase --autostash
+            git push
+          fi
