@@ -1450,7 +1450,7 @@ var Core = (function () {
   // exporta para os outros blocos do mesmo script
   window.__APP__ = {
     ARQUIVOS: ARQUIVOS, ZONA_ROTULO: ZONA_ROTULO, ZONA_COR: ZONA_COR, SERIES: SERIES, D: D, E: E,
-    el: el, anexar: anexar, sv: sv, limpar: limpar, css: css, anunciar: anunciar, debounce: debounce,
+    el: el, anexar: anexar, sv: sv, limpar: limpar, esvaziar: esvaziar, css: css, anunciar: anunciar, debounce: debounce,
     pct: pct, num: num, sinal: sinal, time: time, nome: nome, escudo: escudo, clubeRotulo: clubeRotulo,
     resultadoDe: resultadoDe, placarTexto: placarTexto, STATUS_ROTULO: STATUS_ROTULO, Selecao: Selecao, PALETA_20: PALETA_20,
     carregarJSON: carregarJSON, carregarGrupo: carregarGrupo, carregarPrevisao: carregarPrevisao,
@@ -1470,7 +1470,7 @@ var Core = (function () {
 /* ---------- 5. Gráficos SVG + abas 1 a 4 ---------- */
 (function () {
   'use strict';
-  var A = window.__APP__, D = A.D, E = A.E, el = A.el, sv = A.sv, limpar = A.limpar, anexar = A.anexar;
+  var A = window.__APP__, D = A.D, E = A.E, el = A.el, sv = A.sv, limpar = A.limpar, esvaziar = A.esvaziar, anexar = A.anexar;
 
   /* ===== Gráfico de linhas genérico (crosshair + tooltip + teclado) ===== */
   function graficoLinhas(op) {
