@@ -1,0 +1,88 @@
+{
+ "temporada": 2026,
+ "provedor": "football_data",
+ "modo": "real",
+ "status_temporada": "encerrada",
+ "tabela_provisoria": false,
+ "inicio_previsto": null,
+ "atualizado_em": "03/12/2026 11:47",
+ "atualizado_em_iso": "2026-12-03T14:47:29Z",
+ "agora_referencia": "2026-12-03T14:44:31Z",
+ "agora_referencia_br": "03/12/2026 11:44",
+ "rodada_atual": 38,
+ "proxima_rodada": null,
+ "total_rodadas": 38,
+ "requisicoes_usadas": 17,
+ "requisicoes_por_endpoint": {
+  "competitions/BSA/matches": 17
+ },
+ "plano": "football-data.org",
+ "uso_api_hoje": null,
+ "limite_api_dia": null,
+ "capacidades": {
+  "estatisticas": false,
+  "eventos": false,
+  "escalacoes": false,
+  "cartoes": false,
+  "forma_externa": true,
+  "desfalques": false,
+  "transferencias": false,
+  "competicoes_externas": true,
+  "historico": true,
+  "confronto_direto": false
+ },
+ "avisos": [
+  "Fonte football-data.org: sem cartões, estatísticas, escalações e desfalques; telas que dependem disso mostram aviso.",
+  "football-data.org só cobre algumas competições: a forma externa pode não incluir Copa do Brasil, Sul-Americana e estaduais.",
+  "Copa do Brasil e Sul-Americana não existem no football-data.org: preencha os cenários em config/overrides.json.",
+  "Temporada 2006 indisponível no football-data.org: HTTP 404 em competitions/BSA/matches: {\"message\":\"The resource you are looking for does not exist.\",\"error\":404}",
+  "Temporada 2007 indisponível no football-data.org: HTTP 404 em competitions/BSA/matches: {\"message\":\"The resource you are looking for does not exist.\",\"error\":404}",
+  "Temporada 2008 indisponível no football-data.org: HTTP 404 em competitions/BSA/matches: {\"message\":\"The resource you are looking for does not exist.\",\"error\":404}",
+  "Temporada 2009 indisponível no football-data.org: HTTP 404 em competitions/BSA/matches: {\"message\":\"The resource you are looking for does not exist.\",\"error\":404}",
+  "Temporada 2010 indisponível no football-data.org: HTTP 404 em competitions/BSA/matches: {\"message\":\"The resource you are looking for does not exist.\",\"error\":404}",
+  "Temporada 2011 indisponível no football-data.org: HTTP 404 em competitions/BSA/matches: {\"message\":\"The resource you are looking for does not exist.\",\"error\":404}",
+  "Temporada 2012 indisponível no football-data.org: HTTP 404 em competitions/BSA/matches: {\"message\":\"The resource you are looking for does not exist.\",\"error\":404}",
+  "Temporada 2013 indisponível no football-data.org: HTTP 404 em competitions/BSA/matches: {\"message\":\"The resource you are looking for does not exist.\",\"error\":404}",
+  "Temporada 2014 indisponível no football-data.org: HTTP 404 em competitions/BSA/matches: {\"message\":\"The resource you are looking for does not exist.\",\"error\":404}",
+  "Temporada 2015 indisponível no football-data.org: HTTP 404 em competitions/BSA/matches: {\"message\":\"The resource you are looking for does not exist.\",\"error\":404}",
+  "Temporada 2016 indisponível no football-data.org: HTTP 404 em competitions/BSA/matches: {\"message\":\"The resource you are looking for does not exist.\",\"error\":404}",
+  "Temporada 2017 indisponível no football-data.org: Acesso negado (403) em competitions/BSA/matches: confira a chave da API e o plano.",
+  "Temporada 2018 indisponível no football-data.org: Acesso negado (403) em competitions/BSA/matches: confira a chave da API e o plano.",
+  "Temporada 2019 indisponível no football-data.org: Acesso negado (403) em competitions/BSA/matches: confira a chave da API e o plano.",
+  "Temporada 2020 indisponível no football-data.org: Acesso negado (403) em competitions/BSA/matches: confira a chave da API e o plano.",
+  "Temporada 2021 indisponível no football-data.org: Acesso negado (403) em competitions/BSA/matches: confira a chave da API e o plano.",
+  "Temporada 2022 indisponível no football-data.org: Acesso negado (403) em competitions/BSA/matches: confira a chave da API e o plano.",
+  "3 posição(ões) diferente(s) da tabela do provedor: veja meta.json (normalmente explicadas pelo critério de desempate ou atraso de atualização)."
+ ],
+ "validacao_classificacao": {
+  "status": "divergente",
+  "divergencias": [
+   {
+    "time_id": 1767,
+    "minha_pos": 15,
+    "oficial_pos": 14,
+    "meus_pontos": 44,
+    "pontos_oficiais": 44,
+    "criterio": "sorteio"
+   },
+   {
+    "time_id": 4364,
+    "minha_pos": 16,
+    "oficial_pos": 15,
+    "meus_pontos": 44,
+    "pontos_oficiais": 44,
+    "criterio": "sorteio"
+   },
+   {
+    "time_id": 1782,
+    "minha_pos": 14,
+    "oficial_pos": 16,
+    "meus_pontos": 44,
+    "pontos_oficiais": 44,
+    "criterio": "vitorias"
+   }
+  ]
+ },
+ "versao_modelo": "9ed3881c607c",
+ "duracao_seg": 177.9
+}

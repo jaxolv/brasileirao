@@ -22,6 +22,9 @@ Uso:
   python backtest.py --temporadas 12    # mais temporadas (mais lento)
   python backtest.py --sem-ajuste       # só mede, não altera modelo.json
   python backtest.py --sem-stacking     # pula o empilhamento (mais rápido)
+  python backtest.py --temporada 2026   # mede/grava para outro ano do painel (padrão: o ano padrão do site)
+
+Lê as temporadas de data/historico/ e grava data/<ano>/qualidade_modelo.json.
 """
 from __future__ import annotations
 
@@ -35,7 +38,7 @@ import time
 from datetime import timedelta
 
 import utils
-from historico_temporadas import compactas_para_partidas
+from historico_temporadas import compactas_para_partidas, ler_historico
 from modelo import BACKTESTAVEIS, Insumos, Modelo, resumo_placar, versao_modelo
 from previsoes import frequencias_mando, metricas
 from prob_historica import ALVOS, ajustar_logistica, caracteristicas, prever, treinar
@@ -181,14 +184,20 @@ def main(argv=None) -> int:
     ap.add_argument("--temporadas", type=int, default=8)
     ap.add_argument("--sem-ajuste", action="store_true")
     ap.add_argument("--sem-stacking", action="store_true")
-    ap.add_argument("--saida", default=None)
+    ap.add_argument("--temporada", type=int, default=None, help="ano do painel (padrão: o do data/temporadas.json)")
+    ap.add_argument("--saida", default=None, help="pasta raiz dos dados (padrão: data/)")
     args = ap.parse_args(argv)
     utils.setup_logging()
     if args.saida:
-        utils.set_data_dir(args.saida)
-    historico = read_json(utils.data_path("historico_partidas.json"), {}) or {}
-    historico.pop("_indisponiveis", None)
-    historico.pop("_provedor", None)
+        utils.set_data_root(args.saida)
+    indice = read_json(utils.root_path("temporadas.json"), {}) or {}
+    ano = args.temporada or indice.get("padrao")
+    if not ano:
+        log.error("Nenhuma temporada gerada ainda. Rode antes: python rodar_api.py (ou --demo).")
+        return 1
+    utils.usar_temporada(ano)
+    meta = read_json(utils.data_path("meta.json"), {}) or {}
+    historico = {a: d for a, d in ler_historico(meta.get("provedor") or indice.get("provedor") or "").items() if int(a) < int(ano)}
     hist_temporadas = read_json(utils.data_path("historico_temporadas.json"), {}) or {}
     validas = sorted(hist_temporadas.get("temporadas", {}), key=int)
     candidatas = [a for a in validas if sum(1 for b in historico if int(b) < int(a)) >= 3]
@@ -218,7 +227,6 @@ def main(argv=None) -> int:
     melhor = min(resultados, key=lambda r: r["metricas"]["log_loss"])
     linhas = melhor["linhas"]
     m_padrao = avaliar(atual["linhas"], pesos_atuais)
-    meta = read_json(utils.data_path("meta.json"), {}) or {}
     qualidade = {
         "gerado_em": utils.to_utc_iso(utils.now_utc()), "temporadas": temporadas, "n_jogos": len(linhas),
         "provedor": meta.get("provedor"), "modo": meta.get("modo"),

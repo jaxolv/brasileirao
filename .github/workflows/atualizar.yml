@@ -14,6 +14,10 @@ on:
         description: "Recalcular rodadas passadas (rotulado como retrospectivo)"
         type: boolean
         default: false
+      temporadas:
+        description: "Anos a processar, separados por espaço (ex.: 2026 2027). Vazio = 'padrao' de config/temporadas.json"
+        type: string
+        default: ""
 
 # só uma atualização por vez: evita dois commits disputando os mesmos arquivos
 concurrency:
@@ -55,13 +59,14 @@ jobs:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
           PROVEDOR: ${{ vars.PROVEDOR || 'api_football' }}
-          TEMPORADA: ${{ vars.TEMPORADA || '2027' }}
+          # vazio = usa "padrao" de config/temporadas.json (troque lá quando virar o ano)
+          TEMPORADA: ${{ vars.TEMPORADA }}
+          ANOS: ${{ inputs.temporadas }}
         run: |
-          if [ "${{ inputs.reconstruir }}" = "true" ]; then
-            python rodar_api.py --reconstruir
-          else
-            python rodar_api.py
-          fi
+          ARGS=""
+          if [ -n "$ANOS" ]; then ARGS="--temporada $ANOS"; fi
+          if [ "${{ inputs.reconstruir }}" = "true" ]; then ARGS="$ARGS --reconstruir"; fi
+          python rodar_api.py $ARGS
 
       - name: Publicar dados alterados
         run: |

@@ -1,0 +1,27 @@
+{
+ "libertadores": {
+  "nome": "Libertadores",
+  "status": "definido",
+  "campeao": 1769,
+  "vice": "EXT",
+  "campeao_nome": "Palmeiras",
+  "vice_nome": "Estudiantes LP",
+  "fase": "FINAL",
+  "participantes": [],
+  "chaveamento": null,
+  "ida_e_volta": false,
+  "final_jogo_unico": true,
+  "jogos_restantes": 1,
+  "situacao": {
+   "1777": "eliminado",
+   "1770": "eliminado",
+   "1765": "eliminado",
+   "1771": "eliminado",
+   "4364": "eliminado",
+   "1783": "eliminado",
+   "1769": "campeão",
+   "1779": "eliminado"
+  },
+  "fonte": "football-data.org"
+ }
+}

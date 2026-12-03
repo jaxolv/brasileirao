@@ -51,7 +51,10 @@ def nao_iniciada(p: dict, agora) -> bool:
 
 
 def atualizar_previsoes(registro: dict, partidas: list[dict], modelo, agora, base_mandante: list[float],
-                        reconstruido: bool = False, gerado_em=None) -> dict:
+                        reconstruido: bool = False, gerado_em=None, rodada_limite: int | None = None) -> dict:
+    """`rodada_limite`: só registra previsões até essa rodada (as seguintes ainda
+    mudam muito e deixariam o arquivo pesado). Jogos da tabela provisória da
+    pré-temporada nunca são registrados (não existem de verdade)."""
     registro = registro or {"registros": [], "versoes": {}}
     gerado_em = to_utc_iso(gerado_em or agora)
     regs = registro["registros"]
@@ -62,13 +65,16 @@ def atualizar_previsoes(registro: dict, partidas: list[dict], modelo, agora, bas
     registro["versoes"].setdefault(modelo.versao, {"nome": modelo.cfg.get("versao_nome"), "pesos": pesos,
                                                    "criada_em": gerado_em})
     for p in partidas:
-        if not nao_iniciada(p, agora):
+        if not nao_iniciada(p, agora) or p.get("provisoria"):
+            continue
+        if rodada_limite is not None and (p.get("rodada") or 99) > rodada_limite:
             continue
         prev = modelo.prever(p)
         novo = {
             "partida_id": p["id"], "rodada": p["rodada"], "mandante_id": p["mandante_id"], "visitante_id": p["visitante_id"],
             "data_partida": p["data_utc"], "gerado_em": gerado_em, "versao": modelo.versao,
-            "versao_nome": modelo.cfg.get("versao_nome"), "lambda": prev["lambda"], "probs": prev["probs"],
+            "versao_nome": modelo.cfg.get("versao_nome"), "mu": round(modelo.mu, 5), "rho": round(modelo.rho, 4),
+            "lambda": prev["lambda"], "probs": prev["probs"],
             "provavel": prev["provavel"], "top5": prev["top5"], "contrib": prev["contrib"], "confianca": prev["confianca"],
             "base_elo": prev["base_elo"], "base_mandante": base_mandante, "reconstruido": reconstruido, "resultado": None,
         }

@@ -122,8 +122,16 @@ class ApiFootballProvider(Provider):
 
     # ------------------------------------------------------------ times
     def times(self) -> list[dict]:
-        resp = self._get("teams", {"league": self.liga, "season": self.temporada},
-                         f"times_{self.temporada}", self.ttl["times"])
+        return self._times(self.liga, self.temporada, f"times_{self.temporada}", self.ttl["times"])
+
+    def times_liga(self, liga: str, ano: int) -> list[dict]:
+        id_liga = self.liga if liga == "serie_a" else self.cfg.get("liga_serie_b", 72)
+        # temporada encerrada não muda: fica no cache para sempre (ttl=None)
+        ttl = None if ano < self.temporada else self.ttl["times"]
+        return self._times(id_liga, ano, f"times_{liga}_{ano}", ttl)
+
+    def _times(self, liga: int, ano: int, chave: str, ttl: float | None) -> list[dict]:
+        resp = self._get("teams", {"league": liga, "season": ano}, chave, ttl)
         out = []
         for item in resp:
             t, v = item.get("team") or {}, item.get("venue") or {}

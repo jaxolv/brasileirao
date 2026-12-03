@@ -240,6 +240,11 @@ class Provider(ABC):
         `anteriores` (data/partidas.json) evita rebuscar detalhes que já temos."""
 
     # ---- opcionais
+    def times_liga(self, liga: str, ano: int) -> list[dict]:
+        """Clubes de uma liga ("serie_a" ou "serie_b") numa temporada qualquer.
+        Usado na pré-temporada para achar o id dos promovidos."""
+        raise ErroProvedor(f"O provedor {self.nome} não lista clubes da {liga}: informe os ids em config/temporadas.json.")
+
     def artilheiros(self) -> list[dict] | None:
         return None
 

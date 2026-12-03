@@ -3,6 +3,7 @@
  "api_football": {
   "base_url": "https://v3.football.api-sports.io",
   "liga_serie_a": 71,
+  "liga_serie_b": 72,
   "ligas_externas": {
    "libertadores": 13,
    "sulamericana": 11,

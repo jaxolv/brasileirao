@@ -1,10 +1,16 @@
-"""Modo demo: temporada sintética completa, sem chave e sem internet.
+"""Modo demo: temporadas sintéticas, sem chave e sem internet.
 
-Gera clubes fictícios (com brasões geométricos feitos em código), 20
-temporadas anteriores, a temporada atual com rodadas parciais (um jogo ao
-vivo, um adiado e um disputado fora de ordem), estatísticas, eventos,
-jogadores, lesionados, vendidos, forma em outras competições e copas em
-andamento. Tudo é determinístico pela semente, para os testes serem estáveis.
+Gera clubes fictícios (com brasões geométricos feitos em código), as
+temporadas anteriores, estatísticas, eventos, jogadores, lesionados,
+vendidos, forma em outras competições e copas. Tudo é determinístico pela
+semente, para os testes serem estáveis.
+
+O mundo fictício segue o calendário real do painel: a temporada
+ULTIMA_COMPLETA (2026) está encerrada e a seguinte (2027) ainda não começou
+(pré-temporada, com 4 rebaixados e 4 promovidos). A 2026 que aparece como
+histórico em 2027 é exatamente a mesma do `--demo --temporada 2026`.
+Com `rodada` dá para ver qualquer temporada pela metade (um jogo ao vivo, um
+adiado e um disputado fora de ordem), como fazem os testes.
 """
 from __future__ import annotations
 
@@ -12,6 +18,7 @@ import math
 import random
 from datetime import datetime, timedelta
 
+from calendario import tabela_rodadas as _tabela_rodadas
 from classificacao import classificar
 from competicoes import estado_copa
 from escudos import escudo_geometrico
@@ -68,7 +75,8 @@ PESO_GOL = {"G": 0.0, "D": 0.6, "M": 2.2, "F": 5.0}
 PESO_CARTAO = {"G": 0.3, "D": 2.0, "M": 1.6, "F": 0.8}
 HORARIOS = [(5, 16, 0), (5, 18, 30), (5, 21, 0), (6, 11, 0), (6, 11, 0), (6, 16, 0),
             (6, 18, 30), (6, 18, 30), (6, 20, 30), (7, 20, 0)]  # (dia da semana, hora, minuto)
-RODADA_ATUAL = 25
+ULTIMA_COMPLETA = 2026
+TOTAL = 38
 CASA, MU = 0.34, math.log(1.25)
 
 
@@ -81,44 +89,57 @@ def _poisson(lmb: float, rnd: random.Random) -> int:
         k += 1
 
 
-def _tabela_rodadas(ids: list, rnd: random.Random) -> list[list[tuple]]:
-    """Turno e returno pelo método do círculo, mandos alternados."""
-    ids = ids[:]
-    rnd.shuffle(ids)
-    n, rodadas = len(ids), []
-    for r in range(n - 1):
-        jogos = []
-        for i in range(n // 2):
-            a, b = ids[i], ids[n - 1 - i]
-            # cada clube muda de índice a cada rodada; alternar pela paridade do
-            # índice evita sequências longas de jogos em casa
-            casa_a = (r % 2 == 0) if i == 0 else (i % 2 == 1)
-            jogos.append((a, b) if casa_a else (b, a))
-        rodadas.append(jogos)
-        ids = [ids[0]] + [ids[-1]] + ids[1:-1]
-    return rodadas + [[(b, a) for a, b in jogos] for jogos in rodadas]
-
-
 class DemoProvider(Provider):
     nome = "demo"
     capacidades = {k: True for k in Provider.capacidades}
 
-    def __init__(self, temporada: int, cache: Cache, config: dict | None = None, semente: int = 2027):
+    def __init__(self, temporada: int, cache: Cache, config: dict | None = None, semente: int = 2027,
+                 rodada: int | None = None):
         super().__init__(temporada, cache, config)
         self.rnd = random.Random(semente)
         self.semente = semente
         self.clubes = {101 + i: {"id": 101 + i, "nome": c[0], "sigla": c[1], "cidade": c[2], "estadio": c[3], "cores": c[4]}
                        for i, c in enumerate(CLUBES)}
         self.forca = {cid: [self.rnd.gauss(0, 0.22), self.rnd.gauss(0, 0.22)] for cid in self.clubes}
-        self._historico = self._gerar_historico()
-        self.ids = self._serie_a_atual
-        self.inicio = datetime(temporada, 1, 30, tzinfo=TZ_BR)
-        # "agora" sintético: domingo da rodada 25, durante o jogo das 16h
-        self.agora = self._data_rodada(RODADA_ATUAL, 6, 17, 15)
+        self._historico = self._gerar_historico(min(temporada, ULTIMA_COMPLETA))
+        # temporadas depois da última completa: a anterior é gerada por inteiro (igual ao
+        # --temporada dela), vira histórico, e a tabela final decide quem cai e quem sobe
+        for ano in range(ULTIMA_COMPLETA, temporada):
+            self._gerar_ano(ano, self._serie_a_atual, TOTAL)
+            compactas = [[p["rodada"], p["data_utc"], p["mandante_id"], p["visitante_id"], p["gols_mandante"], p["gols_visitante"]]
+                         for p in self._partidas]
+            self._historico[str(ano)] = {"times": {str(c): self.clubes[c]["nome"] for c in self._serie_a_atual}, "partidas": compactas}
+            self._serie_a_atual = self._virada(compactas, self._serie_a_atual)
+        if rodada is None:
+            rodada = TOTAL if temporada <= ULTIMA_COMPLETA else 0
+        self.rodada_demo = max(0, min(TOTAL, rodada))
+        self._gerar_ano(temporada, self._serie_a_atual, self.rodada_demo)
+
+    def _gerar_ano(self, ano: int, ids: list, rodada: int) -> None:
+        """Monta a temporada `ano` vista no momento `rodada` (0 = antes de começar,
+        38 = encerrada; no meio, domingo da rodada durante o jogo das 16h)."""
+        self.ano_corrente, self.ids, self.rodada_alvo = ano, ids, rodada
+        self.inicio = datetime(ano, 1, 30, tzinfo=TZ_BR)
+        if rodada <= 0:
+            self.agora = self.inicio - timedelta(days=10)
+        elif rodada >= TOTAL:
+            self.agora = self._data_rodada(TOTAL, 0, 12, 0) + timedelta(days=9)
+        else:
+            self.agora = self._data_rodada(rodada, 6, 17, 15)
         self.elenco = {cid: self._gerar_elenco(cid) for cid in self.ids}
         self.lesoes, self.vendas = self._gerar_lesoes_e_vendas()
         self._partidas, self._jogadores = self._gerar_temporada()
         self._copas = self._gerar_copas()
+
+    def _virada(self, compactas: list, liga: list) -> list:
+        """Fim de temporada: 16 primeiros ficam, 4 sobem; as forças mudam um pouco."""
+        rnd = self.rnd
+        tabela = classificar(_compactas_para_partidas(compactas), times=[self.clubes[c] for c in liga])
+        fora = [c for c in self.clubes if c not in liga]
+        sobem = sorted(fora, key=lambda c: -(sum(self.forca[c]) + rnd.gauss(0, 0.15)))[:4]
+        for cid in self.forca:
+            self.forca[cid] = [0.8 * f + rnd.gauss(0, 0.1) for f in self.forca[cid]]
+        return [l["time_id"] for l in tabela[:16]] + sobem
 
     # ------------------------------------------------------------ histórico
     def _simular_jogo(self, m, v, forca, rnd) -> tuple[int, int, float, float]:
@@ -126,12 +147,13 @@ class DemoProvider(Provider):
         lv = math.exp(MU - CASA / 2 + forca[v][0] - forca[m][1])
         return _poisson(lm, rnd), _poisson(lv, rnd), lm, lv
 
-    def _gerar_historico(self) -> dict:
+    def _gerar_historico(self, ate: int) -> dict:
+        """Temporadas compactas de 2006 até ate-1 (só placares)."""
         rnd = self.rnd
         ids = list(self.clubes)
         rnd.shuffle(ids)
         liga, historico = ids[:20], {}
-        for ano in range(2006, self.temporada):
+        for ano in range(2006, ate):
             for cid in self.forca:  # forças mudam um pouco de um ano para o outro
                 self.forca[cid] = [0.8 * f + rnd.gauss(0, 0.1) for f in self.forca[cid]]
             inicio = datetime(ano, 8 if ano == 2020 else 4, 20, 16, 0, tzinfo=TZ_BR)
@@ -215,13 +237,15 @@ class DemoProvider(Provider):
         return (base + timedelta(days=delta)).replace(hour=hora, minute=minuto)
 
     def _gerar_temporada(self):
-        rnd = random.Random(self.semente + 77)
+        ano = self.ano_corrente
+        rnd = random.Random(self.semente + 77 + (ano - ULTIMA_COMPLETA))
         forca = self.forca
         rodadas = _tabela_rodadas(self.ids, rnd)
         partidas, jogadores = [], {}
-        pid = 270000
-        adiado = (12, 3)        # jogo adiado, ainda sem ser disputado
+        pid = (ano % 100) * 10000
+        adiado = (12, 3)        # jogo adiado: sem data enquanto a temporada está em andamento
         fora_de_ordem = (8, 6)  # jogo da rodada 8 disputado depois da rodada 10
+        em_andamento = 12 < self.rodada_alvo < TOTAL
         for r, jogos in enumerate(rodadas, start=1):
             for k, (m, v) in enumerate(jogos):
                 pid += 1
@@ -230,10 +254,11 @@ class DemoProvider(Provider):
                 if (r, k) == fora_de_ordem:
                     data = self._data_rodada(10, 2, 21, 30) + timedelta(days=3)
                 if (r, k) == adiado:
-                    data = self.agora + timedelta(days=10, hours=3)
+                    # em andamento: remarcado para daqui a 10 dias; encerrada: jogado no meio da rodada 21
+                    data = self.agora + timedelta(days=10, hours=3) if em_andamento else self._data_rodada(21, 2, 21, 30)
                 status = STATUS_ENCERRADO if data + timedelta(minutes=110) <= self.agora else \
                     STATUS_AO_VIVO if data <= self.agora else STATUS_AGENDADO
-                if (r, k) == adiado:
+                if (r, k) == adiado and em_andamento:
                     status = STATUS_ADIADO
                 clube = self.clubes[m]
                 p = nova_partida(pid, r, to_utc_iso(data), status, m, v, estadio=clube["estadio"],
@@ -328,7 +353,31 @@ class DemoProvider(Provider):
         return {"fase": fase, "data_utc": to_utc_iso(data), "status": status, "m_id": a, "m_nome": nomes[a],
                 "v_id": b, "v_nome": nomes[b], "gm": gm, "gv": gv, "pen_m": None, "pen_v": None}
 
+    def _copas_decididas(self) -> dict:
+        """Temporada encerrada: as três copas já têm campeão e vice."""
+        fortes = sorted(self.ids, key=lambda c: -sum(self.forca[c]))
+        nomes = {cid: c["nome"] for cid, c in self.clubes.items()}
+
+        def copa(chave, nome, campeao, vice, nome_c, nome_v):
+            situ = {str(t): ("campeão" if t == campeao else "vice") for t in (campeao, vice) if isinstance(t, int)}
+            return {"nome": nome, "status": "definido", "campeao": campeao, "vice": vice, "campeao_nome": nome_c,
+                    "vice_nome": nome_v, "fase": "Final", "participantes": [], "chaveamento": None, "ida_e_volta": False,
+                    "final_jogo_unico": chave != "copa_do_brasil", "jogos_restantes": 0, "situacao": situ, "fonte": "demo (fictício)"}
+
+        self._jogos_copas = {}
+        return {
+            "libertadores": copa("libertadores", "Libertadores", fortes[1], "EXT", nomes[fortes[1]], ESTRANGEIROS[0][1]),
+            "copa_do_brasil": copa("copa_do_brasil", "Copa do Brasil", fortes[6], "BR:Operário do Vale (Série B)",
+                                   nomes[fortes[6]], "Operário do Vale (Série B)"),
+            "sulamericana": copa("sulamericana", "Sul-Americana", "EXT", fortes[10], ESTRANGEIROS[5][1], nomes[fortes[10]]),
+        }
+
     def _gerar_copas(self) -> dict:
+        if self.rodada_alvo <= 0:  # pré-temporada: as copas do ano ainda não começaram
+            self._jogos_copas = {}
+            return {}
+        if self.rodada_alvo >= TOTAL:
+            return self._copas_decididas()
         rnd = random.Random(self.semente + 99)
         nomes = {cid: c["nome"] for cid, c in self.clubes.items()}
         nomes.update({e[0]: e[1] for e in ESTRANGEIROS})
@@ -414,7 +463,7 @@ class DemoProvider(Provider):
                 jogos.append(self._linha_forma(comp, j["data_utc"], j["v_nome"] if casa else j["m_nome"],
                                                j["v_id"] if casa else j["m_id"], gp, gc, casa, False))
         # rodadas anteriores da Copa do Brasil (fase 5 em diante) para quem não está nas copas acima
-        if not any(j["competicao"] != "Brasileirão Série A" for j in jogos):
+        if 0 < self.rodada_alvo < TOTAL and not any(j["competicao"] != "Brasileirão Série A" for j in jogos):
             for semanas in (5, 6):
                 data = to_utc_iso(self.agora - timedelta(days=7 * semanas + 3))
                 gp, gc = _poisson(1.3, rnd), _poisson(1.1, rnd)
@@ -443,10 +492,12 @@ class DemoProvider(Provider):
         return [dict(p) for p in self._partidas], dict(self._jogadores)
 
     def lesionados(self):
+        if self.rodada_alvo >= TOTAL:  # temporada encerrada: ninguém "fora do próximo jogo"
+            return []
         return [{k: v for k, v in l.items() if k != "inicio"} for l in self.lesoes]
 
     def vendidos(self, times):
-        return [{k: v for k, v in s.items() if k != "quando"} for s in self.vendas]
+        return [{k: v for k, v in s.items() if k != "quando"} for s in self.vendas if s["quando"] <= self.agora]
 
     def forma_externa(self, times):
         return {str(t["id"]): self._forma(t["id"]) for t in times}

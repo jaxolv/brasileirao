@@ -1,0 +1,14 @@
+{
+ "_leia_me": "Temporadas do painel. 'padrao' é o ano que o script roda sem --temporada e que o site abre primeiro. Em 'anos', descreva uma temporada que a API ainda não publicou (pré-temporada): o script monta os 20 clubes a partir da temporada 'base', tirando os que 'saem' (rebaixados) e colocando os que 'entram' (promovidos da Série B 'serie_b_de'). Os nomes são comparados sem acento e sem maiúsculas; se um nome for ambíguo, troque pelo id do clube (veja data/<ano>/times.json). Enquanto a CBF não divulgar a tabela de jogos, o script usa uma tabela provisória (turno e returno) começando em 'inicio_previsto'.",
+ "padrao": 2027,
+ "anos": {
+  "2027": {
+   "base": 2026,
+   "saem": ["Chapecoense", "Remo", "Internacional", "Botafogo"],
+   "entram": ["Novorizontino", "Juventude", "Fortaleza", "Vila Nova"],
+   "serie_b_de": 2026,
+   "inicio_previsto": "2027-01-27",
+   "_confirmar": "Data de início estimada: troque quando a CBF publicar a tabela (a tabela provisória some sozinha quando a API trouxer os jogos)."
+  }
+ }
+}

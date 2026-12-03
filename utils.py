@@ -16,7 +16,13 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
-DATA_DIR = ROOT / "data"
+# data/                     ← DATA_ROOT: arquivos compartilhados entre os anos
+#   temporadas.json         índice dos anos disponíveis (o seletor de ano do site lê daqui)
+#   escudos.json            brasões em base64 de todos os clubes de todos os anos
+#   historico/<ano>.json    temporadas anteriores, um arquivo leve por ano
+#   <ano>/                  ← DATA_DIR: tudo o que é de uma temporada (tabela, previsões…)
+DATA_ROOT = ROOT / "data"
+DATA_DIR = DATA_ROOT
 CONFIG_DIR = ROOT / "config"
 CACHE_DIR = ROOT / "cache"
 
@@ -42,9 +48,28 @@ def setup_logging(verbose: bool = False) -> None:
 
 
 def set_data_dir(path: Path) -> None:
-    """Permite que testes gravem em pasta temporária sem tocar em data/."""
+    """Aponta os arquivos de UMA temporada para outra pasta (usado pelos testes)."""
     global DATA_DIR
     DATA_DIR = Path(path)
+
+
+def set_data_root(path: Path) -> None:
+    """Muda a raiz de dados (data/). Os testes usam uma pasta temporária."""
+    global DATA_ROOT, DATA_DIR
+    DATA_ROOT = Path(path)
+    DATA_DIR = DATA_ROOT
+
+
+def usar_temporada(ano: int) -> Path:
+    """Os arquivos da temporada passam a ser lidos e gravados em data/<ano>/."""
+    global DATA_DIR
+    DATA_DIR = DATA_ROOT / str(ano)
+    return DATA_DIR
+
+
+def root_path(name: str) -> Path:
+    """Arquivo compartilhado entre as temporadas (data/<name>)."""
+    return DATA_ROOT / name
 
 
 def read_json(path: Path, default: Any = None) -> Any:
@@ -128,6 +153,13 @@ def local_day(dt: datetime | str | None) -> str | None:
     if dt is None:
         return None
     return dt.astimezone(TZ_BR).strftime("%Y-%m-%d")
+
+
+def normalizar_nome(texto: str) -> str:
+    """'Grêmio FBPA' → 'gremiofbpa' (para casar nomes de clubes entre fontes)."""
+    import unicodedata
+    sem_acento = unicodedata.normalize("NFKD", texto or "").encode("ascii", "ignore").decode("ascii")
+    return "".join(c for c in sem_acento.lower() if c.isalnum())
 
 
 def stable_hash(obj: Any) -> str:

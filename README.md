@@ -2,7 +2,8 @@
 
 Site estático e interativo (GitHub Pages) com **5 abas** — Tabela (com recortes), Confrontos, Histórico de posição, Palpites e Previsão estatística — alimentado por arquivos JSON que um único comando gera a partir de uma API oficial de futebol.
 
-- `python rodar_api.py` consulta a API, calcula tudo e grava `data/*.json`.
+- `python rodar_api.py` consulta a API, calcula tudo e grava os JSON em `data/<ano>/`.
+- **Vários anos**: o seletor "Temporada" no topo troca entre as temporadas geradas (ex.: 2026 encerrada e 2027 em pré-temporada).
 - `index.html` lê esses JSON. O navegador **nunca** chama a API (a chave fica protegida e não há problema de CORS).
 - Uma GitHub Action roda o script sozinha (a cada 30 min em dias de jogo, 1x por dia nos demais) e publica os dados.
 
@@ -34,8 +35,13 @@ prob_historica.py         # P_hist (regressão logística regularizada) e combin
 previsoes.py              # registro imutável das previsões e snapshots de probabilidades
 backtest.py               # calibração walk-forward (Brier, log loss) e ajuste de pesos
 gerar_preview.py          # painel em arquivo único, com dados embutidos (para compartilhar)
-config/                   # vagas.json, modelo.json, overrides.json, provedor.json (editáveis)
+calendario.py             # tabela de jogos provisória da pré-temporada (antes da CBF divulgar a oficial)
+config/                   # vagas.json, modelo.json, overrides.json, provedor.json, temporadas.json (editáveis)
 data/                     # gerado pelo script (vem com dados do modo demo para você já ver o site)
+  temporadas.json         #   índice dos anos que o seletor do site mostra
+  escudos.json            #   brasões em base64, um arquivo só para todos os anos
+  historico/<ano>.json    #   cada temporada passada, compacta (~15 KB): base da régua e do modelo
+  2026/, 2027/ …          #   arquivos do painel de cada temporada
 tests/                    # pytest (desempate, vagas, paridade Python × JS, modelo, provedores, pipeline)
 index.html                # o site inteiro (HTML + CSS + JS puro, sem build)
 .github/workflows/atualizar.yml
@@ -63,7 +69,7 @@ Abra o terminal **na pasta do projeto** (a que tem o `index.html`).
 python -m venv .venv                 # opcional, mas recomendado: ambiente isolado
 .\.venv\Scripts\Activate.ps1         # ativa o ambiente (se der erro de política: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned)
 pip install -r requirements.txt
-python rodar_api.py --demo           # temporada fictícia: clubes, brasões e resultados inventados
+python rodar_api.py --demo --temporada 2026 2027   # temporadas fictícias: 2026 completa e 2027 em pré-temporada
 python -m http.server 8000           # deixe este terminal aberto
 ```
 
@@ -71,11 +77,11 @@ python -m http.server 8000           # deixe este terminal aberto
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python rodar_api.py --demo
+python rodar_api.py --demo --temporada 2026 2027
 python -m http.server 8000
 ```
 
-Abra **http://localhost:8000** no navegador. O cabeçalho mostra o selo amarelo **"DADOS FICTÍCIOS (modo demo)"**. Para desligar o servidor, volte ao terminal e aperte `Ctrl+C`.
+Abra **http://localhost:8000** no navegador. O cabeçalho mostra o selo amarelo **"DADOS FICTÍCIOS (modo demo)"** e o seletor **Temporada**. Para ver uma temporada do demo no meio do caminho, use `--demo-rodada 25`. Para desligar o servidor, volte ao terminal e aperte `Ctrl+C`.
 
 > **Por que precisa do `http.server`?** O navegador bloqueia a leitura dos JSON quando o `index.html` é aberto com dois cliques (endereço `file://`). Nesse caso, o painel mostra "Não foi possível carregar os dados".
 
@@ -86,29 +92,91 @@ Abra **http://localhost:8000** no navegador. O cabeçalho mostra o selo amarelo 
 ```bash
 python -m pytest -q tests
 ```
-O esperado é que todos passem. Sem Node.js instalado, o resultado é `39 passed, 3 skipped`: os 3 testes pulados são os de paridade com o JavaScript.
+O esperado é que todos passem. Sem Node.js instalado, o resultado é `40 passed, 3 skipped`: os 3 testes pulados são os de paridade com o JavaScript.
 
-### 2.4 Obter a chave da API
+### 2.4 Obter a chave da API (passo a passo)
 
-1. Crie a conta em **https://dashboard.api-football.com** (plano gratuito: 100 requisições/dia e 30/min; Pro: US$ 19/mês, 7.500/dia).
-2. Copie a chave em *Account → My Access*.
-3. Copie `.env.example` para `.env` e cole a chave em `API_FOOTBALL_KEY=sua_chave`.
-   - Windows (PowerShell): `Copy-Item .env.example .env` e depois `notepad .env`.
-   - macOS / Linux: `cp .env.example .env`.
+O painel funciona sem chave, no modo demo. A chave só é necessária para trocar os dados fictícios pelos reais. Ela é **gratuita** para começar e não pede cartão de crédito.
 
-> **Valide a temporada no seu plano antes de tudo.** O primeiro comando já faz essa checagem (`/status` e `/leagues?id=71&season=…`) e avisa com clareza se a temporada não estiver liberada. Segundo a própria API-Football, a diferença entre planos é o volume e o alcance histórico. O gratuito cobre só temporadas recentes, então a régua histórica de 2006 em diante provavelmente vai exigir o plano Pro (sem ele, a régua usa menos temporadas e a tela avisa).
+**a) Criar a conta e copiar a chave**
+
+1. Acesse **https://dashboard.api-football.com** e clique em *Sign up*. Use o seu e-mail e confirme o cadastro pelo link que chega na caixa de entrada (confira também o spam).
+2. Entre no painel. O plano **Free** já vem ativo: 100 requisições por dia, zeradas à meia-noite UTC (21h de Brasília).
+3. Copie a chave em **Account → My Access**. É um texto longo de letras e números.
+4. Guarde a chave como uma senha: **nunca** a cole no `index.html`, em issues, prints ou mensagens. Quem tiver a chave gasta a sua cota.
+
+> Use o cadastro direto no site da API-Football (dashboard.api-football.com), não o da RapidAPI. As chaves são diferentes e o script usa o endereço direto (`v3.football.api-sports.io`).
+
+**b) Colocar a chave no projeto (no seu computador)**
+
+1. Na pasta do projeto, crie o arquivo `.env` a partir do modelo:
+   - Windows (PowerShell): `Copy-Item .env.example .env` e depois `notepad .env`
+   - macOS / Linux: `cp .env.example .env` e abra o arquivo num editor
+2. Cole a chave na linha `API_FOOTBALL_KEY=` (sem espaços nem aspas): `API_FOOTBALL_KEY=abc123...`
+3. Salve. O `.env` está no `.gitignore` e **não vai para o GitHub**. Antes de qualquer commit, confira com `git status` que ele não aparece na lista.
+
+**c) Testar a chave**
+
+```bash
+python rodar_api.py --temporada 2026 --verbose
+```
+
+A primeira coisa que o script faz é checar a conta (`/status`) e se a temporada está liberada no seu plano (`/leagues?id=71&season=2026`). As respostas possíveis:
+
+| O que aparece | O que significa | O que fazer |
+|---|---|---|
+| `API-Football: plano=Free, uso hoje=N/100, liga=71` e o script segue | chave válida e temporada liberada | nada: siga para a seção 2.5 |
+| `Chave ausente` | o `.env` não foi criado ou está com outro nome | repita o passo b (o arquivo se chama exatamente `.env`) |
+| `Acesso negado (401/403)` ou `recusou …: token: …` | chave copiada errada ou com espaço | copie de novo em *My Access* e confira o `.env` |
+| `recusou …: plan: …` ou `Temporada … não está disponível no seu plano` | o plano gratuito não cobre esse ano | veja "Limites do plano gratuito" abaixo |
+| `cota da API esgotada` ou `Orçamento desta execução esgotado` (o script termina com código 2) | as requisições do dia (ou da execução) acabaram | rode de novo depois das 21h de Brasília: o cache guarda o que já veio, então ele continua de onde parou |
+
+**d) Limites do plano gratuito (e quando vale pagar)**
+
+- **100 requisições por dia** (o script para sozinho em 90 por execução, em `config/provedor.json` → `limite_execucao`).
+- A **primeira carga é a mais cara**: lista de jogos, detalhes (20 jogos por chamada, ≈ 19 chamadas para 380 jogos), elencos, desfalques, outras competições e o histórico, com uma chamada por temporada passada. No plano gratuito ela pode levar **2 ou 3 dias**: rode uma vez por dia até o aviso de cota sumir. Depois disso, o dia a dia cabe folgado na cota, porque o cache (`cache/`) só busca o que mudou.
+- **Alcance histórico:** a API-Football diz que a diferença entre os planos é o volume e o alcance histórico. O gratuito cobre temporadas recentes. Se um ano não estiver liberado, o script avisa, anota em `data/historico/_indisponiveis.json` (tenta de novo em 7 dias) e a régua usa os anos que houver.
+- **Plano Pro** (cerca de US$ 19/mês, 7.500 requisições/dia): carrega tudo numa execução só e libera o histórico completo desde 2006. Dá para assinar por um mês, fazer a carga inicial (histórico + `--reconstruir`) e voltar para o gratuito: o que já foi baixado fica salvo em `data/historico/`.
+- **Alternativa 100% gratuita:** o **football-data.org** cobre o Brasileirão Série A no plano gratuito (10 requisições/min). Cadastre-se em https://www.football-data.org/client/register, coloque a chave em `FOOTBALL_DATA_KEY=` no `.env` e rode com `--provedor football_data`. Ela traz menos coisas: sem estatísticas de jogadores, desfalques e outras competições. A tela avisa o que ficou de fora.
+
+**e) Levar a chave para o GitHub (só quando for publicar)**
+
+No repositório: **Settings → Secrets and variables → Actions → New repository secret**, nome `API_FOOTBALL_KEY`, valor = a chave. É assim que a automação (seção 2.7) usa a chave sem que ela apareça no código.
 
 ### 2.5 Rodar com dados reais
 
 ```bash
-python rodar_api.py --temporada 2026   # temporada real anterior: teste o site enquanto 2027 não começa
-python rodar_api.py                    # temporada 2027 (padrão)
+python rodar_api.py --temporada 2026 2027 --reconstruir   # uma vez: 2026 inteira, rodada a rodada, + 2027
+python rodar_api.py                    # dia a dia: só a temporada "padrao" de config/temporadas.json (2027)
 python backtest.py                     # calibra o modelo nas temporadas passadas (rode de vez em quando)
 ```
+
+**Como funcionam os vários anos**
+
+- Cada ano tem a sua pasta `data/<ano>/` e entra no seletor do site. O ano aberto por padrão é o `"padrao"` de `config/temporadas.json`.
+- Os anos anteriores ao escolhido são baixados **uma vez** e guardados compactos em `data/historico/<ano>.json`. Nas execuções seguintes, saem do disco, sem requisição. Uma temporada encerrada do próprio painel (ex.: 2026) vira histórico automaticamente.
+- `--reconstruir` refaz as previsões de cada rodada já disputada **usando só o que se sabia antes dela**. Essas previsões ficam marcadas como *reconstruídas (retrospectivas)*, separadas das feitas ao vivo. É assim que 2026 ganha o acompanhamento rodada a rodada mesmo sem o painel ter rodado durante o ano.
+- **Pré-temporada:** enquanto a API não tiver os jogos de 2027, os 20 clubes vêm de `config/temporadas.json`: os de 2026, menos os que caíram (`saem`) e mais os que subiram (`entram`). A tabela de jogos é **provisória** (sorteio em turno e returno, avisado na tela) e é trocada sozinha pela oficial assim que a API publicar. Confira os nomes em `saem`/`entram` com a grafia da API.
+- **Plano da API:** com o plano gratuito, a API-Football pode não liberar 2026 inteira nem os anos antigos. O script avisa qual temporada ficou de fora; o painel funciona com o que houver.
 
 Opções: `--provedor football_data` (alternativa gratuita, precisa de `FOOTBALL_DATA_KEY`), `--forcar` (ignora o cache), `--reconstruir` (recalcula rodadas passadas, rotulado como retrospectivo), `--simulacoes N`, `--verbose` (log detalhado).
 
 A **primeira execução com dados reais demora mais e consome mais requisições**, porque baixa o histórico. As seguintes usam o cache (`cache/`) e buscam só o que mudou.
+
+### 2.5.1 Conferir no seu computador antes de publicar
+
+Nada precisa ir para o GitHub para você ver o painel com os dados reais:
+
+```bash
+python rodar_api.py --temporada 2026 2027 --reconstruir   # gera data/2026 e data/2027 com os dados da API
+python -m http.server 8000                                # deixe aberto e acesse http://localhost:8000
+```
+
+- Troque de ano pelo seletor **Temporada**, no topo. Confira a tabela final de 2026 (campeão e rebaixados), a pré-temporada de 2027 (quem saiu e quem chegou), a régua (aba 1) e o Laboratório de acerto (aba 5).
+- Para ver no celular, na mesma rede Wi-Fi: `python -m http.server 8000 --bind 0.0.0.0` e acesse `http://IP-DO-COMPUTADOR:8000` (o IP aparece com `ipconfig` no Windows). Se o Windows perguntar, permita o acesso só na rede privada.
+- Para mandar para alguém conferir sem servidor: `python gerar_preview.py` cria `preview.html` (arquivo único, abre com dois cliques).
+- Se algo estiver errado (ex.: nome de clube diferente em `config/temporadas.json`), corrija e rode o script de novo. As requisições já feitas ficam no cache.
+- **Antes da primeira carga real**, apague as pastas do demo para não publicar dados fictícios junto: `data/2026`, `data/2027`, `data/historico` e `data/temporadas.json`. No Windows (PowerShell): `Remove-Item -Recurse data\2026, data\2027, data\historico, data\temporadas.json`. Elas são recriadas pelo script. Para voltar ao demo depois: `python rodar_api.py --demo --temporada 2026 2027`.
 
 ### 2.6 Publicar no GitHub Pages
 
@@ -127,9 +195,9 @@ A **primeira execução com dados reais demora mais e consome mais requisições
 ### 2.7 Automação (GitHub Actions)
 
 1. **Settings → Secrets and variables → Actions → New repository secret**: nome `API_FOOTBALL_KEY`, valor = sua chave. (Se usar a alternativa: `FOOTBALL_DATA_KEY`.)
-2. Opcional, em *Variables*: `PROVEDOR` (`api_football` ou `football_data`) e `TEMPORADA` (`2027`).
+2. Opcional, em *Variables*: `PROVEDOR` (`api_football` ou `football_data`). O ano vem de `config/temporadas.json` (`"padrao"`). `TEMPORADA` só é necessária para forçar outro.
 3. **Settings → Actions → General → Workflow permissions**: marque *Read and write permissions*.
-4. Pronto. A aba **Actions** mostra cada execução; o botão *Run workflow* roda na hora (com opção de reconstruir).
+4. Pronto. A aba **Actions** mostra cada execução. O botão *Run workflow* roda na hora, com as opções de reconstruir e de escolher os anos (ex.: `2026 2027`).
 
 O cache das respostas da API é guardado entre execuções (`actions/cache`), por isso cada rodada da Action busca só o que mudou.
 
@@ -139,18 +207,44 @@ O cache das respostas da API é guardado entre execuções (`actions/cache`), po
 - **Uma vez por mês (ou quando mudar algo no modelo)**: `python backtest.py`, para recalibrar os pesos, e depois um commit do `config/modelo.json`.
 - **Quando a API não souber de algo** (portões fechados, jogo adiado, lesão não informada, chaveamento de copa): edite `config/overrides.json` (seção 8).
 - **Quando sair o regulamento de 2027**: revise `config/vagas.json` (seção 6, "Pendências").
+- **Na virada de ano** (ex.: fim de 2027): em `config/temporadas.json`, mude `"padrao"` para 2028 e crie a entrada de 2028 com `base`, `saem` e `entram`. Depois rode `python rodar_api.py --temporada 2027 2028`.
 
 ## 3. Guia rápido do painel
 
 | Aba | O que mostra | Como usar |
 |---|---|---|
-| **1. Tabela** | Classificação com zonas (Libertadores, Sul-Americana, rebaixamento), últimos 5 jogos e variação de posição. Embaixo, estatísticas: artilheiros, assistências, cartões e posse. | **Ver tabela**: "Atual" ou "Após rodada N" (como a tabela estava ao fim daquela rodada). **Recorte**: Geral, 1º turno, 2º turno, Mandante (só jogos em casa) ou Visitante (só jogos fora). Os recortes podem ser combinados com a rodada. O ⓘ de cada linha explica o critério que decidiu a posição. |
+| **1. Tabela** | Classificação com zonas (Libertadores, Sul-Americana, rebaixamento), últimos 5 jogos e variação de posição. Embaixo, a **Mini-liga** (escolha clubes e veja a tabela só dos jogos entre eles, com o quadro "quem venceu quem"), a **projeção de pontos e chances** (régua histórica × modelo) e as estatísticas: artilheiros, assistências, cartões e posse. | **Ver tabela**: "Atual" ou "Após rodada N" (como a tabela estava ao fim daquela rodada). **Recorte**: Geral, 1º turno, 2º turno, Mandante (só jogos em casa) ou Visitante (só jogos fora). Os recortes podem ser combinados com a rodada. O ⓘ de cada linha explica o critério que decidiu a posição. |
 | **2. Confrontos** | Os 20 clubes em **duas prateleiras de 10** (1º ao 10º e 11º ao 20º), na ordem atual da tabela, com posição, pontos e uma faixa no topo na cor da zona. | Clique num brasão para ver os jogos, os próximos jogos, a forma e os desfalques do clube. Clique num segundo brasão para ver o confronto direto. Os placares contra o clube selecionado aparecem nos brasões (C = em casa, F = fora). No celular, cada prateleira rola para o lado. |
-| **3. Histórico de posição** | Gráfico da posição de cada clube rodada a rodada (ou por data). | **Todos os clubes começam destacados**, cada um com sua cor: clique nos clubes para tirar ou recolocar o destaque. "Destacar todos" e "Limpar destaques" fazem isso de uma vez. À direita do gráfico ficam **sempre os 20 clubes na posição atual**; os não destacados aparecem em cinza. |
+| **3. Histórico de posição** | Gráfico da posição de cada clube rodada a rodada (ou por data). | À esquerda do gráfico ficam as **posições (1º a 20º)**; à direita, **os 20 clubes na posição atual**. Clique num clube da direita para destacar a linha dele: as outras ficam em cinza. Dá para destacar vários; clique de novo para tirar. "Mostrar todos por igual" volta às 20 linhas coloridas. |
 | **4. Palpites** | Seus palpites rodada a rodada e a tabela projetada com eles. | Os palpites ficam salvos só no seu navegador. Exporte em PNG ou PDF para compartilhar. |
-| **5. Previsão estatística** | Próximos jogos, Temporada (Monte Carlo), Cenários "E se…", Evolução, Histórico de previsões, Régua histórica e Qualidade do modelo. | Passe o mouse (ou toque) nos **ⓘ** para ver como cada número é calculado. No fim da aba, o rodapé **"Como os cálculos são feitos"** traz o método completo, com as seções da visão atual já abertas. |
+| **5. Previsão estatística** | Próximos jogos, Temporada (Monte Carlo), Cenários "E se…", Evolução, Histórico de previsões, Régua histórica, **Laboratório de acerto** e Qualidade do modelo. | Passe o mouse (ou toque) nos **ⓘ** para ver como cada número é calculado. No fim da aba, o rodapé **"Como os cálculos são feitos"** traz o método completo, com as seções da visão atual já abertas. |
 
-## 4. Mudanças recentes (02/12/2026)
+## 4. Mudanças recentes
+
+### 03/12/2026: várias temporadas, régua de pontos e laboratório de acerto
+
+- **Seletor de temporada** no topo. Cada ano fica em `data/<ano>/`, e o site lembra o último ano aberto. Também dá para abrir um ano direto pelo endereço, com `?ano=2026`.
+- **2026 encerrada + 2027 em pré-temporada**, montada com os 4 que caíram e os 4 que subiram (`config/temporadas.json`), com aviso de tabela de jogos provisória.
+- **Histórico em arquivos leves:** cada temporada passada ocupa cerca de 15 KB em `data/historico/<ano>.json` e é baixada uma vez só. Os brasões ficam em base64 num único `data/escudos.json`.
+- **Régua de pontos** (aba 1, abaixo da tabela; aba 5 → Régua histórica):
+  - responde "com N pontos depois de J jogos, quantos clubes foram campeões, Libertadores ou caíram?";
+  - mostra as linhas de segurança, Libertadores e título (ex.: "com 43 pontos, 95% escaparam") e quanto falta para cada clube;
+  - parâmetros editáveis na tela: janela de pontos, confiança, G-Libertadores e anos usados.
+- **Laboratório de acerto** (aba 5):
+  - mude os pesos dos 7 fatores e a regra de palpite (ex.: "empate quando os dois estão a menos de 5 p.p.") e veja na hora o acerto, o Brier e o log loss rodada a rodada, contra o modelo original, o "só Elo" e o "sempre mandante";
+  - com a temporada encerrada, mostra também em cada rodada quantos rebaixados, o campeão e o G-Lib cada método acertou, e o erro nos pontos finais;
+  - "Copiar pesos (JSON)" leva os pesos para `config/modelo.json`.
+- Links diretos para uma visão da aba 5: `#previsao/laboratorio`, `#previsao/regua`.
+- **Histórico de posição (aba 3):** posições de 1º a 20º à esquerda e clubes à direita. Clicar no clube destaca a linha dele; a fileira de seleção acima do gráfico saiu.
+- **Previsão → Temporada:** a tabela começa na ordem da classificação, e clicar no título de uma coluna ordena por ela (clicar de novo inverte).
+- **Seleção de clubes nos gráficos da aba 5** (Evolução, Régua, Projeção de pontos): uma fileira só de brasões, na ordem da tabela. A barrinha colorida embaixo do brasão é a cor da linha do clube. Dá para selecionar **todos os 20** (botões "Todos" e "Limpar"); quando os nomes não cabem no fim das linhas, a legenda abaixo do gráfico identifica cada clube.
+- **Mini-liga (aba 1):**
+  - escolha 2 ou mais clubes (por exemplo, os de um mesmo estado) e veja a classificação só com os jogos entre eles, com os mesmos critérios de desempate;
+  - mostra o melhor e o pior do grupo e o quadro "quem venceu quem" (até 10 clubes);
+  - segue a rodada e o recorte escolhidos em "Ver tabela";
+  - a seleção fica salva por temporada neste navegador.
+
+### 02/12/2026
 
 - **Aba "Recortes" incorporada à aba 1.** Os recortes (Geral, 1º turno, 2º turno, Mandante, Visitante) viraram um seletor ao lado de "Ver tabela" e podem ser combinados com a rodada. As abas foram renumeradas: são 5, e a Previsão estatística passou a ser a aba 5. Links antigos com `#recortes` abrem a aba 1.
 - **"Ver tabela" com textos mais curtos:** "Atual" (antes "Atual (todos os jogos encerrados)") e "Após rodada N" (antes "Como estava após a rodada N").

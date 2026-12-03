@@ -1,0 +1,15 @@
+{
+ "padrao": 2026,
+ "modo": "real",
+ "provedor": "football_data",
+ "anos": [
+  {
+   "ano": 2026,
+   "status": "encerrada",
+   "rodada_atual": 38,
+   "tabela_provisoria": false,
+   "campeao": "Flamengo",
+   "atualizado_em": "03/12/2026 11:47"
+  }
+ ]
+}

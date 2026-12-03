@@ -1,0 +1,275 @@
+{
+ "jogadores": [
+  {
+   "jogador_id": 192070,
+   "nome": "Kevin Viveros",
+   "time_id": 1768,
+   "jogos": 32,
+   "gols": 21,
+   "assistencias": 3,
+   "penaltis": 4
+  },
+  {
+   "jogador_id": 1077,
+   "nome": "Pedro",
+   "time_id": 1783,
+   "jogos": 38,
+   "gols": 21,
+   "assistencias": 7,
+   "penaltis": 1
+  },
+  {
+   "jogador_id": 91310,
+   "nome": "Kaio Jorge",
+   "time_id": 1771,
+   "jogos": 31,
+   "gols": 16,
+   "assistencias": 3,
+   "penaltis": 4
+  },
+  {
+   "jogador_id": 1327,
+   "nome": "Gabriel Barbosa",
+   "time_id": 6685,
+   "jogos": 31,
+   "gols": 16,
+   "assistencias": 5,
+   "penaltis": 2
+  },
+  {
+   "jogador_id": 178710,
+   "nome": "Samuel Lino",
+   "time_id": 1783,
+   "jogos": 37,
+   "gols": 14,
+   "assistencias": 9,
+   "penaltis": 0
+  },
+  {
+   "jogador_id": 3137,
+   "nome": "Jonathan Calleri",
+   "time_id": 1776,
+   "jogos": 33,
+   "gols": 12,
+   "assistencias": 2,
+   "penaltis": 2
+  },
+  {
+   "jogador_id": 276795,
+   "nome": "Carlos Renê",
+   "time_id": 1782,
+   "jogos": 29,
+   "gols": 12,
+   "assistencias": 3,
+   "penaltis": 0
+  },
+  {
+   "jogador_id": 37833,
+   "nome": "Carlos Vinícius",
+   "time_id": 1767,
+   "jogos": 36,
+   "gols": 11,
+   "assistencias": 2,
+   "penaltis": 2
+  },
+  {
+   "jogador_id": 45490,
+   "nome": "Matheus Pereira",
+   "time_id": 1771,
+   "jogos": 34,
+   "gols": 11,
+   "assistencias": 7,
+   "penaltis": 0
+  },
+  {
+   "jogador_id": 140873,
+   "nome": "Luciano Juba",
+   "time_id": 1777,
+   "jogos": 35,
+   "gols": 11,
+   "assistencias": 2,
+   "penaltis": 5
+  },
+  {
+   "jogador_id": 170698,
+   "nome": "José Manuel López",
+   "time_id": 1769,
+   "jogos": 33,
+   "gols": 10,
+   "assistencias": 7,
+   "penaltis": 0
+  },
+  {
+   "jogador_id": 149704,
+   "nome": "Danilo dos Santos de Oliveira",
+   "time_id": 1770,
+   "jogos": 27,
+   "gols": 10,
+   "assistencias": 2,
+   "penaltis": 0
+  },
+  {
+   "jogador_id": 119594,
+   "nome": "Mauricio",
+   "time_id": 1769,
+   "jogos": 33,
+   "gols": 10,
+   "assistencias": 1,
+   "penaltis": 1
+  },
+  {
+   "jogador_id": 169022,
+   "nome": "Breno Lopes",
+   "time_id": 4241,
+   "jogos": 34,
+   "gols": 10,
+   "assistencias": 2,
+   "penaltis": 0
+  },
+  {
+   "jogador_id": 8491,
+   "nome": "Neymar",
+   "time_id": 6685,
+   "jogos": 19,
+   "gols": 10,
+   "assistencias": 4,
+   "penaltis": 5
+  },
+  {
+   "jogador_id": 42901,
+   "nome": "Luciano",
+   "time_id": 1776,
+   "jogos": 30,
+   "gols": 9,
+   "assistencias": 2,
+   "penaltis": 2
+  },
+  {
+   "jogador_id": 157533,
+   "nome": "John Kennedy",
+   "time_id": 1765,
+   "jogos": 19,
+   "gols": 9,
+   "assistencias": 1,
+   "penaltis": 0
+  },
+  {
+   "jogador_id": 16154,
+   "nome": "Pedro Rocha",
+   "time_id": 4241,
+   "jogos": 37,
+   "gols": 9,
+   "assistencias": 1,
+   "penaltis": 0
+  },
+  {
+   "jogador_id": 192626,
+   "nome": "Kaio César",
+   "time_id": 1779,
+   "jogos": 27,
+   "gols": 9,
+   "assistencias": 3,
+   "penaltis": 0
+  },
+  {
+   "jogador_id": 183580,
+   "nome": "Carlos Eduardo",
+   "time_id": 4364,
+   "jogos": 30,
+   "gols": 8,
+   "assistencias": 0,
+   "penaltis": 0
+  },
+  {
+   "jogador_id": 29012,
+   "nome": "Jorge Carrascal",
+   "time_id": 1783,
+   "jogos": 31,
+   "gols": 8,
+   "assistencias": 9,
+   "penaltis": 1
+  },
+  {
+   "jogador_id": 22061,
+   "nome": "Johan Carbonero",
+   "time_id": 6684,
+   "jogos": 37,
+   "gols": 8,
+   "assistencias": 4,
+   "penaltis": 0
+  },
+  {
+   "jogador_id": 169236,
+   "nome": "Lucas Barbosa",
+   "time_id": 4286,
+   "jogos": 35,
+   "gols": 8,
+   "assistencias": 3,
+   "penaltis": 0
+  },
+  {
+   "jogador_id": 169720,
+   "nome": "Jája Silva",
+   "time_id": 4287,
+   "jogos": 29,
+   "gols": 8,
+   "assistencias": 1,
+   "penaltis": 0
+  },
+  {
+   "jogador_id": 8606,
+   "nome": "Stiven Mendoza",
+   "time_id": 1768,
+   "jogos": 38,
+   "gols": 7,
+   "assistencias": 1,
+   "penaltis": 0
+  },
+  {
+   "jogador_id": 1723,
+   "nome": "Arthur Cabral",
+   "time_id": 1770,
+   "jogos": 35,
+   "gols": 7,
+   "assistencias": 1,
+   "penaltis": 0
+  },
+  {
+   "jogador_id": 21689,
+   "nome": "Hulk",
+   "time_id": 1765,
+   "jogos": 30,
+   "gols": 7,
+   "assistencias": 7,
+   "penaltis": 1
+  },
+  {
+   "jogador_id": 22306,
+   "nome": "Jhon Arias",
+   "time_id": 1769,
+   "jogos": 30,
+   "gols": 7,
+   "assistencias": 3,
+   "penaltis": 0
+  },
+  {
+   "jogador_id": 1543,
+   "nome": "Lucas Paquetá",
+   "time_id": 1783,
+   "jogos": 28,
+   "gols": 7,
+   "assistencias": 1,
+   "penaltis": 0
+  },
+  {
+   "jogador_id": 77159,
+   "nome": "Jefferson Savarino",
+   "time_id": 1765,
+   "jogos": 32,
+   "gols": 7,
+   "assistencias": 2,
+   "penaltis": 1
+  }
+ ],
+ "fonte": "provedor"
+}

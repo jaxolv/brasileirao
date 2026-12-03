@@ -1,0 +1,228 @@
+[
+ {
+  "id": 1777,
+  "nome": "Bahia",
+  "sigla": "BAH",
+  "cidade": "BA 41502-590",
+  "estadio": "Estádio Governador Roberto Santos",
+  "cores": [
+   "Blue",
+   "White",
+   "Red"
+  ]
+ },
+ {
+  "id": 1770,
+  "nome": "Botafogo",
+  "sigla": "BOT",
+  "cidade": "RJ 22290-140",
+  "estadio": "Estádio Nilton Santos",
+  "cores": [
+   "Black",
+   "White"
+  ]
+ },
+ {
+  "id": 4286,
+  "nome": "Bragantino",
+  "sigla": "RBB",
+  "cidade": "SP 12914-410",
+  "estadio": "Estádio Nabi Abi Chedid",
+  "cores": [
+   "White",
+   "Black"
+  ]
+ },
+ {
+  "id": 1772,
+  "nome": "Chapecoense",
+  "sigla": "CHA",
+  "cidade": "SC 89801-445",
+  "estadio": "Arena Condá",
+  "cores": [
+   "Green",
+   "White"
+  ]
+ },
+ {
+  "id": 4287,
+  "nome": "Clube do Remo",
+  "sigla": "CRE",
+  "cidade": "PA 66035-170",
+  "estadio": "Estádio Estadual Jornalista Edgar Augusto Proença",
+  "cores": [
+   "Navy Blue",
+   "White"
+  ]
+ },
+ {
+  "id": 1779,
+  "nome": "Corinthians",
+  "sigla": "COR",
+  "cidade": "SP 03087-000",
+  "estadio": "Neo Química Arena",
+  "cores": [
+   "Black",
+   "White"
+  ]
+ },
+ {
+  "id": 4241,
+  "nome": "Coritiba",
+  "sigla": "COR",
+  "cidade": "PR 80060-195",
+  "estadio": "Estádio Major Antônio Couto Pereira",
+  "cores": [
+   "Green",
+   "White"
+  ]
+ },
+ {
+  "id": 1771,
+  "nome": "Cruzeiro",
+  "sigla": "CRU",
+  "cidade": "MG 30140-062",
+  "estadio": "Estádio Governador Magalhães Pinto",
+  "cores": [
+   "Blue",
+   "White"
+  ]
+ },
+ {
+  "id": 1783,
+  "nome": "Flamengo",
+  "sigla": "FLA",
+  "cidade": "RJ null",
+  "estadio": "Estadio Jornalista Mário Filho",
+  "cores": [
+   "Red",
+   "Black",
+   "White"
+  ]
+ },
+ {
+  "id": 1765,
+  "nome": "Fluminense",
+  "sigla": "FLU",
+  "cidade": "RJ 22231-220",
+  "estadio": "Estadio Jornalista Mário Filho",
+  "cores": [
+   "Maroon",
+   "Green",
+   "White"
+  ]
+ },
+ {
+  "id": 1767,
+  "nome": "Grêmio",
+  "sigla": "FBP",
+  "cidade": "RS 90250-590",
+  "estadio": "Arena do Grêmio",
+  "cores": [
+   "Blue",
+   "Black",
+   "White"
+  ]
+ },
+ {
+  "id": 6684,
+  "nome": "Internacional",
+  "sigla": "SCI",
+  "cidade": "RS 90810-240",
+  "estadio": "Estádio José Pinheiro Borba",
+  "cores": [
+   "Red",
+   "White"
+  ]
+ },
+ {
+  "id": 1766,
+  "nome": "Mineiro",
+  "sigla": "CAM",
+  "cidade": "MG 30180-111",
+  "estadio": "Estádio Raimundo Sampaio",
+  "cores": [
+   "Black",
+   "White"
+  ]
+ },
+ {
+  "id": 4364,
+  "nome": "Mirassol",
+  "sigla": "MIR",
+  "cidade": "SP null",
+  "estadio": "Estádio José Maria de Campos Maia",
+  "cores": [
+   "Green",
+   "Yellow"
+  ]
+ },
+ {
+  "id": 1769,
+  "nome": "Palmeiras",
+  "sigla": "PAL",
+  "cidade": "SP 05005-030",
+  "estadio": "Allianz Parque",
+  "cores": [
+   "Green",
+   "White"
+  ]
+ },
+ {
+  "id": 1768,
+  "nome": "Paranaense",
+  "sigla": "CAP",
+  "cidade": "PR 81930-160",
+  "estadio": "Estádio Joaquim Américo Guimarães",
+  "cores": [
+   "Black",
+   "White",
+   "Red"
+  ]
+ },
+ {
+  "id": 6685,
+  "nome": "Santos",
+  "sigla": "SAN",
+  "cidade": "SP 11075-501",
+  "estadio": "Estádio Urbano Caldeira",
+  "cores": [
+   "Black",
+   "White"
+  ]
+ },
+ {
+  "id": 1776,
+  "nome": "São Paulo",
+  "sigla": "PAU",
+  "cidade": "SP null",
+  "estadio": "Estádio do Morumbi",
+  "cores": [
+   "White",
+   "Red",
+   "Black"
+  ]
+ },
+ {
+  "id": 1780,
+  "nome": "Vasco da Gama",
+  "sigla": "VAS",
+  "cidade": "RJ 20921-060",
+  "estadio": "Estádio Club de Regatas Vasco da Gama",
+  "cores": [
+   "Black",
+   "White"
+  ]
+ },
+ {
+  "id": 1782,
+  "nome": "Vitória",
+  "sigla": "VIT",
+  "cidade": "BA 41750-240",
+  "estadio": "Estádio Manoel Barradas",
+  "cores": [
+   "Red",
+   "Black"
+  ]
+ }
+]

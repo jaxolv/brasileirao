@@ -1,8 +1,10 @@
 """Reconstrói as temporadas anteriores rodada a rodada (régua histórica).
 
-Entrada: `data/historico_partidas.json` (uma chamada `fixtures` por temporada,
-guardada em formato compacto [rodada, data_utc, mandante, visitante, gm, gv]).
-Saídas:
+Entrada: `data/historico/<ano>.json`, um arquivo leve por temporada (uma
+chamada `fixtures` por ano, guardada em formato compacto
+[rodada, data_utc, mandante, visitante, gm, gv]). Uma temporada só é baixada
+uma vez: depois fica no disco e no repositório.
+Saídas (na pasta da temporada escolhida, data/<ano>/):
 - `data/historico_temporadas.json`: pontos, posição, saldo, jogos e
   aproveitamento de cada clube após cada rodada, o desfecho e a régua
   (mínimo, mediana e máximo de pontos de campeões, G4, 16º e rebaixados);
@@ -15,7 +17,50 @@ from __future__ import annotations
 import statistics
 
 from classificacao import classificar
-from utils import TOTAL_RODADAS, local_day
+from utils import STATUS_ENCERRADO, TOTAL_RODADAS, local_day, read_json, root_path, write_json
+
+PASTA = "historico"
+
+
+# ------------------------------------------------------------ armazenamento (um arquivo por ano)
+
+def ler_historico(provedor: str) -> dict:
+    """{ano: {"times", "partidas"}} de data/historico/, só da mesma fonte de dados
+    (os ids de clubes mudam de um provedor para outro e o demo é fictício)."""
+    pasta = root_path(PASTA)
+    out = {}
+    if not pasta.exists():
+        return out
+    for arq in sorted(pasta.glob("[0-9][0-9][0-9][0-9].json")):
+        dados = read_json(arq, None) or {}
+        if dados.get("provedor") == provedor and dados.get("partidas"):
+            out[arq.stem] = {"times": dados["times"], "partidas": dados["partidas"]}
+    return out
+
+
+def gravar_ano(ano, dados: dict, provedor: str, origem: str) -> None:
+    write_json(root_path(f"{PASTA}/{ano}.json"),
+               {"ano": int(ano), "provedor": provedor, "origem": origem, "times": dados["times"],
+                "partidas": dados["partidas"]}, compact=True)
+
+
+def ler_controle() -> dict:
+    """Anos que a fonte não entregou (tenta de novo só depois de uma semana)."""
+    return read_json(root_path(f"{PASTA}/_indisponiveis.json"), {}) or {}
+
+
+def gravar_controle(controle: dict) -> None:
+    write_json(root_path(f"{PASTA}/_indisponiveis.json"), controle)
+
+
+def temporada_para_compacta(partidas: list[dict], times: list[dict]) -> dict | None:
+    """Partidas normalizadas de uma temporada encerrada → formato compacto do histórico.
+    None se a temporada ainda não acabou (não vira histórico pela metade)."""
+    linhas = [[p.get("rodada"), p.get("data_utc"), p["mandante_id"], p["visitante_id"], p["gols_mandante"], p["gols_visitante"]]
+              for p in partidas if p["status"] == STATUS_ENCERRADO and p.get("gols_mandante") is not None]
+    if len(times) != 20 or len(linhas) < 380:
+        return None
+    return {"times": {str(t["id"]): t["nome"] for t in times}, "partidas": linhas}
 
 
 def compactas_para_partidas(linhas: list) -> list[dict]:

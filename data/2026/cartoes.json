@@ -1,0 +1,148 @@
+{
+ "jogadores": {
+  "amarelos": [],
+  "vermelhos": []
+ },
+ "times": [
+  {
+   "time_id": 1777,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  },
+  {
+   "time_id": 1770,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  },
+  {
+   "time_id": 4286,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  },
+  {
+   "time_id": 1772,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  },
+  {
+   "time_id": 4287,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  },
+  {
+   "time_id": 1779,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  },
+  {
+   "time_id": 4241,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  },
+  {
+   "time_id": 1771,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  },
+  {
+   "time_id": 1783,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  },
+  {
+   "time_id": 1765,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  },
+  {
+   "time_id": 1767,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  },
+  {
+   "time_id": 6684,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  },
+  {
+   "time_id": 1766,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  },
+  {
+   "time_id": 4364,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  },
+  {
+   "time_id": 1769,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  },
+  {
+   "time_id": 1768,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  },
+  {
+   "time_id": 6685,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  },
+  {
+   "time_id": 1776,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  },
+  {
+   "time_id": 1780,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  },
+  {
+   "time_id": 1782,
+   "amarelos": 0,
+   "vermelhos": 0,
+   "jogos": 38,
+   "posse_media": null
+  }
+ ]
+}

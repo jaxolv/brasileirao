@@ -72,6 +72,26 @@ h3 { font-size: var(--fs-md); margin: var(--space-4) 0 var(--space-2); }
 .topo__info { color: var(--text-2); font-size: var(--fs-sm); }
 .selo-demo { background: #fff4d6; color: #6b4a00; border: 1px solid #f2c94c; border-radius: 99px; padding: 1px 10px; font-size: var(--fs-xs); font-weight: 600; }
 @media (prefers-color-scheme: dark) { .selo-demo { background: #3a2e0a; color: #f8d77a; border-color: #7a5d12; } }
+.topo__ano { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--text-2); font-weight: 600; }
+.topo__ano select { font-weight: 700; color: var(--text); min-height: 36px; padding: 4px 8px; }
+.selo-status { border-radius: 99px; padding: 1px 10px; font-size: var(--fs-xs); font-weight: 600; background: var(--accent-soft); color: var(--accent); }
+.selo-status--pre { background: var(--surface-2); color: var(--text-2); border: 1px dashed var(--border); }
+.selo-status--fim { background: var(--win-bg); color: var(--win); }
+.aviso-pre { border-left: 4px solid var(--accent); }
+.clubes-mov { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 6px 0; }
+.clubes-mov .clube { font-size: var(--fs-sm); }
+.regua-chips { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); margin: var(--space-2) 0 var(--space-3); }
+.regua-chip { background: var(--surface-2); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--fs-sm); position: relative; }
+.regua-chip b { display: block; font-size: var(--fs-lg); font-variant-numeric: tabular-nums; }
+.regua-chip .ajuda { position: absolute; top: 4px; right: 4px; }
+.regua-cfg { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; font-size: var(--fs-sm); }
+.regua-cfg label { display: inline-flex; gap: 6px; align-items: center; color: var(--text-2); }
+.regua-cfg select, .regua-cfg input[type="number"] { min-height: 34px; padding: 3px 6px; }
+.prob-trio { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.barra-mini { display: inline-block; height: 8px; border-radius: 4px; vertical-align: middle; margin-right: 4px; background: var(--s1); }
+tr.destaque-linha td { background: var(--accent-soft); }
+.lab-tab td.bom { color: var(--win); font-weight: 700; }
+.lab-tab td.ruim { color: var(--loss); font-weight: 700; }
 .avisos { max-width: 1280px; margin: var(--space-2) auto 0; }
 .avisos summary { cursor: pointer; font-size: var(--fs-sm); color: var(--text-2); }
 .avisos ul { margin: var(--space-1) 0 0; padding-left: var(--space-6); font-size: var(--fs-sm); }
@@ -95,6 +115,7 @@ main { max-width: 1280px; margin: 0 auto; padding: var(--space-4); }
 .btn--primario:hover { filter: brightness(1.08); background: var(--accent); }
 .btn--perigo { color: var(--loss); }
 .btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn--mini { padding: 3px 10px; min-height: 30px; font-size: var(--fs-xs); }
 .btn-icone { border: 0; background: none; cursor: pointer; padding: 2px 6px; min-width: 28px; min-height: 28px; border-radius: 50%; color: var(--text-2); }
 .btn-icone:hover { background: var(--surface-2); color: var(--text); }
 select, input[type="text"], input[type="number"] { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius-sm); padding: 6px 10px; min-height: 40px; }
@@ -103,6 +124,10 @@ select, input[type="text"], input[type="number"] { border: 1px solid var(--borde
 .segmentado button:last-child { border-right: 0; }
 .segmentado button[aria-pressed="true"] { background: var(--accent); color: var(--accent-contrast); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.th-ordenar { all: unset; cursor: pointer; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; border-radius: 4px; padding: 2px 2px; }
+.th-ordenar:hover { color: var(--text); text-decoration: underline; }
+.th-ordenar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.th-ordenar.ativa { color: var(--accent); }
 .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--surface); border-radius: 99px; padding: 3px 10px 3px 4px; cursor: pointer; font-size: var(--fs-sm); min-height: 34px; }
 .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 .chip .cor { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
@@ -198,6 +223,38 @@ table.tab { border-collapse: separate; border-spacing: 0; width: 100%; font-size
 .grafico .grade line { stroke: var(--grid); stroke-width: 1; }
 .grafico .linha { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .grafico .linha.apagada { stroke: var(--muted-line); stroke-width: 1.2; opacity: .55; }
+.grafico .rotulo-clicavel { cursor: pointer; outline: none; }
+.grafico .rotulo-fundo { fill: transparent; }
+.grafico .rotulo-clicavel:hover .rotulo-fundo { fill: var(--surface-2); }
+.grafico .rotulo-fundo.ativo { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; }
+.grafico .rotulo-clicavel:focus-visible .rotulo-fundo { stroke: var(--accent); stroke-width: 2; }
+/* seletor de clubes só com brasões, na ordem da tabela */
+.escudos-sel { display: grid; grid-template-columns: repeat(var(--colunas, 20), 44px); gap: 4px; margin: 4px 0 8px; overflow-x: auto; padding-bottom: 2px; }
+.escudo-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius-sm); padding: 5px 2px 4px; cursor: pointer; min-height: 44px; }
+.escudo-btn img { width: 26px; height: 26px; }
+.escudo-btn img, .escudo-btn > span:first-child { opacity: .45; filter: grayscale(.6); transition: opacity .15s, filter .15s; }
+.escudo-btn:hover img { opacity: .85; filter: none; }
+.escudo-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.escudo-btn[aria-pressed="true"] img, .escudo-btn[aria-pressed="true"] > span:first-child { opacity: 1; filter: none; }
+.escudo-btn .barra-cor { display: block; width: 70%; height: 4px; border-radius: 2px; background: transparent; }
+@media (max-width: 720px) { .escudos-sel { --colunas: 10 !important; } }
+.seletor-clubes__topo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 4px; }
+.seletor-clubes__topo > span { margin-right: 4px; }
+/* Mini-liga (aba 1): tabela só com os jogos entre os clubes escolhidos */
+.mini-liga__presets { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.mini-liga__destaque { background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); margin: var(--space-2) 0; font-size: var(--fs-sm); }
+.cruzado { border-collapse: separate; border-spacing: 3px; font-size: var(--fs-xs); }
+.cruzado th { font-weight: 600; color: var(--text-2); padding: 2px 4px; white-space: nowrap; }
+.cruzado thead th img, .cruzado tbody th img { vertical-align: middle; }
+.cruzado td { background: var(--surface-2); border-radius: 6px; padding: 4px 6px; text-align: center; min-width: 62px; vertical-align: top; }
+.cruzado td.diag { background: transparent; }
+.cruzado .pts { display: block; font-weight: 700; font-size: var(--fs-sm); }
+.cruzado .jogo { display: block; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cruzado .jogo.V { color: var(--win); } .cruzado .jogo.D { color: var(--loss); } .cruzado .jogo.E { color: var(--text-2); }
+.cruzado .jogo.pend { color: var(--text-3); font-style: italic; }
+.cruzado td.n6 { background: color-mix(in srgb, var(--win) 28%, var(--surface-2)); }
+.cruzado td.n4 { background: color-mix(in srgb, var(--win) 14%, var(--surface-2)); }
+.cruzado td.n0 { background: color-mix(in srgb, var(--loss) 22%, var(--surface-2)); }
 .grafico .alvo { fill: transparent; cursor: crosshair; }
 .grafico .mira { stroke: var(--text-3); stroke-dasharray: 3 3; }
 .legenda-grafico { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: var(--fs-xs); color: var(--text-2); margin: 6px 0; }
@@ -285,6 +342,9 @@ table.tab { border-collapse: separate; border-spacing: 0; width: 100%; font-size
 <header class="topo">
   <div class="topo__linha">
     <h1 id="titulo">Painel do Brasileirão Série A</h1>
+    <label class="topo__ano" id="rotulo-ano" hidden><span>Temporada</span>
+      <select id="sel-ano" aria-label="Escolher a temporada"></select></label>
+    <span class="selo-status" id="selo-status" hidden></span>
     <span class="topo__info" id="info-atualizacao">Carregando dados…</span>
     <span class="selo-demo" id="selo-demo" hidden>DADOS FICTÍCIOS (modo demo)</span>
   </div>
@@ -845,21 +905,57 @@ var Core = (function () {
   'use strict';
 
   /* ---------- 1. Configuração ---------- */
-  var ARQUIVOS = {
-    essenciais: {
-      meta: 'data/meta.json', times: 'data/times.json', escudos: 'data/escudos.json',
-      partidas: 'data/partidas.json', vagasCfg: 'config/vagas.json', competicoes: 'data/competicoes_externas.json'
-    },
-    secundarios: {
-      artilheiros: 'data/artilheiros.json', assistencias: 'data/assistencias.json', cartoes: 'data/cartoes.json',
-      desfalques: 'data/desfalques.json', forma: 'data/forma_externa.json', anos: 'data/historico_anos.json'
-    },
-    previsao: {
-      modelo: 'data/modelo_saida.json', probs: 'data/historico_probabilidades.json',
-      previsoes: 'data/historico_previsoes.json', temporadas: 'data/historico_temporadas.json',
-      qualidade: 'data/qualidade_modelo.json'
-    }
-  };
+  // data/temporadas.json lista os anos; cada ano tem a sua pasta data/<ano>/.
+  // escudos.json (brasões em base64) é um só para todos os anos.
+  var INDICE = 'data/temporadas.json';
+  var ARQUIVOS = montarArquivos(null);
+  function montarArquivos(ano) {
+    var p = 'data/' + (ano ? ano + '/' : '');
+    ARQUIVOS = {
+      essenciais: {
+        meta: p + 'meta.json', times: p + 'times.json', escudos: 'data/escudos.json',
+        partidas: p + 'partidas.json', vagasCfg: 'config/vagas.json', competicoes: p + 'competicoes_externas.json'
+      },
+      secundarios: {
+        artilheiros: p + 'artilheiros.json', assistencias: p + 'assistencias.json', cartoes: p + 'cartoes.json',
+        desfalques: p + 'desfalques.json', forma: p + 'forma_externa.json', anos: p + 'historico_anos.json'
+      },
+      previsao: {
+        modelo: p + 'modelo_saida.json', probs: p + 'historico_probabilidades.json',
+        previsoes: p + 'historico_previsoes.json', temporadas: p + 'historico_temporadas.json',
+        qualidade: p + 'qualidade_modelo.json'
+      }
+    };
+    if (window.__APP__) window.__APP__.ARQUIVOS = ARQUIVOS;
+    return ARQUIVOS;
+  }
+  /** Ano a abrir: ?ano=… no endereço, depois o último escolhido neste navegador, depois o padrão do índice. */
+  function escolherAno(indice) {
+    var anos = (indice.anos || []).map(function (a) { return String(a.ano); });
+    var pedido = new URLSearchParams(location.search).get('ano');
+    var salvo = null;
+    try { salvo = localStorage.getItem('painel_ano'); } catch (e) { /* armazenamento indisponível */ }
+    if (pedido && anos.indexOf(pedido) >= 0) return Number(pedido);
+    if (salvo && anos.indexOf(salvo) >= 0) return Number(salvo);
+    return Number(indice.padrao || anos[anos.length - 1]);
+  }
+  var STATUS_TEMPORADA = { encerrada: 'encerrada', em_andamento: 'em andamento', pre_temporada: 'pré-temporada' };
+  function seletorAno(indice, ano) {
+    var sel = document.getElementById('sel-ano');
+    limpar(sel);
+    (indice.anos || []).slice().reverse().forEach(function (a) {
+      var txt = a.ano + ' — ' + (STATUS_TEMPORADA[a.status] || a.status) + (a.campeao ? ' (campeão: ' + a.campeao + ')' : '') +
+        (a.status === 'em_andamento' ? ' (rodada ' + a.rodada_atual + ')' : '');
+      sel.appendChild(el('option', { value: a.ano, texto: txt }));
+    });
+    sel.value = ano;
+    document.getElementById('rotulo-ano').hidden = (indice.anos || []).length < 1;
+    sel.addEventListener('change', function () {
+      try { localStorage.setItem('painel_ano', sel.value); } catch (e) { /* segue sem lembrar */ }
+      // recarrega a página com o outro ano: todos os cálculos e caches recomeçam do zero
+      location.href = location.pathname + '?ano=' + sel.value + location.hash;
+    });
+  }
   var ZONA_ROTULO = {
     lib_grupos: 'Libertadores — fase de grupos', lib_preliminar: 'Libertadores — fase preliminar',
     sula: 'Sul-Americana', rebaixamento: 'Rebaixamento'
@@ -871,7 +967,7 @@ var Core = (function () {
     sorteio: 'empate total — sorteio CBF'
   };
   var SERIES = ['--s1', '--s2', '--s3', '--s4', '--s5', '--s6', '--s7', '--s8'];
-  var MAX_DESTAQUES = 8;
+  var MAX_DESTAQUES = 20; // todos os clubes podem ser destacados ao mesmo tempo
 
   var D = {};          // dados carregados
   var E = {            // estado da interface
@@ -953,7 +1049,10 @@ var Core = (function () {
   Selecao.prototype.definir = function (ids) { var self = this; this.slots = {}; this.ordem = []; ids.slice(0, this.max).forEach(function (i) { self.alternar(i); }); };
   Selecao.prototype.cor = function (id) {
     if (!this.tem(id)) return css('--muted-line');
-    return this.paleta ? this.paleta[this.slots[id] % this.paleta.length] : css(SERIES[this.slots[id]]);
+    var slot = this.slots[id];
+    if (this.paleta) return this.paleta[slot % this.paleta.length];
+    // as 8 primeiras usam as cores-padrão do tema; da 9ª em diante, a paleta de 20 (do fim para o começo, para não repetir tons)
+    return slot < SERIES.length ? css(SERIES[slot]) : PALETA_20[PALETA_20.length - 1 - (slot - SERIES.length) % PALETA_20.length];
   };
   // 20 cores distintas (legíveis no claro e no escuro) para o histórico com todos os clubes destacados
   var PALETA_20 = ['#257de0', '#f47230', '#00a383', '#d63b3b', '#6a4ce2', '#d99a00', '#e05a9b', '#2e9e3e', '#8b5a2b', '#0aa5c8',
@@ -993,6 +1092,8 @@ var Core = (function () {
     D.cap = D.meta.capacidades || {};
     D.donos = Core.donosDasCompeticoes(D.vagasCfg, D.competicoes || {});
     D.cacheTabelas = {};
+    var enc = D.encerradas.length;
+    D.statusTemporada = D.meta.status_temporada || (enc === 0 ? 'pre_temporada' : enc >= D.partidas.length ? 'encerrada' : 'em_andamento');
   }
 
   /** Classificação com cache (mesma função para todas as abas — fonte única de verdade). */
@@ -1013,7 +1114,7 @@ var Core = (function () {
       el('p', { texto: msg }),
       el('p', { classe: 'muted', texto: arquivo
         ? 'Você abriu o arquivo direto do computador. O navegador bloqueia a leitura dos JSON assim. Rode na pasta do projeto: python -m http.server 8000 e abra http://localhost:8000'
-        : 'Gere os dados com: python rodar_api.py --demo (teste) ou python rodar_api.py (dados reais) e publique a pasta data/.' })
+        : 'Gere os dados com: python rodar_api.py --demo (teste) ou python rodar_api.py --temporada 2026 2027 (dados reais) e publique a pasta data/.' })
     ]));
     document.getElementById('info-atualizacao').textContent = 'Dados indisponíveis';
   }
@@ -1022,8 +1123,13 @@ var Core = (function () {
     var m = D.meta;
     document.getElementById('titulo').textContent = 'Brasileirão Série A ' + m.temporada;
     document.title = 'Brasileirão Série A ' + m.temporada + ' — painel';
-    var info = 'Atualizado em ' + (m.atualizado_em || '—') + ' · Rodada atual: ' + (m.rodada_atual || '—') + ' de ' + (m.total_rodadas || 38);
-    if (m.modo === 'demo' && m.agora_referencia_br) info += ' · "agora" simulado: ' + m.agora_referencia_br;
+    var st = D.statusTemporada, selo = document.getElementById('selo-status');
+    selo.hidden = false;
+    selo.className = 'selo-status' + (st === 'pre_temporada' ? ' selo-status--pre' : st === 'encerrada' ? ' selo-status--fim' : '');
+    selo.textContent = st === 'pre_temporada' ? 'Pré-temporada' + (m.tabela_provisoria ? ' · tabela de jogos provisória' : '') :
+      st === 'encerrada' ? 'Temporada encerrada' : 'Em andamento';
+    var info = 'Atualizado em ' + (m.atualizado_em || '—') + (st === 'pre_temporada' ? '' : ' · Rodada ' + (m.rodada_atual || '—') + ' de ' + (m.total_rodadas || 38));
+    if (m.modo === 'demo' && m.agora_referencia_br && st === 'em_andamento') info += ' · "agora" simulado: ' + m.agora_referencia_br;
     document.getElementById('info-atualizacao').textContent = info;
     document.getElementById('selo-demo').hidden = m.modo !== 'demo';
     var avisos = (m.avisos || []).slice();
@@ -1230,9 +1336,12 @@ var Core = (function () {
       ['GP', 'num ocultar-celular'], ['GC', 'num ocultar-celular'], ['SG', 'num'], ['CA', 'num ocultar-celular'], ['CV', 'num ocultar-celular'], ['%', 'num'],
       ['Últimos 5', ''], ['Var.', 'num'], ['', '']];
     var titulos = { P: 'Pontos', J: 'Jogos', V: 'Vitórias', E: 'Empates', D: 'Derrotas', GP: 'Gols pró', GC: 'Gols contra', SG: 'Saldo de gols', CA: 'Cartões amarelos', CV: 'Cartões vermelhos', '%': 'Aproveitamento', 'Var.': 'Variação desde a rodada anterior' };
+    // op.ocultar: nomes de colunas a esconder (ex.: a mini-liga não tem cartões nem variação)
+    var ocultar = op.ocultar || [];
+    var visivel = function (_, i) { return ocultar.indexOf(cols[i][0]) < 0; };
     var thead = el('thead', {}, el('tr', {}, cols.map(function (c) {
       return el('th', { scope: 'col', classe: c[1], title: titulos[c[0]] || null }, c[0] ? c[0] : el('span', { classe: 'sr-only', texto: 'Detalhes' }));
-    })));
+    }).filter(visivel)));
     t.appendChild(thead);
     var tb = el('tbody');
     linhas.forEach(function (l) {
@@ -1264,7 +1373,7 @@ var Core = (function () {
           l.ultimos.map(function (r) { return el('span', { classe: 'bola bola-' + r, texto: r }); }))),
         el('td', { classe: 'num' }, varCel),
         el('td', {}, info)
-      ]));
+      ].filter(visivel)));
     });
     t.appendChild(tb);
     wrap.appendChild(t);
@@ -1316,6 +1425,7 @@ var Core = (function () {
     pct: pct, num: num, sinal: sinal, time: time, nome: nome, escudo: escudo, clubeRotulo: clubeRotulo,
     resultadoDe: resultadoDe, placarTexto: placarTexto, STATUS_ROTULO: STATUS_ROTULO, Selecao: Selecao, PALETA_20: PALETA_20,
     carregarJSON: carregarJSON, carregarGrupo: carregarGrupo, carregarPrevisao: carregarPrevisao,
+    INDICE: INDICE, montarArquivos: montarArquivos, escolherAno: escolherAno, seletorAno: seletorAno,
     prepararDados: prepararDados, tabela: tabela, vagasDe: vagasDe, mostrarErroFatal: mostrarErroFatal,
     cabecalho: cabecalho, irPara: irPara, iniciarAbas: iniciarAbas, renderizadores: renderizadores, invalidar: invalidar,
     mostrarTip: mostrarTip, esconderTip: esconderTip, comTip: comTip, abrirModal: abrirModal, iniciarModal: iniciarModal,
@@ -1397,18 +1507,36 @@ var Core = (function () {
     });
     // rótulos no fim das linhas: afasta os que ficariam um em cima do outro
     rotulosFinais.sort(function (a, b) { return a.y - b.y; });
-    for (var k = 1; k < rotulosFinais.length; k++) {
-      if (rotulosFinais[k].y - rotulosFinais[k - 1].y < 18) rotulosFinais[k].y = rotulosFinais[k - 1].y + 18;
+    // espaçamento entre rótulos: 18px se couber; aperta até 11px; abaixo disso some (a legenda identifica as linhas),
+    // exceto quando o rótulo é o botão de destaque (aoClicarSerie), que precisa aparecer sempre
+    var topoRot = m.t, baseRot = H - 4;
+    var passoRot = rotulosFinais.length > 1 ? Math.min(18, (baseRot - topoRot) / (rotulosFinais.length - 1)) : 18;
+    if (passoRot < 14 && !op.aoClicarSerie) rotulosFinais = rotulosFinais.filter(function (r) { return r.texto; });
+    // duas passadas: afasta para baixo (sem passar do topo) e depois para cima (sem passar da base)
+    rotulosFinais.forEach(function (r, k) {
+      r.y = Math.max(r.y, topoRot, k ? rotulosFinais[k - 1].y + passoRot : topoRot);
+    });
+    for (var k = rotulosFinais.length - 1; k >= 0; k--) {
+      rotulosFinais[k].y = Math.min(rotulosFinais[k].y, k < rotulosFinais.length - 1 ? rotulosFinais[k + 1].y - passoRot : baseRot);
     }
-    var excesso = rotulosFinais.length ? rotulosFinais[rotulosFinais.length - 1].y - (H - 4) : 0;
-    if (excesso > 0) rotulosFinais.forEach(function (r) { r.y -= excesso; });
+    var tamEscudo = Math.max(12, Math.min(18, passoRot));
+    var camadaRotulos = sv('g');
     rotulosFinais.forEach(function (r) {
       if (r.texto) { svg.appendChild(sv('text', { x: r.x + 6, y: r.y + 4, style: 'fill:var(--text-2);font-style:italic' }, [r.texto])); return; }
       var s = r.s;
-      if (s.escudoId && D.escudos[s.escudoId]) svg.appendChild(sv('image', { href: D.escudos[s.escudoId], x: r.x + 4, y: r.y - 9, width: 18, height: 18, opacity: r.apagado ? 0.45 : null }));
-      if (!r.apagado && op.rotuloTodos) svg.appendChild(sv('circle', { cx: r.x + 30, cy: r.y, r: 4, fill: s.cor }));
-      svg.appendChild(sv('text', { x: r.x + (op.rotuloTodos ? 38 : 25), y: r.y + 4, style: r.apagado ? 'fill:var(--text-3)' : 'fill:var(--text);font-weight:600' }, [s.rotuloCurto || s.nome]));
+      // aoClicarSerie: o rótulo vira botão (clique ou Enter/Espaço destaca a linha do clube)
+      var g = op.aoClicarSerie ? sv('g', { class: 'rotulo-clicavel', tabindex: 0, role: 'button', 'data-serie': s.id, 'aria-pressed': s.foco ? 'true' : 'false', 'aria-label': 'Destacar a linha de ' + s.nome }) : camadaRotulos;
+      if (op.aoClicarSerie) {
+        g.appendChild(sv('rect', { x: r.x + 2, y: r.y - 10, width: m.r - 6, height: 20, rx: 4, class: 'rotulo-fundo' + (s.foco ? ' ativo' : '') }));
+        g.addEventListener('click', function () { op.aoClicarSerie(s.id); });
+        g.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); op.aoClicarSerie(s.id); } });
+        camadaRotulos.appendChild(g);
+      }
+      if (s.escudoId && D.escudos[s.escudoId]) g.appendChild(sv('image', { href: D.escudos[s.escudoId], x: r.x + 4, y: r.y - tamEscudo / 2, width: tamEscudo, height: tamEscudo, opacity: r.apagado ? 0.45 : null }));
+      if (!r.apagado && op.rotuloTodos) g.appendChild(sv('circle', { cx: r.x + 30, cy: r.y, r: 4, fill: s.cor }));
+      g.appendChild(sv('text', { x: r.x + (op.rotuloTodos ? 38 : 25), y: r.y + 4, style: r.apagado ? 'fill:var(--text-3)' : 'fill:var(--text);font-weight:' + (s.foco ? 800 : 600) }, [s.rotuloCurto || s.nome]));
     });
+    svg.appendChild(camadaRotulos);
     // camada de interação
     var mira = sv('line', { class: 'mira', y1: m.t, y2: m.t + ih, x1: 0, x2: 0, style: 'display:none' });
     var marcas = sv('g');
@@ -1465,17 +1593,30 @@ var Core = (function () {
     ]);
   }
 
+  /** Seletor de clubes só com brasões, na ordem da tabela atual (como as prateleiras da aba Confrontos).
+   *  A barrinha embaixo do brasão tem a cor da linha do clube no gráfico. */
   function seletorClubes(sel, aoMudar, ids) {
-    ids = ids || D.times.map(function (t) { return t.id; });
-    var box = el('div', { classe: 'chips', role: 'group', 'aria-label': 'Clubes destacados no gráfico' });
+    var atual = A.tabela(null), pos = {};
+    atual.forEach(function (l) { pos[l.time_id] = l.pos; });
+    ids = ids || atual.map(function (l) { return l.time_id; });
+    var box = el('div', { classe: 'escudos-sel', role: 'group', estilo: '--colunas:' + ids.length,
+      'aria-label': 'Clubes na ordem da tabela: clique para destacar ou tirar o destaque' });
     ids.forEach(function (id) {
-      var b = el('button', { type: 'button', classe: 'chip', 'aria-pressed': sel.tem(id) ? 'true' : 'false' }, [
-        el('span', { classe: 'cor', estilo: 'background:' + sel.cor(id) }), A.escudo(id, 20), A.time(id).sigla || A.nome(id)]);
-      b.title = A.nome(id);
+      var ativo = sel.tem(id);
+      var b = el('button', { type: 'button', classe: 'escudo-btn', 'aria-pressed': ativo ? 'true' : 'false', title: (pos[id] ? pos[id] + 'º ' : '') + A.nome(id),
+        'aria-label': (pos[id] ? pos[id] + 'º ' : '') + A.nome(id) }, [A.escudo(id, 26), el('span', { classe: 'barra-cor', estilo: ativo ? 'background:' + sel.cor(id) : null })]);
       b.addEventListener('click', function () { if (sel.alternar(id)) aoMudar(); });
       box.appendChild(b);
     });
-    return box;
+    var acao = function (rotulo, ids2, aviso) {
+      return el('button', { type: 'button', classe: 'btn btn--mini', texto: rotulo, on: { click: function () { sel.definir(ids2); aoMudar(); A.anunciar(aviso); } } });
+    };
+    var n = sel.ordem.length;
+    return el('div', { classe: 'seletor-clubes' }, [
+      el('div', { classe: 'seletor-clubes__topo' }, [
+        el('span', { classe: 'xs muted', role: 'status', texto: n === ids.length ? 'Todos os ' + n + ' clubes selecionados' : n ? n + ' de ' + ids.length + ' clubes selecionados' : 'Nenhum clube selecionado' }),
+        acao('Todos', ids, 'Todos os clubes selecionados'), acao('Limpar', [], 'Seleção limpa')]),
+      box]);
   }
 
   function faixasZonas(vg, linhas) {
@@ -1493,9 +1634,10 @@ var Core = (function () {
     ['mandante', 'Mandante', { mando: 'mandante' }, 'só jogos em casa'], ['visitante', 'Visitante', { mando: 'visitante' }, 'só jogos fora de casa']];
   A.renderizadores.tabela = function (painel) {
     limpar(painel);
-    var R = Math.max(D.rodadaAtual, 1);
+    if (D.statusTemporada === 'pre_temporada') painel.appendChild(avisoPreTemporada());
+    var R = D.rodadaAtual;
     var sel = el('select', { id: 'sel-rodada-tabela' });
-    sel.appendChild(el('option', { value: '', texto: 'Atual' }));
+    sel.appendChild(el('option', { value: '', texto: D.statusTemporada === 'pre_temporada' ? 'Antes da 1ª rodada' : D.statusTemporada === 'encerrada' ? 'Final' : 'Atual' }));
     for (var r = R; r >= 1; r--) sel.appendChild(el('option', { value: r, texto: 'Após rodada ' + r }));
     sel.value = E.rodadaTabela || '';
     var seg = el('div', { classe: 'segmentado', role: 'group', 'aria-label': 'Recorte da tabela' });
@@ -1505,11 +1647,17 @@ var Core = (function () {
       seg.appendChild(b);
     });
     var destino = el('div');
+    var mini = el('div');
+    var projecao = el('div');
     function desenhar() {
       var rod = sel.value ? Number(sel.value) : null;
       E.rodadaTabela = rod;
       Array.prototype.forEach.call(seg.children, function (b) { b.setAttribute('aria-pressed', b.dataset.v === E.recorte ? 'true' : 'false'); });
+      if (A.Regua) A.Regua.desenharProjecao(projecao, rod || D.rodadaAtual);
       var rc = RECORTES.filter(function (x) { return x[0] === E.recorte; })[0] || RECORTES[0];
+      var filtroMini = Object.assign({}, rc[2]);
+      if (rod) filtroMini.rodada_max = filtroMini.rodada_max != null ? Math.min(rod, filtroMini.rodada_max) : rod;
+      desenharMiniLiga(mini, filtroMini, [rc[0] !== 'geral' ? 'recorte ' + rc[1] : '', rod ? 'até a rodada ' + rod : ''].filter(Boolean).join(', '));
       if (rc[0] !== 'geral') { desenharRecorte(rc, rod); return; }
       var linhas = A.tabela(rod ? { rodada_max: rod } : null);
       var ant = A.tabela({ rodada_max: (rod || D.rodadaAtual) - 1 });
@@ -1517,7 +1665,8 @@ var Core = (function () {
       limpar(destino);
       anexar(destino, [A.cabecalhoVagas(vg)].concat(A.renderTabela(linhas, {
         vagas: vg, variacao: A.variacaoEntre(linhas, ant),
-        caption: rod ? 'Classificação após a rodada ' + rod : 'Classificação atual — ' + D.encerradas.length + ' jogos encerrados'
+        caption: rod ? 'Classificação após a rodada ' + rod : D.statusTemporada === 'pre_temporada' ? 'Clubes da temporada ' + D.meta.temporada + ' (ainda sem jogos: ordem alfabética)' :
+          (D.statusTemporada === 'encerrada' ? 'Classificação final — ' : 'Classificação atual — ') + D.encerradas.length + ' jogos encerrados'
       })));
     }
     function desenharRecorte(rc, rod) {
@@ -1538,9 +1687,144 @@ var Core = (function () {
         el('span', { classe: 'small muted', 'aria-hidden': 'true', texto: 'Recorte:' }), seg]),
       destino
     ]));
+    painel.appendChild(mini);
+    painel.appendChild(projecao);
     desenhar();
     painel.appendChild(painelEstatisticas());
   };
+
+  /* ===== Mini-liga: desempenho só nos jogos entre os clubes escolhidos =====
+   * Usa a mesma classificação da tabela (Core.classificar), só que com os jogos em que
+   * mandante E visitante estão na seleção. A seleção fica salva por temporada neste navegador. */
+  var MINI_MAX_CRUZADO = 10; // acima disso o quadro de confrontos fica largo demais para ler
+  var selMini = null;
+  function chaveMini() { return 'mini_liga_' + D.meta.temporada; }
+  function selecaoMini() {
+    if (selMini) return selMini;
+    selMini = new A.Selecao(D.times.length, A.PALETA_20);
+    var salvos = [];
+    try { salvos = JSON.parse(localStorage.getItem(chaveMini()) || '[]') || []; } catch (e) { salvos = []; }
+    selMini.definir(salvos.filter(function (id) { return D.timePorId[id]; })); // ignora clubes que não são desta temporada
+    return selMini;
+  }
+  function salvarMini() { try { localStorage.setItem(chaveMini(), JSON.stringify(selMini.ordem)); } catch (e) { /* navegador sem localStorage: a seleção vale só nesta visita */ } }
+
+  /** Jogo encerrado e dentro do filtro de rodadas da tabela (o mesmo "Ver tabela" / recorte). */
+  function jogoContaNoFiltro(p, filtro) {
+    if (p.status !== 'encerrado' || p.gols_mandante == null) return false;
+    var r = p.rodada || 0;
+    return !(filtro && ((filtro.rodada_max != null && r > filtro.rodada_max) || (filtro.rodada_min != null && r < filtro.rodada_min)));
+  }
+
+  function desenharMiniLiga(cont, filtro, descricao) {
+    limpar(cont);
+    var det = el('details', { classe: 'cartao', open: E.miniAberta !== false },
+      el('summary', {}, el('strong', { texto: 'Mini-liga: como os clubes escolhidos se saíram entre si' })));
+    det.addEventListener('toggle', function () { E.miniAberta = det.open; });
+    var corpo = el('div', { estilo: 'margin-top:10px' });
+    det.appendChild(corpo);
+    cont.appendChild(det);
+    var sel = selecaoMini();
+    function aoMudar() { salvarMini(); desenharCorpo(); }
+    function preset(rotulo, ids) { return el('button', { type: 'button', classe: 'btn btn--mini', texto: rotulo, on: { click: function () { sel.definir(ids); aoMudar(); A.anunciar('Mini-liga: ' + rotulo); } } }); }
+    function desenharCorpo() {
+      limpar(corpo);
+      var atual = A.tabela(null).map(function (l) { return l.time_id; }), n = atual.length;
+      anexar(corpo, [
+        el('p', { classe: 'small', estilo: 'margin:0 0 6px', texto: 'Escolha 2 ou mais clubes (ex.: os de um mesmo estado, ou os que brigam pela mesma vaga). A tabela abaixo conta só os jogos entre eles.' }),
+        el('div', { classe: 'mini-liga__presets', role: 'group', 'aria-label': 'Seleções prontas' }, [el('span', { classe: 'xs muted', texto: 'Atalhos:' }),
+          preset('6 primeiros', atual.slice(0, 6)), preset('1º ao 10º', atual.slice(0, 10)), preset('11º ao 20º', atual.slice(10)), preset('6 últimos', atual.slice(n - 6))]),
+        A.seletorClubes(sel, aoMudar)]);
+      var ids = sel.ordem.slice();
+      if (ids.length < 2) { corpo.appendChild(el('p', { classe: 'estado-vazio', texto: 'Escolha pelo menos 2 clubes para montar a mini-liga.' })); return; }
+      corpo.appendChild(resultadoMini(ids, filtro, descricao));
+    }
+    desenharCorpo();
+  }
+
+  function resultadoMini(ids, filtro, descricao) {
+    var grupo = {}; ids.forEach(function (id) { grupo[id] = true; });
+    var entre = D.partidas.filter(function (p) { return grupo[p.mandante_id] && grupo[p.visitante_id]; });
+    var linhas = Core.classificar(entre, filtro, ids.map(function (id) { return { id: id, nome: A.nome(id) }; }));
+    var disputados = entre.filter(function (p) { return jogoContaNoFiltro(p, filtro); }).length;
+    var faltam = entre.filter(function (p) { return p.status !== 'encerrado'; }).length;
+    var box = el('div');
+    if (!disputados) {
+      box.appendChild(el('p', { classe: 'estado-vazio', texto: 'Esses clubes ainda não se enfrentaram' + (descricao ? ' ' + descricao : '') + '. ' + (faltam ? faltam + ' jogo(s) entre eles ainda vão acontecer.' : '') }));
+      return box;
+    }
+    var comJogos = linhas.filter(function (l) { return l.J > 0; });
+    var melhor = comJogos[0], pior = comJogos[comJogos.length - 1];
+    var frase = function (l) { return l.nome + ': ' + l.P + ' pts em ' + l.J + ' jogos (' + A.num(l.aproveitamento, 0) + '% de aproveitamento)'; };
+    var destaque = el('div', { classe: 'mini-liga__destaque', role: 'status' }, [
+      el('b', { texto: 'Melhor no grupo — ' }), frase(melhor),
+      comJogos.length > 1 ? el('span', {}, [el('br'), el('b', { texto: 'Pior no grupo — ' }), frase(pior)]) : null,
+      el('br'), el('span', { classe: 'xs muted', texto: disputados + ' jogo(s) entre eles' + (descricao ? ' ' + descricao : '') + (faltam ? ' · ' + faltam + ' ainda por disputar na temporada' : ' · todos já disputados') })]);
+    // renderTabela devolve uma lista de elementos (tabela + legenda), por isso o concat
+    var tabelaMini = A.renderTabela(linhas, { vagas: null, variacao: null, ocultar: ['CA', 'CV', 'Var.'],
+      caption: 'Mini-liga de ' + ids.length + ' clubes — só os jogos entre eles' + (descricao ? ' (' + descricao + ')' : '') });
+    anexar(box, [destaque].concat(tabelaMini, [
+      el('p', { classe: 'xs muted', texto: 'Mesmos critérios de desempate do campeonato (pontos, vitórias, saldo, gols pró, confronto direto…), aplicados só a esses jogos. "Últimos 5" = últimos jogos contra clubes do grupo.' })]));
+    box.appendChild(ids.length <= MINI_MAX_CRUZADO ? quadroCruzado(linhas.map(function (l) { return l.time_id; }), entre, filtro)
+      : el('p', { classe: 'xs muted', texto: 'O quadro "quem venceu quem" aparece quando a seleção tem até ' + MINI_MAX_CRUZADO + ' clubes.' }));
+    return box;
+  }
+
+  /** Quadro "quem venceu quem": linha = clube, coluna = adversário; mostra os dois jogos (C = em casa, F = fora). */
+  function quadroCruzado(ordem, entre, filtro) {
+    function jogo(m, v) { return entre.filter(function (p) { return p.mandante_id === m && p.visitante_id === v; })[0]; }
+    function celula(a, b) {
+      var pts = 0, jogados = 0, itens = [];
+      [[jogo(a, b), 'C'], [jogo(b, a), 'F']].forEach(function (x) {
+        var p = x[0];
+        if (!p) return;
+        if (!jogoContaNoFiltro(p, filtro)) { itens.push(el('span', { classe: 'jogo pend', texto: x[1] + ' —' })); return; }
+        var r = A.resultadoDe(p, a);
+        var gp = p.mandante_id === a ? p.gols_mandante : p.gols_visitante, gc = p.mandante_id === a ? p.gols_visitante : p.gols_mandante;
+        pts += r === 'V' ? 3 : r === 'E' ? 1 : 0; jogados++;
+        itens.push(el('span', { classe: 'jogo ' + r, texto: x[1] + ' ' + gp + '–' + gc }));
+      });
+      var nivel = !jogados ? '' : pts === 3 * jogados ? 'n6' : pts >= 2 * jogados ? 'n4' : pts === 0 ? 'n0' : '';
+      return el('td', { classe: nivel, title: A.nome(a) + ' contra ' + A.nome(b) + ': ' + pts + ' ponto(s) em ' + jogados + ' jogo(s)' },
+        [el('span', { classe: 'pts', texto: jogados ? pts + ' pt' + (pts === 1 ? '' : 's') : '—' })].concat(itens));
+    }
+    var cab = el('tr', {}, [el('th', { scope: 'col' }, el('span', { classe: 'sr-only', texto: 'Clube' }))].concat(ordem.map(function (id) {
+      return el('th', { scope: 'col', title: A.nome(id) }, [A.escudo(id, 20), el('span', { classe: 'sr-only', texto: A.nome(id) })]);
+    })));
+    var corpo = ordem.map(function (a) {
+      return el('tr', {}, [el('th', { scope: 'row', estilo: 'text-align:left' }, el('span', { classe: 'clube' }, [A.escudo(a, 20), el('span', { texto: A.time(a).sigla || A.nome(a) })]))]
+        .concat(ordem.map(function (b) { return a === b ? el('td', { classe: 'diag', 'aria-hidden': 'true' }) : celula(a, b); })));
+    });
+    return el('div', { estilo: 'margin-top:12px' }, [
+      el('h3', { texto: 'Quem venceu quem' }),
+      el('div', { classe: 'tabela-wrap' }, el('table', { classe: 'cruzado' }, [
+        el('caption', { classe: 'sr-only', texto: 'Resultados entre os clubes da mini-liga' }), el('thead', {}, cab), el('tbody', {}, corpo)])),
+      el('p', { classe: 'xs muted', texto: 'Leia pela linha: pontos que o clube da linha fez contra o da coluna. C = jogo em casa, F = fora, — = ainda não disputado (ou fora da rodada escolhida). Verde = ganhou tudo ou quase tudo; vermelho = não pontuou.' })]);
+  }
+
+  /** Pré-temporada: quem saiu e quem chegou em relação ao ano anterior (se ele estiver no painel). */
+  function avisoPreTemporada() {
+    var ano = D.meta.temporada, box = el('div', { classe: 'cartao aviso-pre' });
+    anexar(box, [el('h2', { texto: 'A temporada ' + ano + ' ainda não começou' }),
+      el('p', { classe: 'small', texto: (D.meta.tabela_provisoria ? 'A CBF ainda não divulgou a tabela de jogos: o painel usa uma tabela PROVISÓRIA (turno e returno genérico' +
+        (D.meta.inicio_previsto ? ', início estimado em ' + D.meta.inicio_previsto.split('-').reverse().join('/') : '') + '). Ela é trocada sozinha pela oficial quando a API publicar os jogos. ' : '') +
+        'As previsões de pré-temporada vêm só dos anos anteriores (força dos clubes, com desconto para os promovidos) e da régua histórica de pontos — veja a projeção abaixo e a aba Previsão estatística.' })]);
+    var anterior = (D.indice.anos || []).filter(function (a) { return a.ano === ano - 1; })[0];
+    if (!anterior) return box;
+    var lista = el('div');
+    box.appendChild(lista);
+    A.carregarJSON('data/' + (ano - 1) + '/times.json').then(function (antes) {
+      var agora = {}, ontem = {};
+      D.times.forEach(function (t) { agora[t.id] = t; });
+      antes.forEach(function (t) { ontem[t.id] = t; });
+      var sairam = antes.filter(function (t) { return !agora[t.id]; }), chegaram = D.times.filter(function (t) { return !ontem[t.id]; });
+      var chip = function (t) { return el('span', { classe: 'clube' }, [escudoDe(t.id), el('span', { texto: t.nome })]); };
+      anexar(lista, [el('p', { classe: 'small', estilo: 'margin:8px 0 2px' }, el('b', { texto: 'Saíram (rebaixados em ' + (ano - 1) + '):' })), el('div', { classe: 'clubes-mov' }, sairam.map(chip)),
+        el('p', { classe: 'small', estilo: 'margin:8px 0 2px' }, el('b', { texto: 'Chegaram (promovidos da Série B ' + (ano - 1) + '):' })), el('div', { classe: 'clubes-mov' }, chegaram.map(chip))]);
+    }, function () { /* ano anterior sem times.json: o aviso fica só com o texto */ });
+    return box;
+  }
+  function escudoDe(id) { return A.escudo(id, 22); }
 
   function painelEstatisticas() {
     var det = el('details', { classe: 'cartao', id: 'painel-estatisticas' }, el('summary', {}, el('strong', { texto: 'Estatísticas: artilheiros, assistências, cartões e posse de bola' })));
@@ -1717,11 +2001,16 @@ var Core = (function () {
   var selHist = null;
   A.renderizadores.historico = function (painel) {
     limpar(painel);
+    if (!D.encerradas.length) {
+      painel.appendChild(el('p', { classe: 'estado-vazio cartao', texto: 'O gráfico de posições aparece depois da 1ª rodada. Para ver uma temporada inteira, escolha um ano encerrado no seletor do topo.' }));
+      return;
+    }
     var atual = A.tabela(null);
     var idsAtual = atual.map(function (l) { return l.time_id; });
     var posAtual = {}; atual.forEach(function (l) { posAtual[l.time_id] = l.pos; });
-    // começa com todos os clubes destacados; o usuário desmarca os que não quer ver
+    // cada clube tem a sua cor fixa; clicar no nome à direita do gráfico destaca a linha (E.histFoco)
     if (!selHist) { selHist = new A.Selecao(idsAtual.length, A.PALETA_20); selHist.definir(idsAtual); }
+    E.histFoco = E.histFoco || [];
     var vg = A.vagasDe(atual);
     var seg = el('div', { classe: 'segmentado', role: 'group', 'aria-label': 'Eixo do tempo' });
     [['rodada', 'Por rodada'], ['data', 'Por data']].forEach(function (o) {
@@ -1729,38 +2018,48 @@ var Core = (function () {
       b.addEventListener('click', function () { E.histModo = o[0]; A.renderizadores.historico(painel); });
       seg.appendChild(b);
     });
-    var area = el('div'), chips = el('div');
+    var area = el('div');
+    var limparFoco = el('button', { classe: 'btn', type: 'button', texto: 'Mostrar todos por igual', on: { click: function () { E.histFoco = []; desenhar(); } } });
     anexar(painel, el('div', { classe: 'cartao' }, [
       el('h2', { texto: 'Posição ao longo do campeonato' }),
-      el('div', { classe: 'barra-controles' }, [seg,
-        el('button', { classe: 'btn', type: 'button', texto: 'Destacar todos', on: { click: function () { selHist.definir(idsAtual); desenhar(); } } }),
-        el('button', { classe: 'btn', type: 'button', texto: 'Limpar destaques', on: { click: function () { selHist.definir([]); desenhar(); } } })]),
-      el('p', { classe: 'xs muted', texto: 'Todos os clubes começam destacados: clique nos clubes abaixo para tirar ou recolocar o destaque. À direita do gráfico ficam sempre todos os clubes na posição atual.' }),
+      el('div', { classe: 'barra-controles' }, [seg, limparFoco]),
+      el('p', { classe: 'xs muted', texto: 'À esquerda, as posições; à direita, os clubes na posição atual. Clique num clube da direita para destacar a linha dele (dá para escolher vários); clique de novo para tirar o destaque.' }),
       el('p', { classe: 'xs muted', texto: E.histModo === 'rodada' ? 'Posição após cada rodada N (jogos já realizados com rodada ≤ N). Jogos adiados aparecem como jogos a menos.' :
         'A classificação é reconstruída a cada data com jogo, refletindo jogos adiados e disputados fora de ordem.' }),
-      chips, area]));
+      area]));
     var serie = calcularPosicoes();
+    function alternarFoco(id) {
+      var i = E.histFoco.indexOf(id);
+      if (i >= 0) E.histFoco.splice(i, 1); else E.histFoco.push(id);
+      desenhar();
+      A.anunciar(A.nome(id) + (i >= 0 ? ': destaque removido' : ': linha destacada'));
+      // devolve o foco do teclado ao mesmo clube depois de redesenhar
+      var alvo = area.querySelector('.rotulo-clicavel[data-serie="' + id + '"]');
+      if (alvo && document.activeElement === document.body) alvo.focus();
+    }
     function desenhar() {
-      limpar(chips).appendChild(seletorClubes(selHist, desenhar, idsAtual));
       limpar(area);
+      limparFoco.hidden = !E.histFoco.length;
+      var foco = E.histFoco;
       var series = D.times.map(function (t) {
-        return { id: t.id, nome: t.nome, rotuloCurto: (posAtual[t.id] ? posAtual[t.id] + 'º ' : '') + (t.sigla || t.nome), escudoId: t.id, destaque: selHist.tem(t.id), cor: selHist.cor(t.id),
-          pontos: serie.xs.map(function (x, i) { var l = serie.tabelas[i][t.id]; return { x: x, y: l ? l.pos : null }; }) };
+        var noFoco = foco.indexOf(t.id) >= 0;
+        return { id: t.id, nome: t.nome, rotuloCurto: t.sigla || t.nome, escudoId: t.id, destaque: !foco.length || noFoco, foco: noFoco, espessura: noFoco ? 4 : 2,
+          cor: selHist.cor(t.id), pontos: serie.xs.map(function (x, i) { var l = serie.tabelas[i][t.id]; return { x: x, y: l ? l.pos : null }; }) };
       });
       var largura = area.clientWidth || painel.clientWidth || 800;
+      var posicoes = []; for (var p = 1; p <= idsAtual.length; p++) posicoes.push(p);
       area.appendChild(graficoLinhas({
-        largura: largura, altura: 440, xs: serie.xs, rotuloFinal: true, rotuloTodos: true, yMin: 0.5, yMax: 20.5, yInvertido: true,
-        yTicks: [1, 4, 6, 8, 12, 16, 17, 20], yFormato: function (v) { return v + 'º'; },
+        largura: largura, altura: 520, xs: serie.xs, rotuloFinal: true, rotuloTodos: true, yMin: 0.5, yMax: idsAtual.length + 0.5, yInvertido: true,
+        yTicks: posicoes, yFormato: function (v) { return v + 'º'; }, aoClicarSerie: alternarFoco,
         xRotulo: E.histModo === 'rodada' ? function (x) { return 'R' + x; } : function (x) { return x.slice(8, 10) + '/' + x.slice(5, 7); },
         faixas: faixasZonas(vg, atual), series: series, rotulo: 'Posição por ' + E.histModo,
         tooltip: function (i) {
           var linhas = [el('b', { texto: E.histModo === 'rodada' ? 'Após a rodada ' + serie.xs[i] : serie.xs[i].split('-').reverse().join('/') })];
-          var tab = serie.tabelas[i], ids = selHist.ordem.length ? selHist.ordem : [];
+          var tab = serie.tabelas[i], ids = foco.length ? foco : idsAtual;
           ids.slice().sort(function (a, b) { return (tab[a] || {}).pos - (tab[b] || {}).pos; }).forEach(function (id) {
             var l = tab[id]; if (!l) return;
             linhas.push(el('br'), l.pos + 'º ' + A.nome(id) + ' — ' + l.P + ' pts, ' + l.J + ' jogos');
           });
-          if (!ids.length) linhas.push(el('br'), 'Destaque clubes para ver detalhes.');
           if (serie.notas[i]) linhas.push(el('br'), el('span', { texto: serie.notas[i] }));
           return linhas;
         }
@@ -1769,7 +2068,7 @@ var Core = (function () {
       if (notas.length && E.histModo === 'rodada') area.appendChild(el('details', { classe: 'small' }, [el('summary', { texto: 'Jogos a menos por adiamento (' + notas.length + ' rodadas)' }),
         el('ul', {}, notas.slice(-12).map(function (n) { return el('li', { texto: n }); }))]));
       area.appendChild(tabelaDados('posições', ['Clube'].concat(serie.xs.map(function (x) { return E.histModo === 'rodada' ? 'R' + x : x.slice(8, 10) + '/' + x.slice(5, 7); })),
-        (selHist.ordem.length ? selHist.ordem : D.times.map(function (t) { return t.id; })).map(function (id) {
+        (foco.length ? foco : idsAtual).map(function (id) {
           return [A.nome(id)].concat(serie.xs.map(function (x, i) { var l = serie.tabelas[i][id]; return l ? l.pos : '—'; }));
         })));
     }
@@ -1993,13 +2292,272 @@ var Core = (function () {
     faixasZonas: faixasZonas, partidasComPalpites: partidasComPalpites });
 })();
 
+/* ---------- Régua de pontos: o que o histórico diz sobre N pontos na rodada R ----------
+ * Tudo calculado no navegador a partir de data/<ano>/historico_temporadas.json (temporadas
+ * anteriores ao ano escolhido, rodada a rodada). Os parâmetros (janela de pontos, confiança,
+ * quantas vagas contam como "Libertadores", anos usados) ficam editáveis na tela e salvos no
+ * navegador — mudar não exige mexer no código nem rodar o script de novo. */
+(function () {
+  'use strict';
+  var A = window.__APP__, D = A.D, E = A.E, el = A.el, limpar = A.limpar, anexar = A.anexar;
+  var PADRAO = { janela: 2, confianca: 95, lib: 6, sula: 12, inicio: null, fim: null, semAtipica: false };
+  var CHAVE = 'regua_cfg';
+
+  function cfg() {
+    var c = {};
+    try { c = JSON.parse(localStorage.getItem(CHAVE) || '{}') || {}; } catch (e) { c = {}; }
+    return Object.assign({}, PADRAO, c);
+  }
+  function salvar(c) { try { localStorage.setItem(CHAVE, JSON.stringify(c)); } catch (e) { /* segue sem salvar */ } }
+
+  /** Clubes de todas as temporadas anteriores usadas: pontos por rodada e desfecho. */
+  function amostra(c) {
+    var H = D.temporadas;
+    if (!H || !H.temporadas || !Object.keys(H.temporadas).length) return null;
+    var linhas = [], anos = [];
+    Object.keys(H.temporadas).sort().forEach(function (a) {
+      var t = H.temporadas[a], ano = Number(a);
+      if (c.inicio && ano < c.inicio) return;
+      if (c.fim && ano > c.fim) return;
+      if (c.semAtipica && t.atipica) return;
+      anos.push(ano);
+      Object.keys(t.clubes).forEach(function (id) {
+        var cl = t.clubes[id], n = cl.pontos.length;
+        // pontos indexados por jogos disputados (não por rodada: jogos adiados descasam as duas contagens)
+        var pj = [0];
+        cl.pontos.forEach(function (pt, i) { var jj = (cl.jogos || [])[i] != null ? cl.jogos[i] : i + 1; pj[jj] = pt; });
+        for (var k = 1; k <= 38; k++) if (pj[k] == null) pj[k] = pj[k - 1];
+        linhas.push({ ano: ano, id: Number(id), nome: cl.nome, pj: pj, final: cl.posicao[n - 1], pf: cl.pontos[n - 1] });
+      });
+    });
+    return linhas.length ? { linhas: linhas, anos: anos } : null;
+  }
+  function mediana(v) { if (!v.length) return null; var s = v.slice().sort(function (a, b) { return a - b; }); var m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+  function media(v) { return v.length ? v.reduce(function (s, x) { return s + x; }, 0) / v.length : null; }
+
+  /** Pontos que um clube tinha depois de `j` jogos (j = 0 → 0 pontos). */
+  function pontosApos(l, j) { return j <= 0 ? 0 : l.pj[Math.min(j, 38)]; }
+
+  /** Entre os clubes do histórico com `p` pontos (± janela) depois de `j` jogos: quantos foram campeões, Libertadores, rebaixados. */
+  function chance(am, j, p, c) {
+    var sel = am.linhas.filter(function (l) { return j <= 0 || Math.abs(pontosApos(l, j) - p) <= c.janela; });
+    var n = sel.length;
+    if (!n) return { n: 0 };
+    var frac = function (f) { return sel.filter(f).length / n; };
+    var pfs = sel.map(function (l) { return l.pf; });
+    return { n: n, titulo: frac(function (l) { return l.final === 1; }), lib: frac(function (l) { return l.final <= c.lib; }),
+      sula: frac(function (l) { return l.final > c.lib && l.final <= c.sula; }), reb: frac(function (l) { return l.final >= 17; }),
+      pf: media(pfs), pfMin: Math.min.apply(null, pfs), pfMax: Math.max.apply(null, pfs) };
+  }
+
+  /** Menor P tal que, para todo P' ≥ P, pelo menos `conf` dos clubes com valor ≥ P' tiveram o desfecho. */
+  function linha(itens, valor, alvo, conf) {
+    var vals = [];
+    itens.forEach(function (x) { var v = valor(x); if (vals.indexOf(v) < 0) vals.push(v); });
+    vals.sort(function (a, b) { return b - a; });
+    var resposta = null;
+    for (var i = 0; i < vals.length; i++) {
+      var sel = itens.filter(function (x) { return valor(x) >= vals[i]; });
+      var f = sel.filter(alvo).length / sel.length;
+      if (f + 1e-9 < conf) return resposta == null ? null : vals[i] + 1;
+      resposta = vals[i];
+    }
+    return resposta;
+  }
+  /** Linhas de pontos (finais, ou depois de j jogos) para escapar, ir à Libertadores e ser campeão. */
+  function linhas(am, c, j) {
+    var conf = c.confianca / 100;
+    var v = j ? function (l) { return pontosApos(l, j); } : function (l) { return l.pf; };
+    return {
+      seguranca: linha(am.linhas, v, function (l) { return l.final <= 16; }, conf),
+      lib: linha(am.linhas, v, function (l) { return l.final <= c.lib; }, conf),
+      titulo: linha(am.linhas, v, function (l) { return l.final === 1; }, conf)
+    };
+  }
+  /** Faixa de pontos finais de quem terminou em cada posição. */
+  function faixaPosicao(am, pos) {
+    var v = am.linhas.filter(function (l) { return l.final === pos; }).map(function (l) { return l.pf; });
+    return v.length ? { min: Math.min.apply(null, v), med: mediana(v), max: Math.max.apply(null, v), n: v.length } : null;
+  }
+
+  function ajuda(titulo, partes) {
+    var b = el('button', { type: 'button', classe: 'btn-icone ajuda', 'aria-label': 'Como é calculado: ' + titulo, texto: 'ⓘ' });
+    A.comTip(b, function () { var out = [el('b', { texto: titulo })]; partes.forEach(function (l) { out.push(el('br'), l); }); return out; });
+    return b;
+  }
+
+  /** Controles dos parâmetros da régua (salvos neste navegador). */
+  function controles(c, aoMudar) {
+    var anosDisp = Object.keys((D.temporadas || {}).temporadas || {}).map(Number).sort(function (a, b) { return a - b; });
+    function sel(rotulo, chave, opcoes, dica) {
+      var s = el('select', { 'aria-label': rotulo }, opcoes.map(function (o) { return el('option', { value: o[0], texto: o[1] }); }));
+      s.value = c[chave] == null ? '' : c[chave];
+      s.addEventListener('change', function () { c[chave] = s.value === '' ? null : Number(s.value); salvar(c); aoMudar(); });
+      return el('label', { title: dica || null }, [rotulo, s]);
+    }
+    var chk = el('input', { type: 'checkbox', checked: c.semAtipica });
+    chk.addEventListener('change', function () { c.semAtipica = chk.checked; salvar(c); aoMudar(); });
+    var anosOp = [['', 'todos']].concat(anosDisp.map(function (a) { return [a, String(a)]; }));
+    return el('div', { classe: 'regua-cfg' }, [
+      sel('Clubes "parecidos": ±', 'janela', [[0, '0 pt'], [1, '1 pt'], [2, '2 pts'], [3, '3 pts'], [5, '5 pts']], 'Quantos pontos de diferença ainda contam como "mesma pontuação" na comparação com o histórico'),
+      sel('Confiança das linhas', 'confianca', [[80, '80%'], [90, '90%'], [95, '95%'], [100, '100% (nunca falhou)']]),
+      sel('Libertadores = G', 'lib', [[4, '4'], [5, '5'], [6, '6'], [7, '7'], [8, '8']], 'Até que posição conta como vaga na Libertadores (varia por ano com as copas)'),
+      sel('Sul-Americana até', 'sula', [[10, '10º'], [12, '12º'], [13, '13º'], [14, '14º']]),
+      sel('Anos de', 'inicio', anosOp), sel('até', 'fim', anosOp),
+      el('label', {}, [chk, 'sem a temporada atípica (2020)']),
+      el('button', { type: 'button', classe: 'btn', texto: 'Restaurar padrão', on: { click: function () { Object.keys(c).forEach(function (k) { delete c[k]; }); Object.assign(c, PADRAO); salvar(c); aoMudar(); } } })
+    ]);
+  }
+
+  /** Cartões-resumo: "ninguém caiu com X pontos", "com Y pontos 95% foram à Libertadores"… */
+  function resumo(am, c, j) {
+    var L = linhas(am, c, 0), Lj = j ? linhas(am, c, j) : null;
+    var periodo = am.anos[0] + '–' + am.anos[am.anos.length - 1] + ' (' + am.anos.length + ' temporadas)';
+    var conf = c.confianca === 100 ? 'todos' : c.confianca + '%';
+    var f1 = faixaPosicao(am, 1), f16 = faixaPosicao(am, 16), f17 = faixaPosicao(am, 17), fl = faixaPosicao(am, c.lib);
+    var chip = function (valor, texto, partes) { return el('div', { classe: 'regua-chip' }, [el('b', { texto: valor }), el('span', { texto: texto }), partes ? ajuda(texto, partes) : null]); };
+    var fx = function (f) { return f ? f.min + '–' + f.max + ' pts' : '—'; };
+    var itens = [
+      chip(L.seguranca != null ? L.seguranca + ' pts' : '—', 'Linha de segurança: com essa pontuação final, ' + conf + ' dos clubes escaparam',
+        ['Menor pontuação final a partir da qual pelo menos ' + c.confianca + '% dos clubes ficaram fora da zona (17º a 20º), em ' + periodo + '.', 'Com 100%: um ponto acima do melhor rebaixado de todos os tempos.']),
+      chip(L.lib != null ? L.lib + ' pts' : '—', 'Linha da Libertadores (G' + c.lib + '): ' + conf + ' dos clubes com isso terminaram no G' + c.lib,
+        ['Mesmo cálculo da linha de segurança, para terminar entre os ' + c.lib + ' primeiros.', 'As vagas reais variam com as copas; ajuste "Libertadores = G" acima.']),
+      chip(L.titulo != null ? L.titulo + ' pts' : '—', 'Linha do título: com isso, ' + conf + ' foram campeões', ['Menor pontuação final a partir da qual pelo menos ' + c.confianca + '% dos clubes foram campeões.', 'Se aparecer "—", nenhuma pontuação garantiu o título com essa confiança.']),
+      chip(fx(f1), 'Campeões fizeram (mediana ' + (f1 ? A.num(f1.med, 0) : '—') + ')'),
+      chip(fx(fl), c.lib + 'º colocado fez (mediana ' + (fl ? A.num(fl.med, 0) : '—') + ')'),
+      chip(fx(f16) + ' · ' + fx(f17), '16º (último a escapar) · 17º (primeiro a cair)')
+    ];
+    if (Lj && j < 38) {
+      itens.push(chip(Lj.seguranca != null ? Lj.seguranca + ' pts' : '—', 'Após ' + j + ' jogos: com isso, ' + conf + ' escaparam da queda'));
+      itens.push(chip(Lj.titulo != null ? Lj.titulo + ' pts' : '—', 'Após ' + j + ' jogos: com isso, ' + conf + ' foram campeões',
+        ['Ex.: depois de 19 jogos (fim do 1º turno), a partir de quantos pontos o histórico mostra que o clube quase sempre foi campeão.']));
+    }
+    return el('div', {}, [el('p', { classe: 'xs muted', texto: 'Base: ' + periodo + ', pontos corridos com 20 clubes. Referência histórica, não garantia.' }), el('div', { classe: 'regua-chips' }, itens)]);
+  }
+
+  /** Último snapshot de probabilidades de cada rodada (data/<ano>/historico_probabilidades.json). */
+  function snapshots() {
+    var P = D.probs || {}, porR = {}, idx = {};
+    (P.campos || []).forEach(function (c, i) { idx[c] = i; });
+    (P.snapshots || []).forEach(function (s) { porR[s.rodada] = s; });
+    return { porR: porR, idx: idx };
+  }
+  function valorSnap(S, r, id, campo, reserva) {
+    var s = S.porR[r]; if (!s || !s.clubes[id]) return null;
+    var v = s.clubes[id][S.idx[campo]];
+    if (v == null && reserva) v = s.clubes[id][S.idx[reserva]];
+    return v;
+  }
+
+  /** Cartão da aba 1: cada clube na rodada escolhida, pela régua histórica e pelo modelo. */
+  function desenharProjecao(cont, r) {
+    limpar(cont);
+    var aberto = E.projAberta !== false;
+    var det = el('details', { classe: 'cartao', open: aberto }, el('summary', {}, el('strong', { texto: 'Projeção de pontos e chances: régua histórica × modelo' + (r ? ' — após a rodada ' + r : ' — antes da 1ª rodada') })));
+    det.addEventListener('toggle', function () { E.projAberta = det.open; });
+    var corpo = el('div', { estilo: 'margin-top:10px' }, el('p', { classe: 'muted small', role: 'status', texto: 'Carregando o histórico…' }));
+    det.appendChild(corpo);
+    cont.appendChild(det);
+    A.carregarPrevisao().then(function () { corpoProjecao(corpo, r); }, function (e) { limpar(corpo).appendChild(el('p', { classe: 'estado-erro', texto: e.message })); });
+  }
+  function corpoProjecao(corpo, r) {
+    limpar(corpo);
+    var c = cfg();
+    var am = amostra(c);
+    if (!am) { corpo.appendChild(el('p', { classe: 'estado-vazio', texto: 'Sem temporadas anteriores para comparar (o histórico ainda não foi baixado ou os filtros de anos excluíram todas).' })); return; }
+    var atual = !E.rodadaTabela;
+    var tab = A.tabela(atual ? null : { rodada_max: r });
+    var S = snapshots(), L = linhas(am, c, 0);
+    var sim = D.modelo && D.modelo.simulacao_atual;
+    var usarAtual = atual && sim;
+    var linhasT = tab.map(function (l) {
+      var j = l.J, resta = 38 - j;
+      var ch = chance(am, j, l.P, c);
+      var id = l.time_id;
+      var mod = usarAtual ? sim.clubes[id] || {} : null, fin = usarAtual ? (sim.p_final || {})[id] || {} : {};
+      var mPts = usarAtual ? mod.pontos_esperados : valorSnap(S, r, id, 'pontos_esperados');
+      var mTit = usarAtual ? (fin.titulo != null ? fin.titulo : mod.titulo) : valorSnap(S, r, id, 'final_titulo', 'titulo');
+      var mLib = usarAtual ? mod.lib_qualquer : valorSnap(S, r, id, 'lib_qualquer');
+      var mReb = usarAtual ? (fin.rebaixamento != null ? fin.rebaixamento : mod.rebaixamento) : valorSnap(S, r, id, 'final_rebaixamento', 'rebaixamento');
+      var falta = function (alvo) {
+        if (alvo == null) return '—';
+        var f = alvo - l.P;
+        if (f <= 0) return '✓ já tem';
+        if (f > 3 * resta) return 'inalcançável';
+        return f + ' pts (' + A.pct(f / (3 * resta), 0) + ' do que resta)';
+      };
+      var trio = function (a, b, cc) { return el('span', { classe: 'prob-trio' }, [A.pct(a, 0) + ' · ' + A.pct(b, 0) + ' · ', el('span', { estilo: cc >= 0.5 ? 'color:var(--loss);font-weight:700' : null, texto: A.pct(cc, 0) })]); };
+      return el('tr', {}, [
+        el('td', { classe: 'col-nome' }, el('span', { estilo: 'display:inline-flex;align-items:center;gap:6px;white-space:nowrap' }, [el('span', { classe: 'xs muted', estilo: 'min-width:2em;text-align:right', texto: l.pos + 'º' }), A.clubeRotulo(id, 20)])),
+        el('td', { classe: 'num', texto: l.P + ' (' + j + 'j)' }),
+        el('td', { classe: 'num ocultar-celular', texto: j ? A.num(l.P / j * 38, 0) : '—' }),
+        el('td', { classe: 'num', texto: ch.n ? A.num(ch.pf, 0) + ' (' + ch.pfMin + '–' + ch.pfMax + ')' : '—' }),
+        el('td', { classe: 'num', texto: mPts == null ? '—' : A.num(mPts, 0) }),
+        el('td', { classe: 'num' }, ch.n ? trio(ch.titulo, ch.lib, ch.reb) : '—'),
+        el('td', { classe: 'num xs muted ocultar-celular', texto: ch.n || '—' }),
+        el('td', { classe: 'num' }, mTit == null ? '—' : trio(mTit, mLib, mReb)),
+        el('td', { classe: 'num ocultar-celular', texto: falta(L.seguranca) }),
+        el('td', { classe: 'num ocultar-celular', texto: falta(L.lib) })
+      ]);
+    });
+    var titulos = [['Clube', null], ['Pts (jogos)', null], ['Ritmo', ['Pontos atuais ÷ jogos × 38: onde o clube termina se mantiver o aproveitamento.']],
+      ['Régua: pts finais', ['Média (mín.–máx.) dos pontos finais dos clubes do histórico que tinham a mesma pontuação (± janela) depois do mesmo número de jogos.']],
+      ['Modelo: pts esp.', ['Pontos finais esperados pela simulação de Monte Carlo ' + (usarAtual ? 'atual' : 'feita naquela rodada') + '.']],
+      ['Régua: título · G' + c.lib + ' · queda', ['% dos clubes do histórico com a mesma pontuação (± janela) depois do mesmo número de jogos que terminaram campeões, no G' + c.lib + ' e rebaixados.']],
+      ['n', ['Quantos casos do histórico entraram na comparação. Poucos casos = número instável: aumente a janela.']],
+      ['Modelo: título · Lib · queda', ['Chances da simulação (título e queda já combinados com a régua logística, quando o backtest rodou).']],
+      ['Falta p/ escapar (' + (L.seguranca != null ? L.seguranca : '—') + ')', ['Pontos que faltam para a linha de segurança final e quanto isso representa dos pontos ainda em disputa.']],
+      ['Falta p/ G' + c.lib + ' (' + (L.lib != null ? L.lib : '—') + ')', ['Pontos que faltam para a linha da Libertadores.']]];
+    var redesenhar = function () { corpoProjecao(corpo, r); };
+    anexar(corpo, [controles(c, redesenhar), resumo(am, c, r && r < 38 ? r : 0),
+      el('div', { classe: 'tabela-wrap' }, el('table', { classe: 'tab' }, [
+        el('thead', {}, el('tr', {}, titulos.map(function (t, i) { return el('th', { scope: 'col', classe: (i ? 'num' : '') + ([2, 6, 8, 9].indexOf(i) >= 0 ? ' ocultar-celular' : '') }, [t[0], t[1] ? ajuda(t[0], t[1]) : null]); }))),
+        el('tbody', {}, linhasT)])),
+      el('p', { classe: 'xs muted', texto: 'Régua = só o histórico (o que aconteceu com clubes que tinham a mesma pontuação na mesma altura). Modelo = simulação com a força dos clubes. Quando os dois concordam, o sinal é forte; quando discordam, vale olhar a aba Previsão estatística → Acerto rodada a rodada. Os parâmetros ficam salvos neste navegador.' })]);
+  }
+
+  /** Tabela de referência: pontos depois de j jogos → chance histórica (aba Previsão → Régua). */
+  function tabelaReferencia(am, c, j) {
+    var vals = am.linhas.map(function (l) { return pontosApos(l, j); });
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    var marcados = {};
+    // pontuação de cada clube desta temporada quando tinha exatamente j jogos (vale também para temporadas encerradas)
+    var visto = {};
+    for (var r = 1; r <= (D.rodadaAtual || 0); r++) A.tabela({ rodada_max: r }).forEach(function (l) {
+      if (l.J === j && !visto[l.time_id]) { visto[l.time_id] = true; (marcados[l.P] = marcados[l.P] || []).push(l.time_id); }
+    });
+    var linhasT = [];
+    for (var p = max; p >= min; p--) {
+      var ch = chance(am, j, p, c);
+      if (ch.n < 3) continue;
+      var tr = el('tr', { classe: marcados[p] ? 'destaque-linha' : null }, [
+        el('td', { classe: 'num', estilo: 'font-weight:700', texto: p }),
+        el('td', { classe: 'num xs muted', texto: ch.n }),
+        el('td', { classe: 'num' }, [el('span', { classe: 'barra-mini', estilo: 'width:' + Math.round(40 * ch.titulo) + 'px' }), A.pct(ch.titulo, 0)]),
+        el('td', { classe: 'num' }, [el('span', { classe: 'barra-mini', estilo: 'background:var(--z-lib-grupos);width:' + Math.round(40 * ch.lib) + 'px' }), A.pct(ch.lib, 0)]),
+        el('td', { classe: 'num' }, [el('span', { classe: 'barra-mini', estilo: 'background:var(--z-reb);width:' + Math.round(40 * ch.reb) + 'px' }), A.pct(ch.reb, 0)]),
+        el('td', { classe: 'num', texto: A.num(ch.pf, 0) + ' (' + ch.pfMin + '–' + ch.pfMax + ')' }),
+        el('td', {}, (marcados[p] || []).map(function (id) { return A.escudo(id, 18); }))
+      ]);
+      linhasT.push(tr);
+    }
+    return el('div', { classe: 'tabela-wrap', estilo: 'max-height:460px;overflow:auto' }, el('table', { classe: 'tab' }, [
+      el('caption', { texto: 'Clubes com N pontos depois de ' + j + ' jogos (± ' + c.janela + '): como terminaram' }),
+      el('thead', {}, el('tr', {}, ['Pontos', 'n', 'Campeão', 'G' + c.lib, 'Rebaixado', 'Pts finais (mín.–máx.)', 'Clubes de ' + D.meta.temporada + ' com essa pontuação'].map(function (t, i) { return el('th', { scope: 'col', classe: i < 6 ? 'num' : '', texto: t }); }))),
+      el('tbody', {}, linhasT)]));
+  }
+
+  A.Regua = { cfg: cfg, salvar: salvar, amostra: amostra, chance: chance, linhas: linhas, faixaPosicao: faixaPosicao, pontosApos: pontosApos,
+    controles: controles, resumo: resumo, desenharProjecao: desenharProjecao, tabelaReferencia: tabelaReferencia, snapshots: snapshots, valorSnap: valorSnap };
+})();
+
 /* ---------- Aba 5 — Previsão estatística + inicialização ---------- */
 (function () {
   'use strict';
   var A = window.__APP__, D = A.D, E = A.E, el = A.el, sv = A.sv, limpar = A.limpar, anexar = A.anexar;
   var FATORES = ['desempenho_temporada', 'outras_competicoes', 'fator_casa', 'desfalques', 'adversario_recente', 'anos_anteriores', 'retrospecto'];
   var SUBS = [['rodada', 'Próximos jogos'], ['temporada', 'Temporada'], ['cenarios', 'Cenários "E se…"'], ['evolucao', 'Evolução'],
-    ['historico', 'Histórico de previsões'], ['regua', 'Régua histórica'], ['qualidade', 'Qualidade do modelo']];
+    ['historico', 'Histórico de previsões'], ['regua', 'Régua histórica'], ['laboratorio', 'Laboratório de acerto'], ['qualidade', 'Qualidade do modelo']];
 
   /* ===== Cenário (pesos, fatores ligados, resultados fixados e desfalques marcados) ===== */
   var cen = null;
@@ -2110,7 +2668,7 @@ var Core = (function () {
 
   /* Rodapé "Como os cálculos são feitos": seções recolhíveis; abre as que explicam a visão atual. */
   var RODAPE_ABERTO = { rodada: ['gols', 'probs', 'confianca'], temporada: ['sim', 'regua'], cenarios: ['cenarios', 'gols'], evolucao: ['sim'],
-    historico: ['metricas'], regua: ['regua'], qualidade: ['metricas'] };
+    historico: ['metricas'], regua: ['regua'], laboratorio: ['gols', 'probs', 'metricas'], qualidade: ['metricas'] };
   function rodapeMetodo(sub) {
     var c = cen || cenarioPadrao(), fat = D.modelo.fatores || {};
     var sim = D.modelo.simulacao_atual || {}, comb = sim.combinacao || {}, n = sim.n || 10000;
@@ -2221,6 +2779,7 @@ var Core = (function () {
       limpar(painel);
       if (!D.modelo) { painel.appendChild(el('div', { classe: 'estado-erro cartao', role: 'alert', texto: 'O arquivo data/modelo_saida.json não foi encontrado. Rode python rodar_api.py para gerar as previsões.' })); return; }
       cenarioAtual();
+      if (!SUB_RENDER[E.prevSub]) E.prevSub = 'rodada';
       var nav = el('div', { classe: 'segmentado', role: 'group', 'aria-label': 'Visões da previsão' });
       SUBS.forEach(function (s) {
         var b = el('button', { type: 'button', texto: s[1], 'data-v': s[0] });
@@ -2318,8 +2877,36 @@ var Core = (function () {
   SUB_RENDER.temporada = function (area) {
     var sim = resultadoSimulacao();
     var srv = D.modelo.simulacao_atual;
-    var linhas = Object.keys(sim.clubes).map(function (k) { return Object.assign({ id: Number(k) }, sim.clubes[k]); });
-    linhas.sort(function (a, b) { return b.pontos_esperados - a.pontos_esperados; });
+    var posAtual = {}; A.tabela(null).forEach(function (l) { posAtual[l.time_id] = l.pos; });
+    var linhas = Object.keys(sim.clubes).map(function (k) { return Object.assign({ id: Number(k), pos: posAtual[k] || 99 }, sim.clubes[k]); });
+    // ordem: classificação atual por padrão; clicar no título de uma coluna ordena por ela (de novo: inverte)
+    var final = function (c, alvo) { var f = (sim.p_final || {})[c.id] || {}; return f[alvo] != null ? f[alvo] : c[alvo]; };
+    var COLS = [
+      { t: 'Pos.', v: function (c) { return c.pos; }, cresce: true },
+      { t: 'Clube', v: function (c) { return A.nome(c.id); }, cresce: true },
+      { t: 'Pts esp.', v: function (c) { return c.pontos_esperados; } },
+      { t: 'Pos. esp.', v: function (c) { return c.posicao_esperada; }, cresce: true },
+      { t: 'Título (sim · hist · final)', v: function (c) { return final(c, 'titulo'); } },
+      { t: 'Lib. grupos', v: function (c) { return c.lib_grupos; } },
+      { t: 'Lib. qualquer', v: function (c) { return c.lib_qualquer; } },
+      { t: 'da Lib. via copas', v: function (c) { return c.lib_qualquer >= 0.005 ? c.lib_cenario / c.lib_qualquer : -1; } },
+      { t: 'Sul-Americana', v: function (c) { return c.sula; } },
+      { t: 'Rebaixamento (sim · hist · final)', v: function (c) { return final(c, 'rebaixamento'); } }
+    ];
+    var ord = E.tempOrdem || { col: 0, dir: 1 };
+    var col = COLS[ord.col] || COLS[0];
+    linhas.sort(function (a, b) {
+      var va = col.v(a), vb = col.v(b);
+      var d = typeof va === 'string' ? va.localeCompare(vb, 'pt-BR') : va - vb;
+      if (!col.cresce) d = -d;
+      return ord.dir * d || a.pos - b.pos;
+    });
+    function ordenarPor(i) {
+      E.tempOrdem = { col: i, dir: ord.col === i ? -ord.dir : 1 };
+      A.desenharSubPrevisao();
+      var b = document.querySelector('[data-ordem-col="' + i + '"]');
+      if (b) b.focus();
+    }
     var erro = Core.erroMonteCarlo(0.5, sim.n);
     var progresso = el('div', { classe: 'progresso', hidden: true }, el('span'));
     var btn = el('button', { type: 'button', classe: 'btn btn--primario', texto: 'Recalcular aqui (10.000 simulações' + (ehPadrao(cen) ? '' : ', cenário alterado') + ')' });
@@ -2333,15 +2920,22 @@ var Core = (function () {
     var comb = srv.combinacao || {};
     var tab = el('table', { classe: 'tab' }, [
       el('caption', { texto: 'Probabilidades ao fim do campeonato — ' + (sim.origem === 'navegador' ? 'recalculadas no navegador' : 'última atualização do servidor') + ' (' + sim.n.toLocaleString('pt-BR') + ' simulações; erro de Monte Carlo ±' + A.num(erro, 1) + ' p.p. perto de 50%)' }),
-      el('thead', {}, el('tr', {}, ['Clube', 'Pts esp.', 'Pos. esp.', 'Título (sim · hist · final)', 'Lib. grupos', 'Lib. qualquer', 'da Lib. via copas', 'Sul-Americana', 'Rebaixamento (sim · hist · final)']
-        .map(function (c, i) { return el('th', { scope: 'col', classe: i ? 'num' : '' }, [c, AJUDA_COLUNAS[c] ? ajuda(c, AJUDA_COLUNAS[c]) : null]); }))),
+      el('thead', {}, el('tr', {}, COLS.map(function (c, i) {
+        var ativa = ord.col === i;
+        // seta: ▼ = do maior para o menor na leitura natural da coluna (mais chance primeiro; posição 1º primeiro)
+        var seta = ativa ? (ord.dir === 1 ? ' ▼' : ' ▲') : '';
+        var sentido = ativa ? ((ord.dir === 1) === !!c.cresce ? 'ascending' : 'descending') : null;
+        return el('th', { scope: 'col', classe: i === 1 ? '' : 'num', 'aria-sort': sentido }, [
+          el('button', { type: 'button', classe: 'th-ordenar' + (ativa ? ' ativa' : ''), 'data-ordem-col': i, title: 'Ordenar por ' + c.t, on: { click: function () { ordenarPor(i); } } }, c.t + seta),
+          AJUDA_COLUNAS[c.t] ? ajuda(c.t, AJUDA_COLUNAS[c.t]) : null]);
+      }))),
       el('tbody', {}, linhas.map(function (c) {
         var h = (srv.p_hist || {})[c.id] || {}, f = (sim.p_final || {})[c.id] || {};
         var trio = function (s, alvo) {
           var hv = h[alvo];
           return A.pct(s, 1) + ' · ' + (hv ? A.pct(hv[0], 1) : '—') + ' · ' + (f[alvo] != null ? A.pct(f[alvo], 1) : '—');
         };
-        return el('tr', {}, [el('td', { classe: 'col-nome' }, A.clubeRotulo(c.id, 20)), el('td', { classe: 'num', texto: A.num(c.pontos_esperados, 1) }),
+        return el('tr', {}, [el('td', { classe: 'num muted', texto: c.pos < 99 ? c.pos + 'º' : '—' }), el('td', { classe: 'col-nome' }, A.clubeRotulo(c.id, 20)), el('td', { classe: 'num', texto: A.num(c.pontos_esperados, 1) }),
           el('td', { classe: 'num', texto: A.num(c.posicao_esperada, 1) }), el('td', { classe: 'num', texto: trio(c.titulo, 'titulo') }),
           el('td', { classe: 'num', texto: A.pct(c.lib_grupos) }), el('td', { classe: 'num', texto: A.pct(c.lib_qualquer) }),
           el('td', { classe: 'num', title: 'Parte da probabilidade de Libertadores que depende de rotas externas (títulos/finais) ou de vaga herdada', texto: c.lib_qualquer >= 0.005 ? A.pct(c.lib_cenario / c.lib_qualquer, 0) : '—' }),
@@ -2368,6 +2962,7 @@ var Core = (function () {
     anexar(area, [
       el('div', { classe: 'cartao' }, [el('div', { classe: 'barra-controles' }, [btn, E.simNavegador ? el('button', { type: 'button', classe: 'btn', texto: 'Voltar ao resultado do servidor', on: { click: function () { E.simNavegador = null; A.desenharSubPrevisao(); } } }) : null]),
         progresso, el('div', { classe: 'tabela-wrap' }, tab),
+        el('p', { classe: 'xs muted', texto: 'Clique no título de uma coluna para ordenar por ela (de novo: inverte). Título e Rebaixamento ordenam pelo valor final (ou pela simulação, quando não há final). O mapa de calor abaixo segue a mesma ordem.' }),
         el('p', { classe: 'xs muted', texto: 'Sim = Monte Carlo com desempate completo e motor de vagas (inclui sorteio das finais ainda indefinidas). Hist = régua histórica (regressão logística, ' +
           (srv.n_temporadas_hist || 0) + ' temporadas). Final = combinação empilhada (pesos: título a=' + A.num((comb.titulo || {}).a, 2) + ', b=' + A.num((comb.titulo || {}).b, 2) +
           '; rebaixamento a=' + A.num((comb.rebaixamento || {}).a, 2) + ', b=' + A.num((comb.rebaixamento || {}).b, 2) + (comb.aprendido_em ? '' : ' — ainda sem backtest: usa só a simulação') + ').' })]),
@@ -2755,30 +3350,42 @@ var Core = (function () {
       })),
       el('p', { classe: 'xs muted', texto: 'Azul = acima do esperado pelo modelo; vermelho = abaixo. Pontos esperados = 3 × P(vitória) + P(empate) em cada jogo.' })]);
   }
+  var selProj = null;
   function projecaoPontos() {
     var S = snapshotsPorRodada();
-    var cart = el('div', { classe: 'cartao' }, el('h2', {}, ['Projeção de pontos finais × o que aconteceu depois', ajuda('Projeção de pontos', ['Linha azul: pontos finais esperados pelo Monte Carlo naquela rodada.', 'Linha laranja: pontos que o clube tinha de fato ao fim de cada rodada.'])]));
+    var cart = el('div', { classe: 'cartao' }, el('h2', {}, ['Projeção de pontos finais × o que aconteceu depois', ajuda('Projeção de pontos', ['Linha cheia: pontos finais esperados pelo Monte Carlo naquela rodada.', 'Linha tracejada, na mesma cor: pontos que o clube tinha de fato ao fim de cada rodada.'])]));
     if (!S.rodadas.length) return cart;
-    var sel = el('select', { 'aria-label': 'Clube' }, D.times.map(function (t) { return el('option', { value: t.id, texto: t.nome }); }));
-    E.projClube = E.projClube || A.tabela(null)[0].time_id;
-    sel.value = E.projClube;
-    var area = el('div');
+    var atual = A.tabela(null);
+    if (!selProj) { selProj = new A.Selecao(); selProj.definir([atual[0].time_id]); }
+    // pontos reais de cada clube ao fim de cada rodada (uma tabela por rodada, já em cache)
+    var reaisPor = {};
+    S.rodadas.forEach(function (r) { A.tabela({ rodada_max: r }).forEach(function (l) { (reaisPor[l.time_id] = reaisPor[l.time_id] || {})[r] = l.P; }); });
+    var chips = el('div'), area = el('div');
     function desenhar() {
-      E.projClube = Number(sel.value);
+      limpar(chips).appendChild(A.seletorClubes(selProj, desenhar));
       limpar(area);
-      var reais = S.rodadas.map(function (r) { var l = A.tabela({ rodada_max: r }).filter(function (x) { return x.time_id === E.projClube; })[0]; return { x: r, y: l ? l.P : null }; });
-      var proj = S.rodadas.map(function (r) { var v = S.porR[r].clubes[E.projClube]; return { x: r, y: v ? v[S.idx.pontos_esperados] : null, tracejado: S.porR[r].reconstruido }; });
-      var maxY = Math.max.apply(null, proj.concat(reais).map(function (p) { return p.y || 0; }).concat([10]));
-      var series = [{ nome: 'Pontos finais projetados naquela rodada', cor: A.css('--s1'), destaque: true, pontos: proj },
-        { nome: 'Pontos conquistados até a rodada', cor: A.css('--s2'), destaque: true, pontos: reais }];
-      area.appendChild(A.graficoLinhas({ largura: 760, altura: 240, xs: S.rodadas, xRotulo: function (x) { return 'R' + x; }, yMin: 0, yMax: Math.ceil(maxY / 10) * 10,
+      var ids = selProj.ordem.slice();
+      if (!ids.length) { area.appendChild(el('p', { classe: 'estado-vazio', texto: 'Escolha um ou mais clubes acima.' })); return; }
+      var series = [];
+      ids.forEach(function (id) {
+        var cor = selProj.cor(id), real = reaisPor[id] || {};
+        series.push({ id: id, nome: A.nome(id), cor: cor, destaque: true, pontos: S.rodadas.map(function (r) { var v = S.porR[r].clubes[id]; return { x: r, y: v ? v[S.idx.pontos_esperados] : null, tracejado: S.porR[r].reconstruido }; }) });
+        series.push({ id: id, nome: A.nome(id) + ' (real)', cor: cor, destaque: true, tracejada: true, espessura: 1.6, pontos: S.rodadas.map(function (r) { return { x: r, y: real[r] != null ? real[r] : null }; }) });
+      });
+      var maxY = Math.max.apply(null, series.map(function (s) { return Math.max.apply(null, s.pontos.map(function (p) { return p.y || 0; })); }).concat([10]));
+      area.appendChild(A.graficoLinhas({ largura: 760, altura: 260, xs: S.rodadas, xRotulo: function (x) { return 'R' + x; }, yMin: 0, yMax: Math.ceil(maxY / 10) * 10,
         yTicks: [0, 20, 40, 60, 80].filter(function (v) { return v <= maxY + 10; }), series: series, rotulo: 'Projeção de pontos',
-        tooltip: function (i) { return [el('b', { texto: 'Rodada ' + S.rodadas[i] }), el('br'), 'Projeção final: ' + A.num(proj[i].y, 1), el('br'), 'Pontos até aqui: ' + (reais[i].y == null ? '—' : reais[i].y)]; } }));
-      area.appendChild(A.legendaSeries(series));
-      area.appendChild(el('p', { classe: 'xs muted', texto: D.rodadaAtual >= 38 ? 'Temporada encerrada: compare a projeção de cada rodada com o total final.' : 'Com a temporada em andamento, a linha laranja mostra os pontos até cada rodada; o total final aparece quando o campeonato terminar.' }));
+        tooltip: function (i) {
+          var r = S.rodadas[i], out = [el('b', { texto: 'Rodada ' + r })];
+          ids.forEach(function (id) { var v = S.porR[r].clubes[id], real = (reaisPor[id] || {})[r];
+            out.push(el('br'), A.nome(id) + ': projeção ' + (v ? A.num(v[S.idx.pontos_esperados], 1) : '—') + ' · tinha ' + (real == null ? '—' : real)); });
+          return out;
+        } }));
+      area.appendChild(A.legendaSeries(series.filter(function (s) { return !s.tracejada; })));
+      area.appendChild(el('p', { classe: 'xs muted', texto: 'Linha cheia = pontos finais projetados naquela rodada; tracejada (mesma cor) = pontos conquistados até a rodada. ' +
+        (D.rodadaAtual >= 38 ? 'Temporada encerrada: compare a projeção de cada rodada com o total final.' : 'O total final aparece quando o campeonato terminar.') }));
     }
-    sel.addEventListener('change', desenhar);
-    anexar(cart, [el('div', { classe: 'barra-controles' }, sel), area]);
+    anexar(cart, [chips, area]);
     desenhar();
     return cart;
   }
@@ -2843,7 +3450,253 @@ var Core = (function () {
         (atipicas.length ? ' Temporada ' + atipicas.join(', ') + ' teve calendário atípico (pandemia).' : '') + ' A régua mostra referência, não previsão: a probabilidade histórica (P_hist) entra só combinada com a simulação.' }),
       chips, g]));
     desenhar();
+    area.appendChild(cartaoReferencia());
   };
+  /** Cartão "N pontos depois de J jogos → como terminaram" com os parâmetros editáveis da régua. */
+  function cartaoReferencia() {
+    var R = A.Regua, corpo = el('div');
+    var cart = el('div', { classe: 'cartao' }, [el('h2', {}, ['Régua de pontos: com N pontos, o que costuma acontecer?', ajuda('Régua de pontos', ['Para cada pontuação depois de J jogos, conta quantos clubes do histórico tinham essa pontuação (± janela) e como terminaram.',
+      'As linhas (segurança, Libertadores, título) são a menor pontuação a partir da qual pelo menos X% dos clubes tiveram aquele desfecho.',
+      'Mude os parâmetros à vontade: ficam salvos neste navegador e valem também para a projeção da aba Classificação.'])]), corpo]);
+    E.reguaJogos = E.reguaJogos || 19;
+    function desenhar() {
+      limpar(corpo);
+      var c = R.cfg(), am = R.amostra(c);
+      if (!am) { corpo.appendChild(el('p', { classe: 'estado-vazio', texto: 'Nenhuma temporada dentro dos filtros escolhidos.' })); corpo.appendChild(R.controles(c, desenhar)); return; }
+      var opcoes = []; for (var j = 1; j <= 38; j++) opcoes.push(el('option', { value: j, texto: j + (j === 19 ? ' (fim do 1º turno)' : j === 38 ? ' (final)' : '') }));
+      var sel = el('select', { 'aria-label': 'Jogos disputados' }, opcoes);
+      sel.value = E.reguaJogos;
+      sel.addEventListener('change', function () { E.reguaJogos = Number(sel.value); desenhar(); });
+      anexar(corpo, [R.controles(c, desenhar), R.resumo(am, c, E.reguaJogos < 38 ? E.reguaJogos : 0),
+        el('div', { classe: 'barra-controles' }, el('label', {}, ['Depois de quantos jogos: ', sel])),
+        R.tabelaReferencia(am, c, E.reguaJogos),
+        el('p', { classe: 'xs muted', texto: 'Linhas destacadas = pontuação que algum clube desta temporada tinha depois desse número de jogos. Pontuações com menos de 3 casos no histórico ficam de fora.' })]);
+    }
+    desenhar();
+    return cart;
+  }
+
+  /* --- Laboratório de acerto: refaz as previsões registradas com pesos e regras escolhidos na tela --- */
+  var LAB_CHAVE = 'lab_cfg';
+  function labPadrao() {
+    var c = { pesos: {}, ativos: {}, regra: 'maior', margem: 5, tipo: 'ultima', recon: false };
+    FATORES.forEach(function (f) { var x = (D.modelo.fatores || {})[f] || { peso: 1, ativo: true }; c.pesos[f] = x.peso; c.ativos[f] = x.ativo; });
+    return c;
+  }
+  function labCfg() {
+    var c = labPadrao(), s = {};
+    try { s = JSON.parse(localStorage.getItem(LAB_CHAVE) || '{}') || {}; } catch (e) { s = {}; }
+    Object.keys(s).forEach(function (k) { if (k === 'pesos' || k === 'ativos') Object.assign(c[k], s[k]); else c[k] = s[k]; });
+    return c;
+  }
+  function labSalvar(c) { try { localStorage.setItem(LAB_CHAVE, JSON.stringify(c)); } catch (e) { /* segue */ } }
+  /** Resultado escolhido pela regra: o mais provável, ou empate quando mandante e visitante estão perto. */
+  function decidir(p, c) {
+    if (c.regra === 'margem' && Math.abs(p[0] - p[2]) < c.margem / 100) return 1;
+    return p.indexOf(Math.max.apply(null, p));
+  }
+  function avaliar(p, real, c) {
+    var o = [0, 1, 2].map(function (i) { return i === real ? 1 : 0; });
+    return { acerto: decidir(p, c) === real ? 1 : 0, brier: p.reduce(function (s, x, i) { return s + (x - o[i]) * (x - o[i]); }, 0), ll: -Math.log(Math.max(p[real], 1e-6)) };
+  }
+  /** Recalcula um registro com os pesos do laboratório. */
+  function refazer(r, c, versoes) {
+    var pesosV = (versoes[r.versao] || {}).pesos || {};
+    var mu = r.mu != null ? r.mu : Math.log(r.lambda[0]) - Object.keys(r.contrib).reduce(function (s, f) { return s + (pesosV[f] || 0) * r.contrib[f][0]; }, 0);
+    var lm = mu, lv = mu;
+    Object.keys(r.contrib).forEach(function (f) { var w = c.ativos[f] ? (c.pesos[f] || 0) : 0; lm += w * r.contrib[f][0]; lv += w * r.contrib[f][1]; });
+    var res = Core.resumoPartida(Math.exp(lm), Math.exp(lv), r.rho != null ? r.rho : D.modelo.rho, D.modelo.max_gols);
+    return { probs: [res.p_mandante, res.p_empate, res.p_visitante], provavel: res.provavel };
+  }
+  function calcularLab(c) {
+    var P = D.previsoes || {}, versoes = P.versoes || {};
+    var regs = (P.registros || []).filter(function (r) { return r.resultado && r.tipo === c.tipo && (c.recon || !r.reconstruido); });
+    var porR = {};
+    regs.forEach(function (r) {
+      var real = r.resultado.real, novo = refazer(r, c, versoes);
+      (porR[r.rodada] = porR[r.rodada] || []).push({
+        novo: avaliar(novo.probs, real, c), orig: avaliar(r.probs, real, c),
+        elo: avaliar(r.base_elo, real, c), mand: avaliar(r.base_mandante, real, c),
+        placarNovo: novo.provavel[0] === r.resultado.gols[0] && novo.provavel[1] === r.resultado.gols[1] ? 1 : 0,
+        placarOrig: r.resultado.acerto_placar ? 1 : 0
+      });
+    });
+    return { regs: regs, porR: porR, rodadas: Object.keys(porR).map(Number).sort(function (a, b) { return a - b; }) };
+  }
+  var METODOS_LAB = [['novo', 'Seus pesos', '--s1'], ['orig', 'Modelo original', '--s5'], ['elo', 'Só Elo', '--s2'], ['mand', 'Sempre mandante', '--s3']];
+  function somar(linhas, k, campo) { return linhas.reduce(function (s, l) { return s + l[k][campo]; }, 0); }
+
+  SUB_RENDER.laboratorio = function (area) {
+    var c = labCfg();
+    var controlesEl = el('div'), resultado = el('div');
+    var redesenhar = A.debounce(function () { labSalvar(c); desenharResultado(); }, 150);
+    function sliders() {
+      limpar(controlesEl);
+      var fat = D.modelo.fatores || {};
+      var linhas = FATORES.map(function (f) {
+        var nomeF = (fat[f] || {}).rotulo || f;
+        var chk = el('input', { type: 'checkbox', checked: !!c.ativos[f], 'aria-label': 'Ligar ' + nomeF });
+        var rng = el('input', { type: 'range', min: 0, max: 3, step: 0.05, value: c.pesos[f], 'aria-label': 'Peso de ' + nomeF });
+        var val = el('span', { classe: 'num', estilo: 'min-width:3em;display:inline-block', texto: A.num(c.pesos[f], 2) });
+        chk.addEventListener('change', function () { c.ativos[f] = chk.checked; redesenhar(); });
+        rng.addEventListener('input', function () { c.pesos[f] = Number(rng.value); val.textContent = A.num(c.pesos[f], 2); redesenhar(); });
+        return el('div', { estilo: 'display:grid;grid-template-columns:auto minmax(140px,1fr) 2fr auto;gap:8px;align-items:center;margin:4px 0' },
+          [chk, el('span', { classe: 'small', texto: nomeF }), rng, val]);
+      });
+      var regra = el('select', { 'aria-label': 'Regra de decisão' }, [el('option', { value: 'maior', texto: 'o resultado mais provável' }), el('option', { value: 'margem', texto: 'empate quando mandante e visitante estão perto' })]);
+      regra.value = c.regra;
+      var margem = el('input', { type: 'number', min: 0, max: 30, step: 1, value: c.margem, estilo: 'width:4.5em', 'aria-label': 'Margem em pontos percentuais' });
+      var tipo = el('select', { 'aria-label': 'Qual previsão usar' }, [el('option', { value: 'ultima', texto: 'a última antes do jogo' }), el('option', { value: 'primeira', texto: 'a primeira registrada' })]);
+      tipo.value = c.tipo;
+      var recon = el('input', { type: 'checkbox', checked: !!c.recon });
+      margem.disabled = c.regra !== 'margem';
+      regra.addEventListener('change', function () { c.regra = regra.value; margem.disabled = c.regra !== 'margem'; redesenhar(); });
+      margem.addEventListener('input', function () { c.margem = Number(margem.value) || 0; redesenhar(); });
+      tipo.addEventListener('change', function () { c.tipo = tipo.value; redesenhar(); });
+      recon.addEventListener('change', function () { c.recon = recon.checked; redesenhar(); });
+      var copiar = el('button', { type: 'button', classe: 'btn', texto: 'Copiar pesos (JSON)' });
+      copiar.addEventListener('click', function () {
+        var out = { fatores: {} };
+        FATORES.forEach(function (f) { out.fatores[f] = { ativo: !!c.ativos[f], peso: c.pesos[f] }; });
+        var txt = JSON.stringify(out, null, 2);
+        (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject(new Error('sem clipboard'))).then(function () {
+          A.anunciar('Pesos copiados. Cole em config/modelo.json (campo "fatores") para o script usar.'); copiar.textContent = 'Copiado ✓';
+        }, function () { window.prompt('Copie os pesos:', txt); });
+      });
+      var restaurar = el('button', { type: 'button', classe: 'btn', texto: 'Restaurar pesos do modelo' });
+      restaurar.addEventListener('click', function () { c = labPadrao(); labSalvar(c); sliders(); desenharResultado(); });
+      anexar(controlesEl, [el('h3', {}, ['Pesos dos fatores', ajuda('Como o laboratório recalcula', ['Cada previsão registrada guarda a contribuição de cada fator (em escala log) e μ, a média da liga naquele momento.',
+        'Aqui: λ = e^(μ + Σ seu peso × contribuição), e daí as probabilidades (Poisson + Dixon-Coles), exatamente como o script faria com esses pesos.',
+        'Os dados de cada jogo são os da época: nada do que aconteceu depois entra na conta.'])]),
+        el('div', {}, linhas),
+        el('div', { classe: 'barra-controles', estilo: 'margin-top:8px;flex-wrap:wrap' }, [
+          el('label', {}, ['Conta como palpite: ', regra]), el('label', {}, ['margem ', margem, ' p.p.']),
+          el('label', {}, ['Previsão usada: ', tipo]), el('label', {}, [recon, ' incluir reconstruídas (retrospectivas)']),
+          restaurar, copiar])]);
+    }
+    function desenharResultado() {
+      limpar(resultado);
+      var L = calcularLab(c);
+      if (!L.regs.length) {
+        resultado.appendChild(el('p', { classe: 'estado-vazio', texto: D.statusTemporada === 'pre_temporada'
+          ? 'A temporada ' + D.meta.temporada + ' ainda não começou: o laboratório passa a medir a partir dos primeiros jogos. Para ver como funciona, escolha uma temporada anterior no seletor do topo.'
+          : 'Ainda não há previsões com resultado para medir' + (c.recon ? '' : ' (marque "incluir reconstruídas" se esta temporada foi reconstruída depois do fato)') + '.' }));
+        return;
+      }
+      var todas = []; L.rodadas.forEach(function (r) { todas = todas.concat(L.porR[r]); });
+      var n = todas.length;
+      var cards = METODOS_LAB.map(function (m) {
+        return el('div', { classe: 'metrica' }, [el('b', { texto: A.pct(somar(todas, m[0], 'acerto') / n, 1) }), el('span', { texto: m[1] + ' · Brier ' + A.num(somar(todas, m[0], 'brier') / n, 3) + ' · log loss ' + A.num(somar(todas, m[0], 'll') / n, 3) })]);
+      });
+      cards.push(el('div', { classe: 'metrica' }, [el('b', { texto: todas.reduce(function (s, l) { return s + l.placarNovo; }, 0) + ' × ' + todas.reduce(function (s, l) { return s + l.placarOrig; }, 0) }), el('span', { texto: 'Placares exatos: seus pesos × original' })]));
+      var acum = {}, pontos = {};
+      METODOS_LAB.forEach(function (m) { acum[m[0]] = [0, 0]; pontos[m[0]] = []; });
+      var linhasT = L.rodadas.map(function (r) {
+        var ls = L.porR[r], k = ls.length;
+        METODOS_LAB.forEach(function (m) { acum[m[0]][0] += somar(ls, m[0], 'acerto'); acum[m[0]][1] += k; pontos[m[0]].push({ x: r, y: 100 * acum[m[0]][0] / acum[m[0]][1] }); });
+        var an = somar(ls, 'novo', 'acerto'), ao = somar(ls, 'orig', 'acerto');
+        var bn = somar(ls, 'novo', 'brier') / k, bo = somar(ls, 'orig', 'brier') / k;
+        return el('tr', {}, [el('td', { classe: 'num', texto: r }), el('td', { classe: 'num', texto: k }),
+          el('td', { classe: 'num' + (an > ao ? ' bom' : an < ao ? ' ruim' : ''), texto: an + '/' + k }), el('td', { classe: 'num', texto: ao + '/' + k }),
+          el('td', { classe: 'num', texto: somar(ls, 'elo', 'acerto') + '/' + k }), el('td', { classe: 'num', texto: somar(ls, 'mand', 'acerto') + '/' + k }),
+          el('td', { classe: 'num' + (bn < bo - 5e-4 ? ' bom' : bn > bo + 5e-4 ? ' ruim' : ''), texto: A.num(bn, 3) }), el('td', { classe: 'num', texto: A.num(bo, 3) }),
+          el('td', { classe: 'num', texto: A.pct(acum.novo[0] / acum.novo[1], 1) }), el('td', { classe: 'num', texto: A.pct(acum.orig[0] / acum.orig[1], 1) })]);
+      });
+      var series = METODOS_LAB.map(function (m, i) { return { nome: m[1], cor: A.css(m[2]), destaque: true, pontos: pontos[m[0]], tracejada: i >= 2 }; });
+      anexar(resultado, [
+        el('h3', { texto: 'Resultado em ' + n + ' jogos' + (c.recon ? ' (inclui reconstruídas)' : '') }),
+        el('div', { classe: 'metricas' }, cards),
+        el('h3', { texto: '% de acerto acumulado por rodada' }),
+        A.graficoLinhas({ largura: resultado.clientWidth || 760, altura: 240, xs: L.rodadas, xRotulo: function (x) { return 'R' + x; }, yMin: 0, yMax: 100, yTicks: [0, 25, 50, 75, 100],
+          yFormato: function (v) { return v + '%'; }, series: series, rotulo: 'Acerto acumulado no laboratório',
+          tooltip: function (i) { var out = [el('b', { texto: 'Até a rodada ' + L.rodadas[i] })]; series.forEach(function (s) { out.push(el('br'), s.nome + ': ' + A.num(s.pontos[i].y, 1) + '%'); }); return out; } }),
+        A.legendaSeries(series),
+        el('div', { classe: 'tabela-wrap lab-tab', estilo: 'max-height:420px;overflow:auto;margin-top:10px' }, el('table', { classe: 'tab' }, [
+          el('thead', {}, el('tr', {}, ['Rodada', 'Jogos', 'Acertos (seus pesos)', 'Acertos (original)', 'Só Elo', 'Sempre mandante', 'Brier (seus)', 'Brier (original)', 'Acum. seus', 'Acum. original'].map(function (t) { return el('th', { scope: 'col', classe: 'num', texto: t }); }))),
+          el('tbody', {}, linhasT)])),
+        el('p', { classe: 'xs muted', texto: 'Verde/vermelho: seus pesos melhores/piores que o original naquela rodada. Poucos jogos por rodada oscilam muito: julgue pelo acumulado e pelo Brier, não por uma rodada isolada. Pesos que só ganham no passado podem estar decorando ruído: confirme no backtest (python backtest.py).' })]);
+    }
+    var temp = D.statusTemporada === 'encerrada' ? cartaoTemporadaLab() : null;
+    anexar(area, [el('div', { classe: 'cartao' }, [el('h2', { texto: 'Laboratório de acerto: jogo a jogo' }),
+      el('p', { classe: 'xs muted', texto: 'Mude os pesos e a regra de palpite e veja na hora como teriam se saído as previsões registradas desta temporada. Nada aqui altera o modelo publicado: para adotar, copie os pesos para config/modelo.json e rode o script.' }),
+      controlesEl, resultado]), temp]);
+    sliders();
+    desenharResultado();
+  };
+
+  /** Acerto da temporada (só quando encerrada): rebaixados, campeão, G-Lib e pontos finais previstos em cada rodada. */
+  function cartaoTemporadaLab() {
+    var R = A.Regua, corpo = el('div');
+    var cart = el('div', { classe: 'cartao' }, [el('h2', {}, ['Laboratório de acerto: temporada', ajuda('Como se mede', ['Em cada rodada, cada método aponta 4 rebaixados, um campeão, o G-Libertadores e os pontos finais de cada clube.',
+      'Modelo: as chances e pontos esperados da simulação guardada naquela rodada.', 'Régua: o que aconteceu no histórico com clubes que tinham a mesma pontuação depois do mesmo número de jogos.',
+      'Posição atual: "se a tabela terminasse hoje" (pontos finais = ritmo atual).', 'Brier da queda: média de (chance de cair − 1 se caiu, 0 se não)² nos 20 clubes. Menor é melhor.'])]), corpo]);
+    function desenhar() {
+      limpar(corpo);
+      var c = R.cfg(), am = R.amostra(c), S = R.snapshots();
+      var rodadas = Object.keys(S.porR).map(Number).filter(function (r) { return r >= 1 && r < 38; }).sort(function (a, b) { return a - b; });
+      if (!am || !rodadas.length) { corpo.appendChild(el('p', { classe: 'estado-vazio', texto: !am ? 'Sem temporadas anteriores para a régua.' : 'Sem snapshots de probabilidades por rodada nesta temporada.' })); return; }
+      var fim = A.tabela(null), posF = {}, ptsF = {};
+      fim.forEach(function (l) { posF[l.time_id] = l.pos; ptsF[l.time_id] = l.P; });
+      var caiu = function (id) { return posF[id] >= 17 ? 1 : 0; };
+      var campeao = fim[0].time_id;
+      function avaliarMetodo(est) { // est: id → {reb, tit, lib, pf}
+        var ids = Object.keys(est).map(Number);
+        var ordem = function (k) { return ids.slice().sort(function (a, b) { return est[b][k] - est[a][k]; }); };
+        return { reb: ordem('reb').slice(0, 4).filter(caiu).length, tit: ordem('tit')[0] === campeao ? 1 : 0,
+          lib: ordem('lib').slice(0, c.lib).filter(function (id) { return posF[id] <= c.lib; }).length,
+          brier: ids.reduce(function (s, id) { var d = est[id].reb - caiu(id); return s + d * d; }, 0) / ids.length,
+          mae: ids.reduce(function (s, id) { return s + Math.abs(est[id].pf - ptsF[id]); }, 0) / ids.length };
+      }
+      var linhas = rodadas.map(function (r) {
+        var tab = A.tabela({ rodada_max: r }), mod = {}, reg = {}, pos = {}, n = tab.length;
+        tab.forEach(function (l) {
+          var id = l.time_id, ch = R.chance(am, l.J, l.P, c);
+          var v = function (campo, reserva) { var x = R.valorSnap(S, r, id, campo, reserva); return x == null ? 0 : x; };
+          var pe = R.valorSnap(S, r, id, 'pontos_esperados');
+          mod[id] = { reb: v('final_rebaixamento', 'rebaixamento'), tit: v('final_titulo', 'titulo'), lib: v('lib_qualquer'), pf: pe == null ? l.P : pe };
+          reg[id] = ch.n ? { reb: ch.reb, tit: ch.titulo, lib: ch.lib, pf: ch.pf } : { reb: 0, tit: 0, lib: 0, pf: l.P };
+          pos[id] = { reb: l.pos > n - 4 ? 1 : 0, tit: l.pos === 1 ? 1 : 0, lib: (n + 1 - l.pos) / n, pf: l.J ? l.P / l.J * 38 : l.P };
+        });
+        return { r: r, m: avaliarMetodo(mod), g: avaliarMetodo(reg), p: avaliarMetodo(pos), reconstruido: S.porR[r].reconstruido };
+      });
+      var cel = function (vals, menorMelhor, fmt) {
+        var melhor = menorMelhor ? Math.min.apply(null, vals) : Math.max.apply(null, vals);
+        var empate = vals.every(function (x) { return x === melhor; });
+        return vals.map(function (v) { return el('td', { classe: 'num' + (v === melhor && !empate ? ' bom' : ''), texto: fmt(v) }); });
+      };
+      var inteiro = function (v) { return String(v); };
+      var tb = linhas.map(function (x) {
+        return el('tr', {}, [el('td', { classe: 'num', texto: x.r + (x.reconstruido ? '*' : '') })]
+          .concat(cel([x.m.reb, x.g.reb, x.p.reb], false, inteiro))
+          .concat(cel([x.m.tit, x.g.tit, x.p.tit], false, function (v) { return v ? '✓' : '✗'; }))
+          .concat(cel([x.m.lib, x.g.lib, x.p.lib], false, inteiro))
+          .concat(cel([x.m.brier, x.g.brier, x.p.brier], true, function (v) { return A.num(v, 3); }))
+          .concat(cel([x.m.mae, x.g.mae, x.p.mae], true, function (v) { return A.num(v, 1); })));
+      });
+      var med = function (k, campo) { return linhas.reduce(function (s, x) { return s + x[k][campo]; }, 0) / linhas.length; };
+      var resumo = [['m', 'Modelo'], ['g', 'Régua'], ['p', 'Posição atual']].map(function (q) {
+        return el('div', { classe: 'metrica' }, [el('b', { texto: A.num(med(q[0], 'reb'), 1) + ' de 4' }),
+          el('span', { texto: q[1] + ': rebaixados acertados (média por rodada) · campeão certo em ' + A.pct(med(q[0], 'tit'), 0) + ' das rodadas · erro médio de ' + A.num(med(q[0], 'mae'), 1) + ' pts no total final' })]);
+      });
+      var series = [['m', 'Modelo', '--s1'], ['g', 'Régua', '--s4'], ['p', 'Posição atual / ritmo', '--s3']].map(function (q, i) {
+        return { nome: q[1], cor: A.css(q[2]), destaque: true, tracejada: i === 2, pontos: linhas.map(function (x) { return { x: x.r, y: x[q[0]].mae }; }) };
+      });
+      var maxY = Math.max.apply(null, series.map(function (s) { return Math.max.apply(null, s.pontos.map(function (p) { return p.y; })); }).concat([5]));
+      anexar(corpo, [R.controles(c, desenhar), el('div', { classe: 'metricas' }, resumo),
+        el('h3', { texto: 'Erro médio nos pontos finais (pts por clube), previsto em cada rodada' }),
+        A.graficoLinhas({ largura: corpo.clientWidth || 760, altura: 220, xs: rodadas, xRotulo: function (x) { return 'R' + x; }, yMin: 0, yMax: Math.ceil(maxY / 5) * 5,
+          yTicks: [0, 5, 10, 15, 20, 25, 30].filter(function (v) { return v <= maxY + 5; }), series: series, rotulo: 'Erro dos pontos finais',
+          tooltip: function (i) { var out = [el('b', { texto: 'Rodada ' + rodadas[i] })]; series.forEach(function (s) { out.push(el('br'), s.nome + ': ' + A.num(s.pontos[i].y, 1) + ' pts'); }); return out; } }),
+        A.legendaSeries(series),
+        el('div', { classe: 'tabela-wrap lab-tab', estilo: 'max-height:420px;overflow:auto;margin-top:10px' }, el('table', { classe: 'tab' }, [
+          el('thead', {}, [el('tr', {}, [el('th', { rowspan: 2, scope: 'col', texto: 'Rodada' })].concat(['Rebaixados (de 4)', 'Campeão', 'G' + c.lib + ' (de ' + c.lib + ')', 'Brier da queda', 'Erro pts finais'].map(function (t) { return el('th', { colspan: 3, scope: 'colgroup', classe: 'num', texto: t }); }))),
+            el('tr', {}, [0, 1, 2, 3, 4].reduce(function (a) { return a.concat(['Mod.', 'Rég.', 'Pos.'].map(function (t) { return el('th', { scope: 'col', classe: 'num xs', texto: t }); })); }, []))]),
+          el('tbody', {}, tb)])),
+        el('p', { classe: 'xs muted', texto: 'Verde = melhor dos três naquela rodada. * = snapshot reconstruído depois do fato. A régua usa os parâmetros acima (janela, G-Libertadores, anos), os mesmos da aba Classificação.' })]);
+    }
+    setTimeout(desenhar, 0); // depois de entrar na página: o gráfico usa a largura real
+    return cart;
+  }
 
   /* --- Qualidade do modelo --- */
   SUB_RENDER.qualidade = function (area) {
@@ -2873,12 +3726,22 @@ var Core = (function () {
   function iniciar() {
     A.iniciarAbas();
     A.iniciarModal();
-    A.carregarGrupo(A.ARQUIVOS.essenciais, false).then(function () {
+    A.carregarJSON(A.INDICE).then(function (indice) {
+      if (!indice || !(indice.anos || []).length) throw new Error(A.INDICE + ' sem temporadas');
+      var ano = A.escolherAno(indice);
+      D.indice = indice;
+      A.montarArquivos(ano);
+      A.seletorAno(indice, ano);
+      return A.carregarGrupo(A.ARQUIVOS.essenciais, false);
+    }).then(function () {
       return A.carregarGrupo(A.ARQUIVOS.secundarios, true);
     }).then(function () {
       A.prepararDados();
       A.cabecalho();
-      var inicial = (location.hash || '#tabela').slice(1);
+      // #previsao/laboratorio abre direto numa visão da aba 5
+      var partes = (location.hash || '#tabela').slice(1).split('/'), inicial = partes[0];
+      if (D.statusTemporada === 'encerrada') E.prevSub = 'historico'; // temporada encerrada não tem próximos jogos
+      if (partes[1]) E.prevSub = partes[1];
       A.irPara(A.ABAS.indexOf(inicial) >= 0 ? inicial : 'tabela');
       // baixa a previsão em segundo plano: depois disso o painel inteiro funciona offline
       var ocioso = window.requestIdleCallback || function (f) { setTimeout(f, 800); };
