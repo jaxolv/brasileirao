@@ -1022,7 +1022,21 @@ var Core = (function () {
     (filhos || []).forEach(function (f) { if (f) n.appendChild(typeof f === 'string' ? document.createTextNode(f) : f); });
     return n;
   }
-  function limpar(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
+  function esvaziar(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
+  /* Redesenhar = esvaziar + preencher. No meio disso a página encolhe e o navegador
+     puxa a rolagem para cima; guardamos a posição e a devolvemos antes do próximo
+     quadro, então a tela não "pula" ao clicar em clube, botão ou aba. */
+  var rolagemSalva = null;
+  function limpar(n) {
+    if (n.firstChild && rolagemSalva === null) {
+      rolagemSalva = { x: window.scrollX, y: window.scrollY };
+      requestAnimationFrame(function () {
+        var s = rolagemSalva; rolagemSalva = null;
+        if (window.scrollX !== s.x || window.scrollY !== s.y) window.scrollTo({ left: s.x, top: s.y, behavior: 'instant' });
+      });
+    }
+    return esvaziar(n);
+  }
   function css(nome) { return getComputedStyle(document.documentElement).getPropertyValue(nome).trim(); }
   function anunciar(msg) { var a = document.getElementById('anuncio'); a.textContent = ''; setTimeout(function () { a.textContent = msg; }, 30); }
   function debounce(fn, ms) { var t; return function () { var a = arguments, s = this; clearTimeout(t); t = setTimeout(function () { fn.apply(s, a); }, ms); }; }
@@ -1194,7 +1208,7 @@ var Core = (function () {
   var tipEl;
   function mostrarTip(alvo, conteudo, x, y) {
     tipEl = tipEl || document.getElementById('tooltip');
-    limpar(tipEl);
+    esvaziar(tipEl); // tooltip flutua sobre a página: não mexe na rolagem
     anexar(tipEl, conteudo);
     tipEl.hidden = false;
     var r = alvo && alvo.getBoundingClientRect ? alvo.getBoundingClientRect() : { left: x, right: x, top: y, bottom: y };
@@ -1564,7 +1578,7 @@ var Core = (function () {
       atual = i;
       var x = xPos(i);
       mira.setAttribute('x1', x); mira.setAttribute('x2', x); mira.style.display = '';
-      limpar(marcas);
+      esvaziar(marcas);
       op.series.forEach(function (s) {
         if (!s.destaque) return;
         var p = s.pontos.filter(function (q) { return q.x === xs[i]; })[0];
@@ -1581,7 +1595,7 @@ var Core = (function () {
       return Math.round((px - m.l) / (n <= 1 ? 1 : iw / (n - 1)));
     }
     alvo.addEventListener('pointermove', function (ev) { mostrar(Math.max(0, Math.min(n - 1, indicePorEvento(ev))), ev.clientX, ev.clientY); });
-    alvo.addEventListener('pointerleave', function () { A.esconderTip(); limpar(marcas); mira.style.display = 'none'; });
+    alvo.addEventListener('pointerleave', function () { A.esconderTip(); esvaziar(marcas); mira.style.display = 'none'; });
     alvo.addEventListener('click', function (ev) { ev.stopPropagation(); var i = indicePorEvento(ev); if (op.aoClicarX && i >= 0 && i < n) op.aoClicarX(xs[i]); });
     alvo.addEventListener('keydown', function (ev) {
       if (ev.key === 'ArrowRight') { mostrar(Math.min(n - 1, atual + 1)); ev.preventDefault(); }
@@ -2082,7 +2096,7 @@ var Core = (function () {
       A.anunciar(A.nome(id) + (i >= 0 ? ': destaque removido' : ': linha destacada'));
       // devolve o foco do teclado ao mesmo clube depois de redesenhar
       var alvo = area.querySelector('.rotulo-clicavel[data-serie="' + id + '"]');
-      if (alvo && document.activeElement === document.body) alvo.focus();
+      if (alvo && document.activeElement === document.body) alvo.focus({ preventScroll: true });
     }
     function desenhar() {
       limpar(area);
@@ -2952,7 +2966,7 @@ var Core = (function () {
       E.tempOrdem = { col: i, dir: ord.col === i ? -ord.dir : 1 };
       A.desenharSubPrevisao();
       var b = document.querySelector('[data-ordem-col="' + i + '"]');
-      if (b) b.focus();
+      if (b) b.focus({ preventScroll: true });
     }
     var erro = Core.erroMonteCarlo(0.5, sim.n);
     var progresso = el('div', { classe: 'progresso', hidden: true }, el('span'));
