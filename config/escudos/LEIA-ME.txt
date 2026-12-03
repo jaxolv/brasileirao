@@ -1,0 +1,2 @@
+Coloque aqui as imagens de brasão (PNG, JPG ou WebP) citadas em config/overrides.json -> "clubes".
+Imagem quadrada, de preferência com fundo transparente; o programa reduz para 96 px.

@@ -318,6 +318,19 @@ Regra de suspensão usada (`desfalques.py`): 3º amarelo acumulado = 1 jogo; ver
 - `partidas.<id>.nova_data` / `status`: jogo adiado com nova data.
 - `desfalques`: jogadores fora que a API não conhece (`time_id`, `jogador`, `motivo`, `ate`).
 - `competicoes_externas`: chaveamento ou campeão quando a API não traz (exemplos no próprio arquivo).
+- `clubes`: corrige **nome, sigla e brasão** que a fonte manda errado. Vale para todos os anos (inclusive o histórico) e é reaplicado a cada atualização, então a API nunca desfaz a correção.
+
+```json
+"clubes": {
+  "1766": { "nome": "Atlético-MG", "sigla": "CAM", "escudo": "config/escudos/atletico-mg.png" },
+  "Paranaense": { "nome": "Athletico-PR" }
+}
+```
+  - A chave é o **id** do clube (em `data/<ano>/times.json`) ou o **nome exatamente como a fonte manda** (ex.: `"Mineiro"`). Prefira o id: ele não muda.
+  - Todos os campos são opcionais: dá para corrigir só o nome, só a sigla ou só o brasão.
+  - `escudo`: salve a imagem (PNG, JPG ou WebP; SVG não serve) em `config/escudos/` e aponte o caminho. Quadrada e com fundo transparente fica melhor; o programa reduz para 96 px.
+  - Chaves que começam com `_` são ignoradas (é assim que o exemplo do arquivo fica desligado).
+  - Depois de editar, rode `python rodar_api.py` (e `--temporada` com os anos que quiser corrigir). Para desfazer um brasão próprio, apague a entrada e também a linha do clube em `data/escudos.json`: o brasão da fonte é baixado de novo.
 
 ## 9. Testes
 

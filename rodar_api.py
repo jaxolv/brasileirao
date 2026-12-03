@@ -33,7 +33,7 @@ import utils
 from classificacao import classificar
 from competicoes import aplicar_overrides
 from desfalques import montar_desfalques
-from escudos import atualizar_escudos
+from escudos import atualizar_escudos, processar_imagem
 from estatisticas import montar_estatisticas
 from calendario import calendario_provisorio
 from historico_temporadas import (construir as construir_historico, gravar_ano, gravar_controle, historico_anos,
@@ -89,6 +89,60 @@ def aplicar_overrides_partidas(partidas: list[dict], overrides: dict) -> None:
             p["status"] = ov["status"]
         if ov.get("mando"):
             p["mando_especial"] = ov["mando"]
+
+
+def _correcoes_clubes(overrides: dict) -> list[tuple[str, dict]]:
+    """Entradas de overrides.json → "clubes" (a chave é o id do clube ou o nome que a fonte usa)."""
+    return [(str(k), v) for k, v in (overrides.get("clubes") or {}).items()
+            if not str(k).startswith("_") and isinstance(v, dict)]
+
+
+def _correcao_do_clube(id_clube, nome_fonte: str, correcoes: list[tuple[str, dict]]) -> dict | None:
+    """Casa pelo id; se não houver, pelo nome da fonte (sem acento/maiúsculas)."""
+    for chave, dados in correcoes:
+        if chave == str(id_clube):
+            return dados
+    alvo = normalizar_nome(nome_fonte)
+    for chave, dados in correcoes:
+        if not chave.isdigit() and normalizar_nome(chave) == alvo:
+            return dados
+    return None
+
+
+def aplicar_correcoes_clubes(times: list[dict], overrides: dict) -> list[dict]:
+    """Troca nome/sigla e anota o brasão próprio (arquivo local) dos clubes corrigidos à mão.
+    Roda a cada atualização: a correção nunca é desfeita pela fonte de dados."""
+    correcoes = _correcoes_clubes(overrides)
+    if not correcoes:
+        return times
+    out = []
+    for t in times:
+        c = _correcao_do_clube(t["id"], t.get("nome", ""), correcoes)
+        t = dict(t)
+        if c:
+            if c.get("nome"):
+                t["nome"] = c["nome"]
+            if c.get("sigla"):
+                t["sigla"] = c["sigla"]
+            if c.get("escudo"):
+                t["escudo_arquivo"] = c["escudo"]
+        out.append(t)
+    return out
+
+
+def renomear_historico(hist: dict, overrides: dict) -> dict:
+    """Mesma correção de nomes nas temporadas anteriores (cópia: data/historico/ fica como veio da fonte)."""
+    correcoes = _correcoes_clubes(overrides)
+    if not correcoes:
+        return hist
+    out = {}
+    for ano, dados in hist.items():
+        nomes = {}
+        for id_clube, nome in (dados.get("times") or {}).items():
+            c = _correcao_do_clube(id_clube, nome, correcoes)
+            nomes[id_clube] = (c or {}).get("nome") or nome
+        out[ano] = {**dados, "times": nomes}
+    return out
 
 
 def calcular_rodada_atual(partidas: list[dict]) -> int:
@@ -181,10 +235,11 @@ class Pipeline:
         times = self.provedor.times() if publicada else []
         if len(times) < 20:
             times = self.times_pre_temporada()
+        times = aplicar_correcoes_clubes(times, self.overrides)  # nomes/siglas/brasões corrigidos à mão
         times = sorted(times, key=lambda t: t["nome"])
         self.times = times
         self.atualizar_escudos(times)
-        self.gravar("times.json", [{k: v for k, v in t.items() if k != "escudo_url"} for t in times])
+        self.gravar("times.json", [{k: v for k, v in t.items() if k not in ("escudo_url", "escudo_arquivo")} for t in times])
 
         anteriores = (self.ler("partidas.json", []) or []) if mesma_base and not a.forcar else []
         anteriores = [p for p in anteriores if not p.get("provisoria")]
@@ -303,6 +358,15 @@ class Pipeline:
             atuais = {}
         atuais.pop("_provedor", None)
         escudos = atualizar_escudos(times, self.provedor, atuais)
+        for t in times:  # brasão próprio (config/overrides.json) sempre vence o da fonte
+            if t.get("escudo_arquivo"):
+                caminho = utils.ROOT / t["escudo_arquivo"]
+                uri = processar_imagem(caminho.read_bytes()) if caminho.is_file() else None
+                if uri:
+                    escudos[str(t["id"])] = uri
+                else:
+                    self.avisos.append(f"Brasão de {t['nome']} não aplicado: '{t['escudo_arquivo']}' não existe "
+                                       "ou não é uma imagem PNG/JPG/WebP.")
         write_json(root_path("escudos.json"), {"_provedor": self.provedor.nome, **escudos}, compact=True)
 
     # ---- histórico de temporadas
@@ -338,7 +402,7 @@ class Pipeline:
             todos = ler_controle()
             todos[nome] = controle
             gravar_controle(todos)
-        hist = {k: v for k, v in hist.items() if int(k) < self.ano}
+        hist = renomear_historico({k: v for k, v in hist.items() if int(k) < self.ano}, self.overrides)
         temporadas, avisos = construir_historico(hist, cfg.get("temporada_atipica"))
         self.avisos += avisos
         self.historico_temporadas = temporadas

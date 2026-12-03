@@ -1971,7 +1971,7 @@ var Core = (function () {
             D.cap.forma_externa === false || !forma.length ? el('p', { classe: 'muted small', texto: 'Forma em outras competições indisponível nesta fonte.' }) :
               el('ul', { classe: 'lista-jogos' }, forma.map(function (j) {
                 return el('li', { classe: 'small', estilo: 'padding:6px 0;display:flex;gap:8px;justify-content:space-between' }, [
-                  el('span', {}, [el('span', { classe: 'pill pill-' + j.resultado, texto: j.gols_pro + '-' + j.gols_contra }), ' ' + (j.mando === 'casa' ? 'x ' : '@ ') + j.adversario]),
+                  el('span', {}, [el('span', { classe: 'pill pill-' + j.resultado, texto: j.gols_pro + '-' + j.gols_contra }), ' ' + (j.mando === 'casa' ? 'x ' : '@ ') + (D.timePorId[j.adversario_id] ? A.nome(j.adversario_id) : j.adversario)]),
                   el('span', { classe: 'xs muted', texto: j.competicao + ' · ' + (j.data || '') })]);
               })),
             Object.keys(anos).length ? el('p', { classe: 'small', texto: 'Últimos anos: ' + Object.keys(anos).sort().map(function (a) {

@@ -1,11 +1,51 @@
 {
  "_leia_me": "Ajustes manuais. Chaves que começam com '_' são comentários e são ignoradas. Os ids de partida e de clube estão em data/partidas.json e data/times.json.",
+ "clubes": {
+  "_leia_me": "Correção de nome, sigla e brasão. A chave é o id do clube (veja data/<ano>/times.json) ou o nome exatamente como a fonte manda (ex.: 'Mineiro'). Todos os campos são opcionais. 'escudo' = caminho de uma imagem PNG, JPG ou WebP dentro do projeto (ex.: config/escudos/atletico-mg.png). Vale para todos os anos e é reaplicado a cada atualização. Para ativar o exemplo, tire o '_' do início da chave.",
+  "1766": {
+   "nome": "Atlético-MG"
+  },
+  "1768": {
+   "nome": "Athletico",
+   "sigla": "CAP",
+   "escudo": "config/escudos/atletico-mg.png"
+  },
+  "4241": {
+   "sigla": "CTB"
+  },
+  "1767": {
+   "sigla": "GRE"
+  },
+  "6684": {
+   "sigla": "INT"
+  },
+  "1776": {
+   "sigla": "SPO"
+  },
+  "4287": {
+   "nome": "Remo",
+   "sigla": "REM"
+  }
+ },
  "partidas": {
-  "_exemplo_123456": {"mando": "portoes_fechados", "_opcoes_mando": "normal | portoes_fechados | neutro | torcida_unica"},
-  "_exemplo_654321": {"nova_data": "2027-05-10T19:00:00-03:00", "status": "agendado"}
+  "_exemplo_123456": {
+   "mando": "portoes_fechados",
+   "_opcoes_mando": "normal | portoes_fechados | neutro | torcida_unica"
+  },
+  "_exemplo_654321": {
+   "nova_data": "2027-05-10T19:00:00-03:00",
+   "status": "agendado"
+  }
  },
  "desfalques": [
-  {"_exemplo": true, "time_id": 0, "jogador": "Nome do jogador", "jogador_id": null, "motivo": "lesão informada pelo clube", "ate": "2027-06-01"}
+  {
+   "_exemplo": true,
+   "time_id": 0,
+   "jogador": "Nome do jogador",
+   "jogador_id": null,
+   "motivo": "lesão informada pelo clube",
+   "ate": "2027-06-01"
+  }
  ],
  "competicoes_externas": {
   "_leia_me": "Use quando a API não trouxer o chaveamento. Exemplo de Copa do Brasil definida: {\"status\": \"definido\", \"campeao\": 127, \"vice\": \"BR:Clube da Série B\"}. Exemplo indefinido: {\"status\": \"indefinido\", \"participantes\": [{\"id\": 127, \"nome\": \"Clube\", \"tipo\": \"serie_a\"}, {\"id\": 9001, \"nome\": \"Rival\", \"tipo\": \"ext\", \"elo\": 1650}], \"chaveamento\": [[127, 9001]], \"ida_e_volta\": true, \"final_jogo_unico\": true}"
