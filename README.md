@@ -235,7 +235,7 @@ O cache das respostas da API é guardado entre execuções (`actions/cache`), po
   - com a temporada encerrada, mostra também em cada rodada quantos rebaixados, o campeão e o G-Lib cada método acertou, e o erro nos pontos finais;
   - "Copiar pesos (JSON)" leva os pesos para `config/modelo.json`.
 - Links diretos para uma visão da aba 5: `#previsao/laboratorio`, `#previsao/regua`.
-- **Histórico de posição (aba 3):** posições de 1º a 20º à esquerda e clubes à direita. Clicar no clube destaca a linha dele; a fileira de seleção acima do gráfico saiu.
+- **Histórico de posição (aba 3):** posições de 1º a 20º à esquerda e clubes à direita. Clicar no clube destaca a linha dele; a fileira de seleção acima do gráfico saiu. Ao passar o mouse (ou usar as setas ← →), o quadro mostra também os jogos dos clubes destacados naquela rodada ou data, com placar e V/E/D. Um jogo entre dois destacados aparece uma vez só, com as cores dos dois unidas.
 - **Previsão → Temporada:** a tabela começa na ordem da classificação, e clicar no título de uma coluna ordena por ela (clicar de novo inverte).
 - **Seleção de clubes nos gráficos da aba 5** (Evolução, Régua, Projeção de pontos): uma fileira só de brasões, na ordem da tabela. A barrinha colorida embaixo do brasão é a cor da linha do clube. Dá para selecionar **todos os 20** (botões "Todos" e "Limpar"); quando os nomes não cabem no fim das linhas, a legenda abaixo do gráfico identifica cada clube.
 - **Mini-liga (aba 1):**

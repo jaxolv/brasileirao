@@ -174,6 +174,21 @@ table.tab { border-collapse: separate; border-spacing: 0; width: 100%; font-size
 #tooltip { position: fixed; z-index: 60; max-width: 320px; background: var(--text); color: var(--surface); padding: 8px 10px; border-radius: 8px; font-size: var(--fs-xs); line-height: 1.4; pointer-events: none; box-shadow: var(--shadow); }
 #tooltip[hidden] { display: none; }
 #tooltip b { font-weight: 700; }
+/* jogos dos clubes destacados no tooltip do histórico de posição */
+#tooltip .tip-jogos { margin-top: 6px; padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--surface) 35%, transparent); display: grid; gap: 3px; }
+#tooltip .tip-jogo { display: flex; align-items: center; gap: 5px; white-space: nowrap; padding: 1px 4px; border-radius: 6px; }
+#tooltip .tip-jogo.entre { background: color-mix(in srgb, var(--surface) 14%, transparent); }
+#tooltip .tip-marca { display: inline-flex; align-items: center; min-width: 22px; }
+#tooltip .tip-marca i { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--text); }
+/* dois destacados se enfrentando: bolinhas sobrepostas, unidas */
+#tooltip .tip-jogo.entre .tip-marca i + i { margin-left: -3px; }
+#tooltip .tip-data { opacity: .75; min-width: 34px; }
+#tooltip .tip-clube { display: inline-flex; align-items: center; gap: 3px; opacity: .8; }
+#tooltip .tip-clube.foco { font-weight: 700; opacity: 1; }
+#tooltip .tip-clube img { width: 14px; height: 14px; }
+#tooltip .tip-placar { font-weight: 700; font-variant-numeric: tabular-nums; }
+#tooltip .tip-jogo .pill { min-width: 0; padding: 0 5px; margin-left: 2px; }
+#tooltip .tip-dica { margin-top: 6px; opacity: .7; font-style: italic; }
 .modal-fundo { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 50; display: flex; align-items: flex-start; justify-content: center; padding: 5vh var(--space-3); overflow-y: auto; }
 .modal-fundo[hidden] { display: none; }
 .modal { background: var(--surface); border-radius: var(--radius); max-width: 640px; width: 100%; padding: var(--space-4); box-shadow: 0 10px 40px rgba(0,0,0,.3); position: relative; }
@@ -2023,11 +2038,43 @@ var Core = (function () {
     anexar(painel, el('div', { classe: 'cartao' }, [
       el('h2', { texto: 'Posição ao longo do campeonato' }),
       el('div', { classe: 'barra-controles' }, [seg, limparFoco]),
-      el('p', { classe: 'xs muted', texto: 'À esquerda, as posições; à direita, os clubes na posição atual. Clique num clube da direita para destacar a linha dele (dá para escolher vários); clique de novo para tirar o destaque.' }),
+      el('p', { classe: 'xs muted', texto: 'À esquerda, as posições; à direita, os clubes na posição atual. Clique num clube da direita para destacar a linha dele (dá para escolher vários); clique de novo para tirar o destaque. Passe o mouse (ou use as setas ← →) para ver a classificação e os jogos dos destacados naquele ponto.' }),
       el('p', { classe: 'xs muted', texto: E.histModo === 'rodada' ? 'Posição após cada rodada N (jogos já realizados com rodada ≤ N). Jogos adiados aparecem como jogos a menos.' :
         'A classificação é reconstruída a cada data com jogo, refletindo jogos adiados e disputados fora de ordem.' }),
       area]));
     var serie = calcularPosicoes();
+    // jogos de cada ponto do eixo (rodada N ou dia), para o tooltip mostrar os resultados dos clubes destacados
+    var jogosPorX = {};
+    (E.histModo === 'rodada' ? D.partidas : D.encerradas).forEach(function (p) {
+      var k = E.histModo === 'rodada' ? p.rodada : p.dia;
+      if (k != null) (jogosPorX[k] = jogosPorX[k] || []).push(p);
+    });
+    function ddmm(dia) { return dia ? dia.slice(8, 10) + '/' + dia.slice(5, 7) : ''; }
+    /** Uma linha de jogo no tooltip. Jogo entre dois destacados aparece uma vez só, com as duas cores ligadas. */
+    function jogoNoTip(p, foco) {
+      var envolvidos = foco.filter(function (id) { return id === p.mandante_id || id === p.visitante_id; });
+      var entre = envolvidos.length === 2;
+      var feito = p.status === 'encerrado' && p.gols_mandante != null;
+      var placar = feito ? p.gols_mandante + ' x ' + p.gols_visitante : p.status === 'adiado' ? 'adiado' : 'a jogar';
+      function lado(id) {
+        return el('span', { classe: 'tip-clube' + (foco.indexOf(id) >= 0 ? ' foco' : '') }, [A.escudo(id, 14), A.time(id).sigla || A.nome(id)]);
+      }
+      var marca = el('span', { classe: 'tip-marca', 'aria-hidden': 'true' }, envolvidos.map(function (id) { return el('i', { estilo: 'background:' + selHist.cor(id) }); }));
+      var r = !entre && feito ? A.resultadoDe(p, envolvidos[0]) : null;
+      return el('div', { classe: 'tip-jogo' + (entre ? ' entre' : '') }, [
+        marca,
+        E.histModo === 'rodada' ? el('span', { classe: 'tip-data', texto: ddmm(p.dia) }) : null,
+        lado(p.mandante_id), el('span', { classe: 'tip-placar', texto: placar }), lado(p.visitante_id),
+        r ? el('span', { classe: 'pill pill-' + r, texto: r }) : null,
+        entre ? el('span', { classe: 'sr-only', texto: '(jogo entre clubes destacados)' }) : null]);
+    }
+    function jogosNoTip(i, foco) {
+      if (!foco.length) return [el('div', { classe: 'tip-dica', texto: 'Clique num clube à direita para ver os jogos dele aqui.' })];
+      var jogos = (jogosPorX[serie.xs[i]] || []).filter(function (p) { return foco.indexOf(p.mandante_id) >= 0 || foco.indexOf(p.visitante_id) >= 0; });
+      if (!jogos.length) return [];
+      jogos.sort(function (a, b) { return (a.data_utc || '') < (b.data_utc || '') ? -1 : 1; });
+      return [el('div', { classe: 'tip-jogos' }, jogos.map(function (p) { return jogoNoTip(p, foco); }))];
+    }
     function alternarFoco(id) {
       var i = E.histFoco.indexOf(id);
       if (i >= 0) E.histFoco.splice(i, 1); else E.histFoco.push(id);
@@ -2061,7 +2108,7 @@ var Core = (function () {
             linhas.push(el('br'), l.pos + 'º ' + A.nome(id) + ' — ' + l.P + ' pts, ' + l.J + ' jogos');
           });
           if (serie.notas[i]) linhas.push(el('br'), el('span', { texto: serie.notas[i] }));
-          return linhas;
+          return linhas.concat(jogosNoTip(i, foco));
         }
       }));
       var notas = serie.notas.map(function (n, i) { return n ? (E.histModo === 'rodada' ? 'R' + serie.xs[i] : serie.xs[i]) + ': ' + n : null; }).filter(Boolean);
