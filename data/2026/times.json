@@ -46,8 +46,8 @@
  },
  {
   "id": 4287,
-  "nome": "Clube do Remo",
-  "sigla": "CRE",
+  "nome": "Remo",
+  "sigla": "REM",
   "cidade": "PA 66035-170",
   "estadio": "Estádio Estadual Jornalista Edgar Augusto Proença",
   "cores": [
@@ -69,7 +69,7 @@
  {
   "id": 4241,
   "nome": "Coritiba",
-  "sigla": "COR",
+  "sigla": "CTB",
   "cidade": "PR 80060-195",
   "estadio": "Estádio Major Antônio Couto Pereira",
   "cores": [
@@ -115,7 +115,7 @@
  {
   "id": 1767,
   "nome": "Grêmio",
-  "sigla": "FBP",
+  "sigla": "GRE",
   "cidade": "RS 90250-590",
   "estadio": "Arena do Grêmio",
   "cores": [
@@ -127,7 +127,7 @@
  {
   "id": 6684,
   "nome": "Internacional",
-  "sigla": "SCI",
+  "sigla": "INT",
   "cidade": "RS 90810-240",
   "estadio": "Estádio José Pinheiro Borba",
   "cores": [
@@ -137,7 +137,7 @@
  },
  {
   "id": 1766,
-  "nome": "Mineiro",
+  "nome": "Atlético-MG",
   "sigla": "CAM",
   "cidade": "MG 30180-111",
   "estadio": "Estádio Raimundo Sampaio",
@@ -170,7 +170,7 @@
  },
  {
   "id": 1768,
-  "nome": "Paranaense",
+  "nome": "Athletico",
   "sigla": "CAP",
   "cidade": "PR 81930-160",
   "estadio": "Estádio Joaquim Américo Guimarães",
@@ -194,7 +194,7 @@
  {
   "id": 1776,
   "nome": "São Paulo",
-  "sigla": "PAU",
+  "sigla": "SPO",
   "cidade": "SP null",
   "estadio": "Estádio do Morumbi",
   "cores": [
