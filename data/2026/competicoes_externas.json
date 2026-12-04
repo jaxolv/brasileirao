@@ -23,5 +23,23 @@
    "1779": "eliminado"
   },
   "fonte": "football-data.org"
+ },
+ "copa_do_brasil": {
+  "nome": "Copa do Brasil",
+  "temporada": 2026,
+  "status": "final",
+  "fase": "Final",
+  "finalistas": [
+   1769,
+   1767
+  ],
+  "finalistas_nomes": [
+   "Palmeiras",
+   "Grêmio"
+  ],
+  "campeao": null,
+  "vice": null,
+  "final_jogo_unico": true,
+  "fonte": "manual (overrides.json)"
  }
 }

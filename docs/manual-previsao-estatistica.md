@@ -300,7 +300,7 @@ Se você alterou algo em **Cenários**, aparece o selo **"usando o cenário alte
 | **Título (sim · hist · final)** | Três números (explicados logo abaixo). |
 | **Lib. grupos** | Chance de vaga direta na fase de grupos da Libertadores, pela tabela ou pelas copas. |
 | **Lib. qualquer** | Chance de qualquer vaga na Libertadores (fase de grupos + preliminar). |
-| **da Lib. via copas** | Que parte da chance de Libertadores **depende das copas** (títulos ou finais) ou de vaga herdada, e não só da posição na tabela. |
+| **da Lib. via copas** | Que parte da chance de Libertadores **depende das copas** (títulos ou finais) ou das vagas que elas abrem na tabela, e não só da posição na tabela. |
 | **Sul-Americana** | Chance de terminar na faixa da Sul-Americana. |
 | **Rebaixamento (sim · hist · final)** | Mesma lógica do Título. |
 

@@ -277,7 +277,7 @@ class Pipeline:
         if publicada:
             comps = self.opcional("Competições externas", lambda: self.provedor.competicoes_externas(ids),
                                   self.ler("competicoes_externas.json", {}) if mesma_base else {})
-        comps = aplicar_overrides(comps or {}, self.overrides)
+        comps = aplicar_overrides(comps or {}, self.overrides, self.ano)
         self.gravar("competicoes_externas.json", comps)
 
         historico = self.atualizar_historico()

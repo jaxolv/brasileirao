@@ -20,18 +20,70 @@ ZONA_SULA = "sula"
 ZONA_REBAIXAMENTO = "rebaixamento"
 
 
+def _clube_serie_a(dono) -> bool:
+    return isinstance(dono, int) and not isinstance(dono, bool)
+
+
+def _tem_outra_rota_de_grupos(cfg: dict, donos: dict, clube, excluir_competicao: str | None = None,
+                              excluir_rotas: tuple = ()) -> bool:
+    """O clube já tem vaga na fase de grupos por outra rota (ex.: título da Libertadores)?"""
+    if not _clube_serie_a(clube):
+        return False
+    return any(r.get("ativa") and r["fase"] == "grupos" and r["id"] not in excluir_rotas
+               and r["competicao"] != excluir_competicao and donos.get(r["id"]) == clube
+               for r in cfg["rotas"])
+
+
+def finalistas_classificados(cfg: dict, competicao: str, comp: dict | None,
+                             donos: dict | None = None) -> list | None:
+    """Finalistas de uma copa ainda não decidida cuja situação já não depende
+    do resultado da final. Devolve [campeão, vice] provisórios, ou None.
+
+    - Campeão e vice dão a mesma fase: tanto faz quem vence.
+    - O vice herda a fase de grupos quando o campeão já tem vaga nela: se um
+      dos finalistas já tem vaga de grupos por outra rota (ex.: é o campeão da
+      Libertadores), os dois terminam na fase de grupos com qualquer resultado.
+    """
+    comp = comp or {}
+    finalistas = comp.get("finalistas") or []
+    if comp.get("status") == "definido" or len(finalistas) != 2:
+        return None
+    rotas = [r for r in cfg["rotas"] if r.get("ativa") and r["competicao"] == competicao]
+    camp = [r for r in rotas if r["posicao"] == "campeao"]
+    vice = [r for r in rotas if r["posicao"] == "vice"]
+    if len(camp) != 1 or len(vice) != 1:
+        return None
+    c, v = camp[0], vice[0]
+    if c["fase"] == v["fase"]:
+        return list(finalistas)
+    if not (v.get("herda_grupos_de") == c["id"] and v.get("herda_ativo") and c["fase"] == "grupos"):
+        return None
+    com_grupos = [f for f in finalistas if _tem_outra_rota_de_grupos(cfg, donos or {}, f, competicao)]
+    if not com_grupos:
+        return None
+    a = com_grupos[0]
+    return [a, finalistas[1] if finalistas[0] == a else finalistas[0]]
+
+
 def donos_das_competicoes(cfg: dict, competicoes: dict | None) -> dict:
-    """Lê o dono de cada rota ativa a partir do estado das copas."""
+    """Lê o dono de cada rota ativa a partir do estado das copas. Copas com a
+    final marcada e resultado indiferente para as vagas (ver
+    `finalistas_classificados`) já têm os finalistas como donos."""
     donos = {}
     competicoes = competicoes or {}
-    for rota in cfg["rotas"]:
-        if not rota.get("ativa"):
+    ativas = [r for r in cfg["rotas"] if r.get("ativa")]
+    for rota in ativas:
+        comp = competicoes.get(rota["competicao"]) or {}
+        donos[rota["id"]] = (comp.get("vice" if rota["posicao"] == "vice" else "campeao")
+                             if comp.get("status") == "definido" else None)
+    definidos = dict(donos)
+    for rota in ativas:
+        if donos[rota["id"]] is not None:
             continue
         comp = competicoes.get(rota["competicao"]) or {}
-        if comp.get("status") != "definido":
-            donos[rota["id"]] = None
-            continue
-        donos[rota["id"]] = comp.get("vice" if rota["posicao"] == "vice" else "campeao")
+        fin = finalistas_classificados(cfg, rota["competicao"], comp, definidos)
+        if fin:
+            donos[rota["id"]] = fin[1] if rota["posicao"] == "vice" else fin[0]
     return donos
 
 
@@ -44,13 +96,15 @@ def _dono_valido(dono, posicao: dict, rebaixados: set, cfg: dict) -> bool:
 
 
 def _fase_da_rota(rota: dict, donos: dict, posicao: dict, cfg: dict) -> str:
-    """O vice pode herdar a fase de grupos se o campeão já estiver no G4
-    pela tabela (pendência do regulamento; desligado por padrão)."""
+    """O vice herda a fase de grupos quando o campeão já tem vaga nela: pelo G4
+    da tabela ou por outra rota de grupos (ex.: título da Libertadores)."""
     herda = rota.get("herda_grupos_de")
     if herda and rota.get("herda_ativo"):
         dono_campeao = donos.get(herda)
-        pos = posicao.get(dono_campeao) if not isinstance(dono_campeao, str) else None
+        pos = posicao.get(dono_campeao) if _clube_serie_a(dono_campeao) else None
         if pos is not None and pos <= cfg["libertadores"]["grupos_tabela"]:
+            return "grupos"
+        if _tem_outra_rota_de_grupos(cfg, donos, dono_campeao, excluir_rotas=(herda, rota["id"])):
             return "grupos"
     return rota["fase"]
 
@@ -65,23 +119,31 @@ def _calcular(ordem: list, cfg: dict, donos: dict, indefinidas_na_tabela: bool) 
     rotas_ativas = [r for r in cfg["rotas"] if r.get("ativa")]
     # rotas cujo dono é estrangeiro não geram vaga para o Brasil
     rotas_br = [r for r in rotas_ativas if donos.get(r["id"]) != "EXT"]
-    total = base_lib + len(rotas_br)
-    grupos_total = lib["grupos_tabela"]
 
-    donos_validos: dict = {}       # dono -> lista de rotas
-    indef_grupos = indef_total = 0
+    # As classificações não se acumulam: cada CLUBE dono de rota abre uma vaga
+    # (com duas rotas, ainda é uma só). Rota indefinida reserva uma vaga.
+    donos_rotas: dict = {}         # dono -> lista de (rota, fase), válidos ou não
+    donos_validos: dict = {}       # dono -> lista de (rota, fase)
+    indef_grupos = indef_total = n_indef = n_indef_grupos = 0
     for rota in rotas_br:
         fase = _fase_da_rota(rota, donos, posicao, cfg)
-        if fase == "grupos":
-            grupos_total += 1
         dono = donos.get(rota["id"])
         if dono is None:
+            n_indef += 1
+            n_indef_grupos += fase == "grupos"
             if not indefinidas_na_tabela:
                 indef_total += 1
                 indef_grupos += fase == "grupos"
             continue
+        donos_rotas.setdefault(dono, []).append((rota, fase))
         if _dono_valido(dono, posicao, rebaixados, cfg):
             donos_validos.setdefault(dono, []).append((rota, fase))
+
+    total = base_lib + len(donos_rotas) + n_indef
+    if lib.get("max_clubes"):
+        total = min(total, lib["max_clubes"])
+    grupos_total = (lib["grupos_tabela"] + n_indef_grupos
+                    + sum(1 for rs in donos_rotas.values() if any(f == "grupos" for _, f in rs)))
 
     vagas_tabela = total - len(donos_validos) - indef_total
     pela_tabela = [t for t in ordem if t not in donos_validos and t not in rebaixados][:max(vagas_tabela, 0)]
@@ -105,12 +167,10 @@ def _calcular(ordem: list, cfg: dict, donos: dict, indefinidas_na_tabela: bool) 
             continue
         rotas = donos_validos.get(tid, [])
         pos = posicao.get(tid)
-        tem_grupos = any(f == "grupos" for _, f in rotas)
         if not rotas:
             origem = "tabela" if pos is not None and pos <= base_lib else "herdada"
-        elif pos is not None and (pos <= lib["grupos_tabela"] or (pos <= base_lib and not tem_grupos)):
-            origem = "tabela"
         else:
+            # a rota externa vale mais que a posição: a vaga da tabela passa adiante
             rotas_ord = sorted(rotas, key=lambda rf: rf[1] != "grupos")
             origem = rotas_ord[0][0]["id"]
         zonas[tid] = {"zona": zona, "origem": origem, "rotas": [r["id"] for r, _ in rotas]}

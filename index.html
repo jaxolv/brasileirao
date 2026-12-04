@@ -185,8 +185,6 @@ table.tab { border-collapse: separate; border-spacing: 0; width: 100%; font-size
 .zona-lib_preliminar .col-pos { border-left-color: var(--z-lib-pre); }
 .zona-sula .col-pos { border-left-color: var(--z-sula); }
 .zona-rebaixamento .col-pos { border-left-color: var(--z-reb); }
-.pode-mudar .col-pos { border-left-style: dashed; }
-.pode-mudar td { background-image: linear-gradient(90deg, transparent, transparent); }
 .selo { display: inline-block; font-size: 10.5px; line-height: 1.2; padding: 2px 6px; border-radius: 99px; background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); font-weight: 600; }
 .selo--rota { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 .selo--mudar { border-style: dashed; }
@@ -607,14 +605,51 @@ var Core = (function () {
 
   /* ---------- Motor de vagas ---------- */
 
+  function clubeSerieA(d) { return typeof d === 'number'; }
+
+  /** O clube já tem vaga na fase de grupos por outra rota (ex.: título da Libertadores)? */
+  function temOutraRotaDeGrupos(cfg, donos, clube, exclCompeticao, exclRotas) {
+    if (!clubeSerieA(clube)) return false;
+    exclRotas = exclRotas || [];
+    return cfg.rotas.some(function (r) {
+      return r.ativa && r.fase === 'grupos' && exclRotas.indexOf(r.id) < 0 && r.competicao !== exclCompeticao && donos[r.id] === clube;
+    });
+  }
+
+  /** Finalistas de copa ainda não decidida cuja situação já não depende do resultado da final
+   *  (mesma regra de vagas.py). Devolve [campeão, vice] provisórios, ou null. */
+  function finalistasClassificados(cfg, competicao, c, donos) {
+    c = c || {};
+    var fin = c.finalistas || [];
+    if (c.status === 'definido' || fin.length !== 2) return null;
+    var rotas = cfg.rotas.filter(function (r) { return r.ativa && r.competicao === competicao; });
+    var camp = rotas.filter(function (r) { return r.posicao === 'campeao'; });
+    var vice = rotas.filter(function (r) { return r.posicao === 'vice'; });
+    if (camp.length !== 1 || vice.length !== 1) return null;
+    var cr = camp[0], vr = vice[0];
+    if (cr.fase === vr.fase) return fin.slice();
+    if (!(vr.herda_grupos_de === cr.id && vr.herda_ativo && cr.fase === 'grupos')) return null;
+    var comG = fin.filter(function (f) { return temOutraRotaDeGrupos(cfg, donos || {}, f, competicao); });
+    if (!comG.length) return null;
+    var a = comG[0];
+    return [a, fin[0] === a ? fin[1] : fin[0]];
+  }
+
   function donosDasCompeticoes(cfg, comps) {
     var donos = {};
     comps = comps || {};
-    cfg.rotas.forEach(function (r) {
-      if (!r.ativa) return;
+    var ativas = cfg.rotas.filter(function (r) { return r.ativa; });
+    ativas.forEach(function (r) {
       var c = comps[r.competicao] || {};
       donos[r.id] = c.status !== 'definido' ? null : (r.posicao === 'vice' ? c.vice : c.campeao);
       if (donos[r.id] === undefined) donos[r.id] = null;
+    });
+    var definidos = {};
+    Object.keys(donos).forEach(function (k) { definidos[k] = donos[k]; });
+    ativas.forEach(function (r) {
+      if (donos[r.id] != null) return;
+      var fin = finalistasClassificados(cfg, r.competicao, comps[r.competicao] || {}, definidos);
+      if (fin) donos[r.id] = r.posicao === 'vice' ? fin[1] : fin[0];
     });
     return donos;
   }
@@ -625,11 +660,13 @@ var Core = (function () {
     return !((cfg.rebaixado_perde_vaga !== false) && rebaixados[dono]);
   }
 
+  /** O vice herda a fase de grupos quando o campeão já tem vaga nela (G4 ou outra rota de grupos). */
   function faseDaRota(r, donos, posicao, cfg) {
     if (r.herda_grupos_de && r.herda_ativo) {
       var dc = donos[r.herda_grupos_de];
-      var pos = typeof dc === 'string' ? null : posicao[dc];
+      var pos = clubeSerieA(dc) ? posicao[dc] : null;
       if (pos != null && pos <= cfg.libertadores.grupos_tabela) return 'grupos';
+      if (temOutraRotaDeGrupos(cfg, donos, dc, null, [r.herda_grupos_de, r.id])) return 'grupos';
     }
     return r.fase;
   }
@@ -643,21 +680,27 @@ var Core = (function () {
     });
     var baseLib = lib.grupos_tabela + lib.preliminar_tabela;
     var rotasBr = cfg.rotas.filter(function (r) { return r.ativa && donos[r.id] !== 'EXT'; });
-    var total = baseLib + rotasBr.length, gruposTotal = lib.grupos_tabela;
+    // As classificações não se acumulam: cada CLUBE dono de rota abre uma vaga (com duas rotas, ainda é uma só).
+    var donosRotas = {}, nDonos = 0, donosComG = 0, nIndef = 0, nIndefG = 0;
     var validos = {}, ordemValidos = [], indefG = 0, indefT = 0;
     rotasBr.forEach(function (r) {
       var fase = faseDaRota(r, donos, posicao, cfg);
-      if (fase === 'grupos') gruposTotal++;
       var dono = donos[r.id];
       if (dono == null) {
+        nIndef++; if (fase === 'grupos') nIndefG++;
         if (!indefNaTabela) { indefT++; if (fase === 'grupos') indefG++; }
         return;
       }
+      if (!donosRotas[dono]) { donosRotas[dono] = { g: false }; nDonos++; }
+      if (fase === 'grupos' && !donosRotas[dono].g) { donosRotas[dono].g = true; donosComG++; }
       if (donoValido(dono, posicao, rebaixados, cfg)) {
         if (!validos[dono]) { validos[dono] = []; ordemValidos.push(dono); }
         validos[dono].push([r, fase]);
       }
     });
+    var total = baseLib + nDonos + nIndef;
+    if (lib.max_clubes) total = Math.min(total, lib.max_clubes);
+    var gruposTotal = lib.grupos_tabela + nIndefG + donosComG;
     var vagasTabela = total - ordemValidos.length - indefT;
     var pelaTabela = ordem.filter(function (t) { return !validos[t] && !rebaixados[t]; }).slice(0, Math.max(vagasTabela, 0));
     var classif = {};
@@ -675,11 +718,9 @@ var Core = (function () {
       var zona = i < vagasGrupos ? 'lib_grupos' : 'lib_preliminar';
       if (typeof tid === 'string') { fora.push({ clube: tid.slice(3), zona: zona }); return; }
       var rotas = validos[tid] || [], pos = posicao[tid];
-      var temG = rotas.some(function (rf) { return rf[1] === 'grupos'; });
       var origem;
       if (!rotas.length) origem = pos != null && pos <= baseLib ? 'tabela' : 'herdada';
-      else if (pos != null && (pos <= lib.grupos_tabela || (pos <= baseLib && !temG))) origem = 'tabela';
-      else {
+      else { // a rota externa vale mais que a posição: a vaga da tabela passa adiante
         var ord = rotas.slice().sort(function (a, b) { return (a[1] !== 'grupos') - (b[1] !== 'grupos'); });
         origem = ord[0][0].id;
       }
@@ -963,7 +1004,7 @@ var Core = (function () {
 
   var api = {
     CRITERIOS: CRITERIOS, classificar: classificar, acumular: acumular, ordenar: ordenar, cartoesPartida: cartoesPartida,
-    calcularVagas: calcularVagas, donosDasCompeticoes: donosDasCompeticoes,
+    calcularVagas: calcularVagas, donosDasCompeticoes: donosDasCompeticoes, finalistasClassificados: finalistasClassificados,
     matrizPlacar: matrizPlacar, resumoPartida: resumoPartida, simular: simular, simularCopa: simularCopa,
     rng: rng, erroMonteCarlo: erroMonteCarlo
   };
@@ -1492,26 +1533,48 @@ var Core = (function () {
 
   /* ---------- 4c. Tabela de classificação (abas 1 e 4) ---------- */
   function rotuloOrigem(origem) {
-    if (origem === 'tabela') return 'pela tabela';
-    if (origem === 'herdada') return 'vaga herdada';
+    if (origem === 'tabela' || origem === 'herdada') return 'pela tabela';
     var r = (D.vagasCfg.rotas || []).filter(function (x) { return x.id === origem; })[0];
-    return r ? r.rotulo : origem;
+    if (!r) return origem;
+    // final ainda não disputada: os dois finalistas já estão classificados
+    var c = (D.competicoes || {})[r.competicao];
+    if (r.rotulo_finalista && c && c.status !== 'definido' && D.donos[r.id] != null) return r.rotulo_finalista;
+    return r.rotulo;
+  }
+  /** Rótulos das rotas externas (títulos/finais de copas) do clube, sem repetir. */
+  function rotulosRotas(rotas) {
+    var vistos = [];
+    (rotas || []).forEach(function (id) { var t = rotuloOrigem(id); if (vistos.indexOf(t) < 0) vistos.push(t); });
+    return vistos;
+  }
+  /** "Empate total — sorteio CBF" só vale com a tabela completa (todos os jogos de cada clube disputados). */
+  function tabelaCompleta(linhas) {
+    return linhas.length > 1 && linhas.every(function (l) { return l.J === 2 * (linhas.length - 1); });
+  }
+  function rotuloCriterio(idx, completa) {
+    var k = Core.CRITERIOS[idx];
+    return k === 'sorteio' && !completa ? 'ordem alfabética (provisória)' : CRITERIO_ROTULO[k];
   }
   function explicacaoLinha(l, linhas, vg) {
     var i = l.pos - 1, acima = linhas[i - 1], abaixo = linhas[i + 1], d = l.desempate, partes = [];
+    var completa = tabelaCompleta(linhas);
     partes.push(el('b', { texto: l.pos + 'º ' + l.nome }), el('br'));
-    if (l.sorteio) partes.push('Empate total nos critérios: ordem alfabética provisória até o sorteio da CBF.', el('br'));
-    if (acima && d.acima > 0) partes.push('Atrás de ' + acima.nome + ' por ' + CRITERIO_ROTULO[Core.CRITERIOS[d.acima]] + '.', el('br'));
-    if (abaixo && d.abaixo > 0) partes.push('À frente de ' + abaixo.nome + ' por ' + CRITERIO_ROTULO[Core.CRITERIOS[d.abaixo]] + '.', el('br'));
+    if (l.sorteio && completa) partes.push('Empate total em todos os critérios: ordem alfabética provisória até o sorteio da CBF.', el('br'));
+    if (acima && d.acima > 0) partes.push('Atrás de ' + acima.nome + ' por ' + rotuloCriterio(d.acima, completa) + '.', el('br'));
+    if (abaixo && d.abaixo > 0) partes.push('À frente de ' + abaixo.nome + ' por ' + rotuloCriterio(d.abaixo, completa) + '.', el('br'));
     if (!(d.acima > 0) && !(d.abaixo > 0)) partes.push('Posição decidida pelos pontos.', el('br'));
     if (vg) {
       var z = vg.zonas[l.time_id];
       if (z && z.zona) {
         partes.push('Zona: ' + ZONA_ROTULO[z.zona] + (z.zona.indexOf('lib') === 0 ? ' (' + rotuloOrigem(z.origem) + ')' : '') + '.', el('br'));
-        if (z.rotas && z.rotas.length && z.origem === 'tabela') partes.push('Também tem vaga por ' + z.rotas.map(rotuloOrigem).join(', ') + ' — a vaga repetida passou para a tabela.', el('br'));
+        if (z.rotas && z.rotas.length && z.zona.indexOf('lib') === 0) {
+          var baseLib = D.vagasCfg.libertadores.grupos_tabela + D.vagasCfg.libertadores.preliminar_tabela;
+          if (l.pos <= baseLib) partes.push('A vaga que teria pela tabela (' + l.pos + 'º) passou para o próximo colocado.', el('br'));
+          var outras = rotulosRotas(z.rotas).filter(function (t) { return t !== rotuloOrigem(z.origem); });
+          if (outras.length) partes.push('Também é ' + outras.join(', ') + ': as classificações não se acumulam, então isso não abre outra vaga.', el('br'));
+        }
         if (z.zona === 'rebaixamento' && z.rotas && z.rotas.length) partes.push('Perdeu a vaga das copas por estar na zona de rebaixamento.', el('br'));
       }
-      if (z && z.pode_mudar) partes.push('Pode mudar: depende de ' + vg.rotas_indefinidas.map(rotuloOrigem).join(', ') + ' (ainda indefinido).', el('br'));
       var c = vg.cortes, pts = function (pos) { return linhas[pos - 1] ? linhas[pos - 1].P : null; };
       if (c.lib && pts(c.lib) != null && !(z && z.zona && z.zona.indexOf('lib') === 0)) partes.push('A ' + (pts(c.lib) - l.P) + ' pt(s) do último na Libertadores (' + c.lib + 'º).', el('br'));
       if (c.sula && pts(c.sula) != null && !(z && z.zona && z.zona !== 'rebaixamento')) partes.push('A ' + (pts(c.sula) - l.P) + ' pt(s) do último na Sul-Americana (' + c.sula + 'º).', el('br'));
@@ -1543,15 +1606,18 @@ var Core = (function () {
     }).filter(visivel)));
     t.appendChild(thead);
     var tb = el('tbody');
+    var completa = tabelaCompleta(linhas);
     linhas.forEach(function (l) {
       var z = vg ? vg.zonas[l.time_id] : null;
       var cls = [];
       if (z && z.zona) cls.push('zona-' + z.zona);
-      if (z && z.pode_mudar) cls.push('pode-mudar');
       var selos = [];
-      if (z && z.zona && z.zona.indexOf('lib') === 0) selos.push(el('span', { classe: 'selo' + (z.origem !== 'tabela' ? ' selo--rota' : '') + (z.pode_mudar ? ' selo--mudar' : ''), texto: rotuloOrigem(z.origem) }));
-      if (z && z.pode_mudar) selos.push(el('span', { classe: 'selo selo--mudar', texto: 'pode mudar' }));
-      if (l.sorteio) selos.push(el('span', { classe: 'selo selo--sorteio', texto: 'empate total — sorteio CBF' }));
+      if (z && z.zona && z.zona.indexOf('lib') === 0) {
+        // destaca quem se classificou fora do Brasileirão (títulos e finais de copas)
+        if (z.rotas && z.rotas.length) selos.push(el('span', { classe: 'selo selo--rota', texto: rotuloOrigem(z.origem) }));
+        else selos.push(el('span', { classe: 'selo', texto: 'pela tabela' }));
+      }
+      if (l.sorteio && completa) selos.push(el('span', { classe: 'selo selo--sorteio', texto: 'empate total — sorteio CBF' }));
       var delta = op.variacao ? op.variacao[l.time_id] : null;
       var varCel = delta == null ? el('span', { classe: 'var-igual', texto: '—' }) :
         delta > 0 ? el('span', { classe: 'var-sobe', 'aria-label': 'subiu ' + delta, texto: '▲' + delta }) :
@@ -1580,28 +1646,40 @@ var Core = (function () {
     if (vg && op.legenda !== false) {
       frag.push(el('div', { classe: 'legenda' }, Object.keys(ZONA_ROTULO).map(function (z) {
         return el('span', {}, [el('span', { classe: 'sw', estilo: 'background:var(' + ZONA_COR[z] + ')' }), ZONA_ROTULO[z]]);
-      }).concat([el('span', {}, 'Borda tracejada = pode mudar (copa ainda indefinida)'), el('span', {}, 'ⓘ = critério que decidiu a posição')])));
+      }).concat([el('span', {}, 'ⓘ = critério que decidiu a posição')])));
     }
     return frag;
   }
 
-  /** Cabeçalho "Vagas do Brasileirão para a Libertadores: G{n}". */
-  function cabecalhoVagas(vg) {
-    var g = el('strong', { texto: 'Vagas do Brasileirão para a Libertadores: G' + vg.g_tabela + (vg.via_copas ? ' + ' + vg.via_copas + ' via copas' : '') });
+  /** Cabeçalho "Vagas do Brasileirão para a Libertadores: G{n}" (n = posição do último classificado pela tabela). */
+  function cabecalhoVagas(vg, linhas) {
+    var corte = vg.cortes.lib_tabela, corteG = null, deFora = [];
+    (linhas || []).forEach(function (l) {
+      var z = vg.zonas[l.time_id];
+      if (!z || !z.zona || z.zona.indexOf('lib') !== 0) return;
+      var temRota = z.rotas && z.rotas.length;
+      if (!temRota && z.zona === 'lib_grupos') corteG = Math.max(corteG || 0, l.pos);
+      if (temRota && (corte == null || l.pos > corte)) deFora.push(l.nome + ' (' + rotuloOrigem(z.origem) + ')');
+    });
+    var g = el('strong', { texto: 'Vagas do Brasileirão para a Libertadores: ' + (corte ? 'G' + corte : 'nenhuma pela tabela') +
+      (corteG ? ' (fase de grupos até o ' + corteG + 'º)' : '') + (deFora.length ? ' + ' + deFora.join(', ') : '') });
     var info = el('button', { classe: 'btn-icone', type: 'button', 'aria-label': 'Como as vagas foram calculadas', texto: 'ⓘ' });
     comTip(info, function () {
       var out = [el('b', { texto: 'Como as vagas foram calculadas' }), el('br'),
-        'Base pela tabela: ' + D.vagasCfg.libertadores.grupos_tabela + ' na fase de grupos + ' + D.vagasCfg.libertadores.preliminar_tabela + ' na preliminar. Cada rota externa ativa abre uma vaga a mais.', el('br')];
+        'Base pela tabela: ' + D.vagasCfg.libertadores.grupos_tabela + ' na fase de grupos + ' + D.vagasCfg.libertadores.preliminar_tabela + ' na preliminar. Cada clube classificado por copa abre uma vaga a mais; as classificações não se acumulam (duas rotas do mesmo clube contam uma vez)' +
+          (D.vagasCfg.libertadores.max_clubes ? ', até o máximo de ' + D.vagasCfg.libertadores.max_clubes + ' clubes brasileiros' : '') + '.', el('br')];
       (D.vagasCfg.rotas || []).forEach(function (r) {
         if (!r.ativa) return;
         var dono = D.donos[r.id], txt;
-        if (dono == null) txt = 'indefinida (pode mudar)';
+        var cc = (D.competicoes || {})[r.competicao];
+        if (dono == null) txt = 'indefinida';
+        else if (cc && cc.status !== 'definido' && r.rotulo_finalista) txt = (typeof dono === 'string' ? dono.slice(3) : nome(dono)) + ' (final ainda não disputada; vaga garantida com qualquer resultado)';
         else if (dono === 'EXT') txt = 'campeão estrangeiro — não gera vaga';
         else if (typeof dono === 'string') txt = dono.slice(3) + ' (fora da Série A) ocupa a vaga';
         else txt = nome(dono);
-        out.push('• ' + r.rotulo + ': ' + txt, el('br'));
+        out.push('• ' + rotuloOrigem(r.id) + ': ' + txt, el('br'));
       });
-      out.push('Total de vagas do Brasil: ' + vg.lib_total + '. Vagas que sobram (dono já classificado, rebaixado ou repetido) vão para a tabela.');
+      out.push('Total de vagas do Brasil: ' + vg.lib_total + '. A vaga que um clube teria pela tabela passa para o próximo colocado. O vice da Copa do Brasil herda a vaga direta quando o campeão já tem vaga na fase de grupos.');
       return out;
     });
     var extra = [];
@@ -1862,7 +1940,7 @@ var Core = (function () {
       var ant = A.tabela({ rodada_max: (rod || D.rodadaAtual) - 1 });
       var vg = A.vagasDe(linhas);
       limpar(destino);
-      anexar(destino, [A.cabecalhoVagas(vg)].concat(A.renderTabela(linhas, {
+      anexar(destino, [A.cabecalhoVagas(vg, linhas)].concat(A.renderTabela(linhas, {
         vagas: vg, variacao: A.variacaoEntre(linhas, ant),
         caption: rod ? 'Classificação após a rodada ' + rod : D.statusTemporada === 'pre_temporada' ? 'Clubes da temporada ' + D.meta.temporada + ' (ainda sem jogos: ordem alfabética)' :
           (D.statusTemporada === 'encerrada' ? 'Classificação final — ' : 'Classificação atual — ') + D.encerradas.length + ' jogos encerrados'
@@ -3182,7 +3260,7 @@ var Core = (function () {
     'Título (sim · hist · final)': ['Chance de terminar em 1º.'].concat(TRIO),
     'Lib. grupos': ['% das simulações com vaga direta na fase de grupos da Libertadores, pela tabela ou por rota externa (copas).'],
     'Lib. qualquer': ['% das simulações com qualquer vaga na Libertadores: fase de grupos + fase preliminar.'],
-    'da Lib. via copas': ['Que parte da chance de Libertadores vem de rotas externas (títulos ou finais de copas) ou de vaga herdada, e não só da posição na tabela.'],
+    'da Lib. via copas': ['Que parte da chance de Libertadores vem de rotas externas (títulos ou finais de copas) ou das vagas que elas abrem na tabela, e não só da posição na tabela.'],
     'Sul-Americana': ['% das simulações terminando na faixa da Sul-Americana definida pelo motor de vagas.'],
     'Rebaixamento (sim · hist · final)': ['Chance de terminar na zona de rebaixamento.'].concat(TRIO)
   };
@@ -3251,7 +3329,7 @@ var Core = (function () {
         return el('tr', {}, [el('td', { classe: 'num muted', texto: c.pos < 99 ? c.pos + 'º' : '—' }), el('td', { classe: 'col-nome' }, A.clubeRotulo(c.id, 20)), el('td', { classe: 'num', texto: A.num(c.pontos_esperados, 1) }),
           el('td', { classe: 'num', texto: A.num(c.posicao_esperada, 1) }), el('td', { classe: 'num', texto: trio(c.titulo, 'titulo') }),
           el('td', { classe: 'num', texto: A.pct(c.lib_grupos) }), el('td', { classe: 'num', texto: A.pct(c.lib_qualquer) }),
-          el('td', { classe: 'num', title: 'Parte da probabilidade de Libertadores que depende de rotas externas (títulos/finais) ou de vaga herdada', texto: c.lib_qualquer >= 0.005 ? A.pct(c.lib_cenario / c.lib_qualquer, 0) : '—' }),
+          el('td', { classe: 'num', title: 'Parte da probabilidade de Libertadores que depende de rotas externas (títulos/finais) ou das vagas que elas abrem na tabela', texto: c.lib_qualquer >= 0.005 ? A.pct(c.lib_cenario / c.lib_qualquer, 0) : '—' }),
           el('td', { classe: 'num', texto: A.pct(c.sula) }), el('td', { classe: 'num', texto: trio(c.rebaixamento, 'rebaixamento') })]);
       }))
     ]);
@@ -3285,8 +3363,10 @@ var Core = (function () {
         el('div', { classe: 'grade-2' }, Object.keys(comps).map(function (k) {
           var c = comps[k];
           var situ = c.situacao || {};
-          return el('div', {}, [el('h3', { texto: (c.nome || k) + ' — ' + (c.status === 'definido' ? 'definida' : 'indefinida') }),
+          var fin = c.status !== 'definido' && (c.finalistas || []).length === 2;
+          return el('div', {}, [el('h3', { texto: (c.nome || k) + ' — ' + (c.status === 'definido' ? 'definida' : fin ? 'final marcada' : 'indefinida') }),
             el('p', { classe: 'small', texto: c.status === 'definido' ? 'Campeão: ' + (c.campeao_nome || c.campeao) + ' · vice: ' + (c.vice_nome || c.vice) :
+              fin ? 'Finalistas: ' + (c.finalistas_nomes || c.finalistas.map(function (f) { return typeof f === 'number' ? A.nome(f) : String(f).replace(/^BR:/, ''); })).join(' × ') + ' — os dois já garantem vaga na Libertadores.' :
               'Fase: ' + (c.fase || '—') + ' · vivos: ' + (c.participantes || []).map(function (p) { return p.nome; }).join(', ') }),
             Object.keys(situ).length ? el('p', { classe: 'xs muted', texto: Object.keys(situ).map(function (t) { return A.nome(Number(t)) + ': ' + situ[t]; }).join(' · ') }) : null,
             el('p', { classe: 'xs muted', texto: 'Fonte: ' + (c.fonte || '—') })]);

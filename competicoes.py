@@ -125,10 +125,13 @@ def _codigo_dono(p: dict):
     return "EXT"
 
 
-def aplicar_overrides(competicoes: dict, overrides: dict) -> dict:
-    """Cenários manuais de config/overrides.json têm prioridade sobre a API."""
+def aplicar_overrides(competicoes: dict, overrides: dict, ano: int | None = None) -> dict:
+    """Cenários manuais de config/overrides.json têm prioridade sobre a API.
+    Um cenário com "temporada" só vale para aquele ano."""
     for chave, manual in (overrides.get("competicoes_externas") or {}).items():
         if chave.startswith("_") or not isinstance(manual, dict):
+            continue
+        if ano is not None and manual.get("temporada") not in (None, ano):
             continue
         atual = competicoes.setdefault(chave, {"nome": NOMES.get(chave, chave)})
         atual.update({k: v for k, v in manual.items() if not k.startswith("_")})

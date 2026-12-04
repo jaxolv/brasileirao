@@ -279,16 +279,16 @@ Estimativa num dia de jogo com os tempos de cache padrão: ~65 a 75 chamadas (li
 
 ## 6. Regras da tabela e das vagas
 
-**Desempate** (implementado uma vez em `classificacao.py` e espelhado no site; o teste `test_paridade_js.py` garante o mesmo resultado): pontos → vitórias → saldo → gols marcados → confronto direto (**só com exatamente dois clubes empatados** nos critérios anteriores) → menos vermelhos → menos amarelos → sorteio (ordem alfabética provisória com o selo "empate total — sorteio CBF"). O ⓘ de cada linha explica o critério que decidiu a posição. Nos recortes da aba 1 valem os mesmos critérios, com o confronto direto considerando só os jogos do recorte; as zonas só aparecem na visão Geral.
+**Desempate** (implementado uma vez em `classificacao.py` e espelhado no site; o teste `test_paridade_js.py` garante o mesmo resultado): pontos → vitórias → saldo → gols marcados → confronto direto (**só com exatamente dois clubes empatados** nos critérios anteriores) → menos vermelhos → menos amarelos → sorteio (ordem alfabética provisória). O selo "empate total — sorteio CBF" só aparece com a tabela completa (todos os jogos disputados) e empate em todos os critérios; antes disso a ordem alfabética é só provisória e não ganha selo. O ⓘ de cada linha explica o critério que decidiu a posição. Nos recortes da aba 1 valem os mesmos critérios, com o confronto direto considerando só os jogos do recorte; as zonas só aparecem na visão Geral.
 
-**Motor de vagas** (`vagas.py` + versão JS): cada rota externa ativa (campeão da Libertadores, campeão e vice da Copa do Brasil, campeão da Sul-Americana) abre uma vaga a mais; donos rebaixados perdem a vaga; um clube com duas rotas ocupa uma só; as vagas que sobram descem pela tabela ("vaga herdada"). Rotas ainda indefinidas deixam a borda tracejada e o selo "pode mudar".
+**Motor de vagas** (`vagas.py` + versão JS): cada **clube** dono de rota externa ativa (campeão da Libertadores, campeão e vice da Copa do Brasil, campeão da Sul-Americana) abre uma vaga a mais. **As classificações não se acumulam**: um clube com duas rotas (ex.: campeão da Libertadores e finalista da Copa do Brasil) ocupa uma vaga só e a rota repetida não abre outra. O Brasil manda no máximo `libertadores.max_clubes` (8) clubes. A vaga que o dono de rota teria pela tabela passa para o próximo colocado; donos rebaixados perdem a vaga. **Copa do Brasil:** o campeão vai à fase de grupos e o vice à preliminar, mas o vice **herda a vaga direta** quando o campeão já tem vaga na fase de grupos (G4 da tabela ou outra rota, como o título da Libertadores); a vaga de preliminar que sobra volta para a tabela. Com a final marcada (`"finalistas": [id1, id2]` em `config/overrides.json` → `competicoes_externas.copa_do_brasil`, com `"temporada"` para limitar ao ano), os finalistas já entram como classificados quando o resultado da final não muda as vagas. Na tabela, só ganha selo de destaque quem se classificou fora do Brasileirão; os demais aparecem "pela tabela".
 
 ### Pendências a confirmar no regulamento oficial de 2027 (CBF e CONMEBOL)
 
 Ficaram configuráveis em `config/vagas.json`, sem decisão no código:
 
 1. Vagas-base pela tabela (hoje 4 na fase de grupos + 2 na preliminar) e quantas vagas a Copa do Brasil dá.
-2. Se o vice da Copa do Brasil herda a vaga direta quando o campeão já está no G4 (`herda_ativo`, desligado).
+2. ~~Se o vice da Copa do Brasil herda a vaga direta~~ — confirmado: herda quando o campeão já tem vaga na fase de grupos (`herda_ativo` ligado).
 3. Se o rebaixamento anula também as rotas continentais (`rebaixado_perde_vaga`, padrão: sim).
 4. Se o campeão da Sul-Americana entra como rota (`ativa: false` por padrão).
 5. Quantas vagas da Sul-Americana e onde começam (hoje: 6, logo após a última vaga da Libertadores).

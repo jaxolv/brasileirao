@@ -48,6 +48,23 @@
   }
  ],
  "competicoes_externas": {
-  "_leia_me": "Use quando a API não trouxer o chaveamento. Exemplo de Copa do Brasil definida: {\"status\": \"definido\", \"campeao\": 127, \"vice\": \"BR:Clube da Série B\"}. Exemplo indefinido: {\"status\": \"indefinido\", \"participantes\": [{\"id\": 127, \"nome\": \"Clube\", \"tipo\": \"serie_a\"}, {\"id\": 9001, \"nome\": \"Rival\", \"tipo\": \"ext\", \"elo\": 1650}], \"chaveamento\": [[127, 9001]], \"ida_e_volta\": true, \"final_jogo_unico\": true}"
+  "_leia_me": "Use quando a API não trouxer o chaveamento. Exemplo de Copa do Brasil definida: {\"status\": \"definido\", \"campeao\": 127, \"vice\": \"BR:Clube da Série B\"}. Exemplo indefinido: {\"status\": \"indefinido\", \"participantes\": [{\"id\": 127, \"nome\": \"Clube\", \"tipo\": \"serie_a\"}, {\"id\": 9001, \"nome\": \"Rival\", \"tipo\": \"ext\", \"elo\": 1650}], \"chaveamento\": [[127, 9001]], \"ida_e_volta\": true, \"final_jogo_unico\": true} Finalistas conhecidos, final ainda não disputada: {\"status\": \"final\", \"finalistas\": [127, 128]} (os dois já ficam classificados quando campeão e vice dão a mesma fase). \"temporada\" limita o cenário àquele ano.",
+  "copa_do_brasil": {
+   "temporada": 2026,
+   "status": "final",
+   "fase": "Final",
+   "finalistas": [
+    1769,
+    1767
+   ],
+   "finalistas_nomes": [
+    "Palmeiras",
+    "Grêmio"
+   ],
+   "campeao": null,
+   "vice": null,
+   "final_jogo_unico": true,
+   "_obs": "Final em jogo único em 06/12/2026 (Mané Garrincha). Depois da final, troque para status 'definido' com campeao/vice."
+  }
  }
 }

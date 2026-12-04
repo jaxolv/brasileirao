@@ -4,6 +4,8 @@
  "libertadores": {
   "grupos_tabela": 4,
   "preliminar_tabela": 2,
+  "max_clubes": 8,
+  "_regra": "As classificações não se acumulam: cada clube dono de rota (título/final de copa) abre uma vaga a mais, mesmo com duas rotas. O Brasil manda no máximo 'max_clubes' clubes.",
   "_confirmar": "Pendência 1: vagas-base pela tabela (hoje 4 na fase de grupos + 2 na preliminar)."
  },
  "sulamericana": {
@@ -17,10 +19,10 @@
   {"id": "lib_campeao", "competicao": "libertadores", "posicao": "campeao", "fase": "grupos", "ativa": true,
    "rotulo": "título da Libertadores", "_confirmar": "Vaga extra ao Brasil quando o campeão é brasileiro."},
   {"id": "cdb_campeao", "competicao": "copa_do_brasil", "posicao": "campeao", "fase": "grupos", "ativa": true,
-   "rotulo": "via Copa do Brasil", "_confirmar": "Pendência 1: quantas vagas a Copa do Brasil dá."},
+   "rotulo": "campeão da Copa do Brasil", "rotulo_finalista": "finalista da Copa do Brasil", "_confirmar": "Pendência 1: quantas vagas a Copa do Brasil dá."},
   {"id": "cdb_vice", "competicao": "copa_do_brasil", "posicao": "vice", "fase": "preliminar", "ativa": true,
-   "rotulo": "via Copa do Brasil (vice)", "herda_grupos_de": "cdb_campeao", "herda_ativo": false,
-   "_confirmar": "Pendência 2: se o vice herda a vaga direta (grupos) quando o campeão já está no G4. Ligue 'herda_ativo' se o regulamento confirmar."},
+   "rotulo": "vice da Copa do Brasil", "rotulo_finalista": "finalista da Copa do Brasil", "herda_grupos_de": "cdb_campeao", "herda_ativo": true,
+   "_regra": "Regra nova: o vice vai à pré-Libertadores, mas herda a vaga direta (fase de grupos) quando o campeão já tem vaga na fase de grupos (G4 da tabela ou outra rota, como o título da Libertadores). A vaga de pré que sobra volta para a tabela."},
   {"id": "sula_campeao", "competicao": "sulamericana", "posicao": "campeao", "fase": "grupos", "ativa": false,
    "rotulo": "título da Sul-Americana", "_confirmar": "Pendência 4: se o campeão da Sul-Americana entra como rota (desligada por padrão)."}
  ],
@@ -33,9 +35,5 @@
   "lib_preliminar": "Libertadores — fase preliminar",
   "sula": "Sul-Americana",
   "rebaixamento": "Rebaixamento"
- },
- "rotulos_origem": {
-  "tabela": "pela tabela",
-  "herdada": "vaga herdada"
  }
 }
