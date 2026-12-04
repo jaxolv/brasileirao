@@ -1,0 +1,342 @@
+{
+ "112": {
+  "lesionados": [
+   {
+    "time_id": 112,
+    "jogador_id": 11201,
+    "nome": "Murilo Gomes",
+    "motivo": "lesão no ombro",
+    "tipo": "fora",
+    "ate": "2027-08-07"
+   }
+  ],
+  "suspensos": [
+   {
+    "jogador_id": 11215,
+    "nome": "Enzo Pacheco",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 270243
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 9
+ },
+ "129": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 12912,
+    "nome": "Jonas Barbosa",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 270239
+   }
+  ],
+  "vendidos": [
+   {
+    "time_id": 129,
+    "jogador_id": 12911,
+    "nome": "Otávio Leal",
+    "destino": "Porto Atlântico (POR)",
+    "data": "2027-05-12",
+    "tipo": "transferência"
+   }
+  ],
+  "manuais": [],
+  "pendurados": 8
+ },
+ "125": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [
+   {
+    "time_id": 125,
+    "jogador_id": 12519,
+    "nome": "Ramon Lacerda",
+    "destino": "Olympique Côte (FRA)",
+    "data": "2027-05-12",
+    "tipo": "transferência"
+   }
+  ],
+  "manuais": [],
+  "pendurados": 3
+ },
+ "108": {
+  "lesionados": [
+   {
+    "time_id": 108,
+    "jogador_id": 10818,
+    "nome": "Vitor Cardoso",
+    "motivo": "lesão no joelho",
+    "tipo": "fora",
+    "ate": "2027-08-08"
+   }
+  ],
+  "suspensos": [
+   {
+    "jogador_id": 10805,
+    "nome": "Ramon Lacerda",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 270245
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 8
+ },
+ "115": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 11508,
+    "nome": "Pedro Duarte",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 270241
+   },
+   {
+    "jogador_id": 11511,
+    "nome": "Diego Coutinho",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 270241
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 2
+ },
+ "127": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 4
+ },
+ "102": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 10205,
+    "nome": "Matheus Sampaio",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 270239
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 9
+ },
+ "120": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 3
+ },
+ "130": {
+  "lesionados": [
+   {
+    "time_id": 130,
+    "jogador_id": 13003,
+    "nome": "Cauã Esteves",
+    "motivo": "entorse no tornozelo",
+    "tipo": "fora",
+    "ate": "2027-08-03"
+   }
+  ],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 2
+ },
+ "113": {
+  "lesionados": [
+   {
+    "time_id": 113,
+    "jogador_id": 11319,
+    "nome": "Breno Almeida",
+    "motivo": "dores no adutor",
+    "tipo": "fora",
+    "ate": "2027-07-30"
+   }
+  ],
+  "suspensos": [
+   {
+    "jogador_id": 11312,
+    "nome": "Cauã Lacerda",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 270235
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 7
+ },
+ "126": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 12615,
+    "nome": "Everton Lacerda",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 270240
+   },
+   {
+    "jogador_id": 12605,
+    "nome": "Danilo Moreira",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 270240
+   },
+   {
+    "jogador_id": 12616,
+    "nome": "Murilo Pacheco",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 270240
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 6
+ },
+ "123": {
+  "lesionados": [
+   {
+    "time_id": 123,
+    "jogador_id": 12312,
+    "nome": "Ramon Fontes",
+    "motivo": "lesão muscular na coxa",
+    "tipo": "fora",
+    "ate": "2027-07-30"
+   }
+  ],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 10
+ },
+ "106": {
+  "lesionados": [
+   {
+    "time_id": 106,
+    "jogador_id": 10619,
+    "nome": "Enzo Duarte",
+    "motivo": "lesão muscular na coxa",
+    "tipo": "fora",
+    "ate": "2027-08-25"
+   }
+  ],
+  "suspensos": [],
+  "vendidos": [
+   {
+    "time_id": 106,
+    "jogador_id": 10612,
+    "nome": "Jonas Sampaio",
+    "destino": "Olympique Côte (FRA)",
+    "data": "2027-05-12",
+    "tipo": "transferência"
+   }
+  ],
+  "manuais": [],
+  "pendurados": 9
+ },
+ "121": {
+  "lesionados": [
+   {
+    "time_id": 121,
+    "jogador_id": 12112,
+    "nome": "Rafael Valadares",
+    "motivo": "lesão muscular na coxa",
+    "tipo": "fora",
+    "ate": "2027-07-27"
+   }
+  ],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 1
+ },
+ "132": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 13207,
+    "nome": "Bruno Fontes",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 270240
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 5
+ },
+ "104": {
+  "lesionados": [
+   {
+    "time_id": 104,
+    "jogador_id": 10412,
+    "nome": "Renan Queiroga",
+    "motivo": "lesão muscular na coxa",
+    "tipo": "fora",
+    "ate": "2027-08-18"
+   }
+  ],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 7
+ },
+ "124": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [
+   {
+    "time_id": 124,
+    "jogador_id": 12418,
+    "nome": "Lucas Prado",
+    "destino": "Olympique Côte (FRA)",
+    "data": "2027-05-12",
+    "tipo": "transferência"
+   }
+  ],
+  "manuais": [],
+  "pendurados": 3
+ },
+ "122": {
+  "lesionados": [
+   {
+    "time_id": 122,
+    "jogador_id": 12204,
+    "nome": "Wesley Nogueira",
+    "motivo": "entorse no tornozelo",
+    "tipo": "fora",
+    "ate": "2027-08-11"
+   }
+  ],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 9
+ },
+ "103": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 7
+ },
+ "109": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [
+   {
+    "time_id": 109,
+    "jogador_id": 10919,
+    "nome": "Vitor Leal",
+    "destino": "FC Nordsee (ALE)",
+    "data": "2027-05-12",
+    "tipo": "transferência"
+   }
+  ],
+  "manuais": [],
+  "pendurados": 10
+ }
+}
