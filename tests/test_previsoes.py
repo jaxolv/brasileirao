@@ -45,7 +45,7 @@ def test_nova_versao_nao_reescreve_antigas():
     partidas, _, m = cenario()
     reg = atualizar_previsoes(None, partidas, m, AGORA, [0.45, 0.28, 0.27])
     cfg = load_config("modelo.json")
-    cfg["fatores"]["fator_casa"]["peso"] = 0.5
+    cfg["fatores"]["fator_casa"]["percentual"] = 25
     _, _, m2 = cenario(cfg)
     reg = atualizar_previsoes(reg, partidas, m2, AGORA, [0.45, 0.28, 0.27])
     versoes = {r["versao"] for r in reg["registros"]}

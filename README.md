@@ -219,7 +219,15 @@ O cache das respostas da API é guardado entre execuções (`actions/cache`), po
 | **4. Palpites** | Seus palpites rodada a rodada e a tabela projetada com eles. | Os palpites ficam salvos só no seu navegador. Exporte em PNG ou PDF para compartilhar. |
 | **5. Previsão estatística** | Próximos jogos, Temporada (Monte Carlo), Cenários "E se…", Evolução, Histórico de previsões, Régua histórica, **Laboratório de acerto** e Qualidade do modelo. | Passe o mouse (ou toque) nos **ⓘ** para ver como cada número é calculado. No fim da aba, o rodapé **"Como os cálculos são feitos"** traz o método completo, com as seções da visão atual já abertas. |
 
+Manual completo da Previsão estatística, para quem não é da área de estatística: [docs/manual-previsao-estatistica.md](docs/manual-previsao-estatistica.md).
+
 ## 4. Mudanças recentes
+
+### 03/12/2026: pesos dos fatores em percentual
+
+- O peso de cada fator agora é um percentual (os ligados somam 100%): a fatia do efeito total do modelo que cabe a ele. 50% = o fator responde, em média, por metade do efeito.
+- Cenários e Laboratório de acerto: barra de 0 a 100%, caixa para digitar, percentual efetivo e multiplicador ao lado, botão "Ajustar para somar 100%" e aviso nos fatores sem dados nos jogos registrados.
+- `config/modelo.json` em percentuais, com a nova divisão v2: desempenho 32%, outras competições 2%, casa 48%, desfalques 4%, adversário 1%, últimos anos 12% e retrospecto 1% (backtest 2024–2026: log loss 1,013 contra 1,014 da v1). O `backtest.py` passa a gravar percentuais.
 
 ### 03/12/2026: várias temporadas, régua de pontos e laboratório de acerto
 
@@ -231,9 +239,9 @@ O cache das respostas da API é guardado entre execuções (`actions/cache`), po
   - mostra as linhas de segurança, Libertadores e título (ex.: "com 43 pontos, 95% escaparam") e quanto falta para cada clube;
   - parâmetros editáveis na tela: janela de pontos, confiança, G-Libertadores e anos usados.
 - **Laboratório de acerto** (aba 5):
-  - mude os pesos dos 7 fatores e a regra de palpite (ex.: "empate quando os dois estão a menos de 5 p.p.") e veja na hora o acerto, o Brier e o log loss rodada a rodada, contra o modelo original, o "só Elo" e o "sempre mandante";
+  - mude os pesos dos 7 fatores (em %) e a regra de palpite (ex.: "empate quando os dois estão a menos de 5 p.p.") e veja na hora o acerto, o Brier e o log loss rodada a rodada, contra o modelo original, o "só Elo" e o "sempre mandante";
   - com a temporada encerrada, mostra também em cada rodada quantos rebaixados, o campeão e o G-Lib cada método acertou, e o erro nos pontos finais;
-  - "Copiar pesos (JSON)" leva os pesos para `config/modelo.json`.
+  - "Copiar percentuais (JSON)" leva os percentuais para `config/modelo.json`.
 - Links diretos para uma visão da aba 5: `#previsao/laboratorio`, `#previsao/regua`.
 - **Histórico de posição (aba 3):** posições de 1º a 20º à esquerda e clubes à direita. Clicar no clube destaca a linha dele; a fileira de seleção acima do gráfico saiu. Ao passar o mouse (ou usar as setas ← →), o quadro mostra também os jogos dos clubes destacados naquela rodada ou data, com placar e V/E/D. Um jogo entre dois destacados aparece uma vez só, com as cores dos dois unidas.
 - **Previsão → Temporada:** a tabela começa na ordem da classificação, e clicar no título de uma coluna ordena por ela (clicar de novo inverte).
@@ -290,7 +298,7 @@ Regra de suspensão usada (`desfalques.py`): 3º amarelo acumulado = 1 jogo; ver
 
 ## 7. Modelo de previsão (aba 5)
 
-`log λ = μ + Σ peso × contribuição do fator`, com placares por Poisson e correção de Dixon-Coles. Cada fator tem peso e liga/desliga em `config/modelo.json` e nos sliders do site. No próprio site, os ⓘ e o rodapé "Como os cálculos são feitos" explicam essas contas em linguagem simples, com os valores do modelo em uso.
+`log λ = μ + Σ multiplicador × contribuição do fator`, com placares por Poisson e correção de Dixon-Coles. O peso de cada fator é um **percentual** (os ligados somam 100%): a fatia do efeito total do modelo que cabe a ele, medida como a média de |contribuição do mandante − do visitante|. O multiplicador sai de `(percentual ÷ soma) × escala ÷ influencia_ref`, com `influencia_ref` (efeito médio do fator com multiplicador 1) e `escala` (efeito total) em `config/modelo.json`; o `backtest.py` mede e atualiza os dois. Cada fator tem percentual e liga/desliga em `config/modelo.json` e nos sliders do site. No próprio site, os ⓘ e o rodapé "Como os cálculos são feitos" explicam essas contas em linguagem simples, com os valores do modelo em uso.
 
 | Fator | O que mede | Validado no backtest? |
 |---|---|---|
@@ -348,7 +356,7 @@ Cobrem: os 7 critérios de desempate (incluindo confronto direto ignorado com tr
 - **Copas na simulação**: com a fase de grupos em andamento, o mata-mata é sorteado sem respeitar grupos; clubes estrangeiros usam Elo padrão (`elo_externo`). É o elo mais frágil do modelo, e o site mostra quanto da probabilidade depende dele.
 - **Clube brasileiro de fora da Série A** nas copas continentais é tratado como estrangeiro (a API não informa o país do clube no jogo).
 - **Retrospecto**: calculado com os jogos de Série A do histórico baixado; via API, só para a próxima rodada.
-- **Fatores sem validação histórica** (outras competições, desfalques, momento do adversário) mantêm os pesos padrão, porque a API não guarda esses dados para temporadas passadas.
+- **Fatores sem validação histórica** (outras competições, desfalques, momento do adversário) mantêm os pesos padrão, porque a API não guarda esses dados para temporadas passadas. Para outras competições e desfalques, a `influencia_ref` é uma estimativa (`influencia_ref_estimada`).
 - **Endpoint `teams/statistics`**: não é chamado; tudo o que ele traria é calculado das partidas (economiza 20 chamadas por execução).
 - **Exportação PNG/PDF** precisa de internet na primeira visita (html2canvas e jsPDF vêm do cdnjs); depois fica no cache do navegador.
 

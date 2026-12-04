@@ -32,13 +32,55 @@ BACKTESTAVEIS = {"desempenho_temporada", "fator_casa", "anos_anteriores", "retro
 
 
 def versao_modelo(cfg: dict) -> str:
-    """Hash do que muda a previsão (ignora textos e o bloco de qualidade)."""
-    fatores = {k: {"ativo": v["ativo"], "peso": v["peso"]} for k, v in cfg["fatores"].items()}
+    """Hash do que muda a previsão (ignora textos e o bloco de qualidade).
+    Usa os multiplicadores efetivos: percentuais que dão o mesmo modelo dão a mesma versão."""
+    mult = pesos_do_cfg(cfg)
+    fatores = {k: {"ativo": v["ativo"], "peso": mult[k] if v["ativo"] else v.get("peso", 0.0)} for k, v in cfg["fatores"].items()}
     return stable_hash({"fatores": fatores, "parametros": cfg["parametros"], "combinacao": cfg["combinacao"]})
 
 
+def usa_percentuais(cfg: dict) -> bool:
+    return any("percentual" in v for v in cfg["fatores"].values())
+
+
+def multiplicadores(percentuais: dict, ativos: dict, influencia: dict, escala: float) -> dict:
+    """Converte a divisão em percentuais no multiplicador de cada fator.
+
+    percentual = fatia do efeito total do modelo que cabe ao fator (os
+    ligados somam 100%; se não somarem, são normalizados). influencia_ref é
+    o efeito médio do fator com multiplicador 1 numa temporada inteira
+    (média de |contribuição do mandante − do visitante|), e escala é o
+    efeito total que o modelo distribui entre os fatores. Então
+        multiplicador = (percentual / Σ percentuais ligados) × escala / influencia_ref
+    e, em média, o fator responde por exatamente o percentual escolhido.
+    Arredondado a 2 casas, igual no site."""
+    soma = sum(max(percentuais.get(f, 0.0), 0.0) for f in percentuais if ativos.get(f, True))
+    out = {}
+    for f in percentuais:
+        ref = influencia.get(f) or 0.0
+        if not ativos.get(f, True) or soma <= 0 or ref <= 0:
+            out[f] = 0.0
+            continue
+        out[f] = round(max(percentuais[f], 0.0) / soma * escala / ref, 2)
+    return out
+
+
+def percentuais_de(mult: dict, influencia: dict) -> tuple[dict, float]:
+    """Inverso de `multiplicadores`: a divisão percentual e a escala que reproduzem esses multiplicadores."""
+    efeito = {f: mult.get(f, 0.0) * (influencia.get(f) or 0.0) for f in mult}
+    escala = sum(efeito.values())
+    return {f: round(100 * e / escala, 2) if escala else 0.0 for f, e in efeito.items()}, round(escala, 4)
+
+
 def pesos_do_cfg(cfg: dict) -> dict:
-    return {f: (v["peso"] if v.get("ativo", True) else 0.0) for f, v in cfg["fatores"].items()}
+    """Multiplicador efetivo de cada fator (0 para os desligados)."""
+    fat = cfg["fatores"]
+    if not usa_percentuais(cfg):  # formato antigo: 'peso' já é o multiplicador
+        return {f: (v["peso"] if v.get("ativo", True) else 0.0) for f, v in fat.items()}
+    return multiplicadores({f: float(v.get("percentual", 0.0)) for f, v in fat.items()},
+                           {f: v.get("ativo", True) for f, v in fat.items()},
+                           {f: float(v.get("influencia_ref", 0.0)) for f, v in fat.items()},
+                           float((cfg.get("percentuais") or {}).get("escala", 0.0)))
 
 
 # ------------------------------------------------------------ probabilidades de placar
@@ -701,8 +743,10 @@ class Modelo:
         return {
             "versao": self.versao, "versao_nome": self.cfg.get("versao_nome"),
             "mu": round(self.mu, 5), "H": round(self.H, 5), "rho": round(self.rho, 4), "max_gols": p["max_gols"],
-            "fatores": {f: {"rotulo": v["rotulo"], "descricao": v["descricao"], "peso": v["peso"], "ativo": v["ativo"],
+            "fatores": {f: {"rotulo": v["rotulo"], "descricao": v["descricao"], "peso": self.pesos_padrao[f], "ativo": v["ativo"],
+                            "percentual": v.get("percentual"), "influencia_ref": v.get("influencia_ref"),
                             "backtestavel": f in BACKTESTAVEIS} for f, v in self.cfg["fatores"].items()},
+            "escala_pesos": (self.cfg.get("percentuais") or {}).get("escala"),
             "partidas": futuras, "retrospectivo": retro, "ausencias": ausencias, "retrospectos": retrospectos,
             "times": {str(t): {"elo": round(self.elo.get(t, 1500), 1), "ataque": round(self._forca(t)[0], 4),
                                "defesa": round(self._forca(t)[1], 4), "casa_clube": round(self.casa_clube.get(t, 0.0), 4),

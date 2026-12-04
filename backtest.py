@@ -39,7 +39,7 @@ from datetime import timedelta
 
 import utils
 from historico_temporadas import compactas_para_partidas, ler_historico
-from modelo import BACKTESTAVEIS, Insumos, Modelo, resumo_placar, versao_modelo
+from modelo import BACKTESTAVEIS, Insumos, Modelo, percentuais_de, pesos_do_cfg, resumo_placar, versao_modelo
 from previsoes import frequencias_mando, metricas
 from prob_historica import ALVOS, ajustar_logistica, caracteristicas, prever, treinar
 from rodar_api import partidas_ate_rodada
@@ -101,6 +101,16 @@ def avaliar_base(linhas: list[dict], chave: str) -> dict:
     n = max(len(ms), 1)
     return {"brier": round(sum(m["brier"] for m in ms) / n, 4), "log_loss": round(sum(m["log_loss"] for m in ms) / n, 4),
             "acerto": round(sum(m["acerto_resultado"] for m in ms) / n, 4), "n": len(ms)}
+
+
+def medir_influencia(linhas: list[dict], cfg: dict) -> dict:
+    """Efeito médio de cada fator com multiplicador 1: média de |c_mandante − c_visitante|.
+    Fatores sem dados no passado mantêm a referência que já está no config."""
+    out = {}
+    for f, v in cfg["fatores"].items():
+        medido = sum(abs(l["c"][f][0] - l["c"][f][1]) for l in linhas) / max(len(linhas), 1)
+        out[f] = round(medido, 4) if f in BACKTESTAVEIS and medido > 0 else float(v.get("influencia_ref") or 0.0)
+    return out
 
 
 def otimizar_pesos(linhas: list[dict], pesos: dict) -> tuple[dict, dict]:
@@ -210,7 +220,7 @@ def main(argv=None) -> int:
     t0 = time.time()
     log.info("Backtest em %d temporadas: %s", len(temporadas), ", ".join(temporadas))
 
-    pesos_atuais = {f: v["peso"] if v["ativo"] else 0.0 for f, v in cfg["fatores"].items()}
+    pesos_atuais = pesos_do_cfg(cfg)
     resultados = []
     combos = list(itertools.product(GRADE_AJUSTE["k_encolhimento"], GRADE_AJUSTE["elo_mistura"]))
     atual_par = (cfg["parametros"]["k_encolhimento"], cfg["parametros"]["elo_mistura"])
@@ -242,11 +252,17 @@ def main(argv=None) -> int:
         "aviso": "Previsões são estimativas probabilísticas, não garantias, e não constituem recomendação de apostas.",
     }
     novo = copy.deepcopy(cfg)
+    influencia = medir_influencia(linhas, cfg)
+    pct, escala = percentuais_de(melhor["pesos"], influencia)
+    qualidade["percentuais_escolhidos"] = pct
     if not args.sem_ajuste:
         novo["parametros"].update(qualidade["parametros_escolhidos"])
-        for f, peso in melhor["pesos"].items():
-            if f in BACKTESTAVEIS:
-                novo["fatores"][f]["peso"] = peso
+        for f, v in novo["fatores"].items():
+            v.pop("peso", None)
+            v["influencia_ref"] = influencia[f]
+            if v.get("ativo", True):
+                v["percentual"] = pct[f]
+        novo.setdefault("percentuais", {})["escala"] = escala
     if not args.sem_stacking:
         hist_cfg = novo
         stack = empilhamento(historico, temporadas, hist_cfg, cfg_vagas, hist_temporadas)

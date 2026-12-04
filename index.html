@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Painel interativo do Campeonato Brasileiro Série A: tabela (com recortes), confrontos, histórico, palpites e previsão estatística.">
 <title>Painel do Brasileirão Série A</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23257de0'/%3E%3Cpath d='M16 6l4 6-4 4-4-4z M8 16l4 2-1 5-4-3z M24 16l-4 2 1 5 4-3z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="config/tabela_brasileirao.png">
+<link rel="apple-touch-icon" href="config/tabela_brasileirao.png">
 <!-- Únicas dependências externas: exportação em PNG/PDF (versões fixas). Carregadas no início para
      ficarem em cache e a exportação funcionar offline depois da primeira visita. -->
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -69,6 +70,8 @@ h3 { font-size: var(--fs-md); margin: var(--space-4) 0 var(--space-2); }
 .topo { background: var(--surface); border-bottom: 1px solid var(--border); padding: var(--space-3) var(--space-4); }
 .topo__linha { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); max-width: 1560px; margin: 0 auto; }
 .topo h1 { font-size: var(--fs-lg); margin: 0; }
+.topo__marca { display: flex; align-items: center; gap: var(--space-2); align-self: center; }
+.topo__logo { flex: none; width: 36px; height: 36px; display: block; }
 .topo__info { color: var(--text-2); font-size: var(--fs-sm); }
 .selo-demo { background: #fff4d6; color: #6b4a00; border: 1px solid #f2c94c; border-radius: 99px; padding: 1px 10px; font-size: var(--fs-xs); font-weight: 600; }
 @media (prefers-color-scheme: dark) { .selo-demo { background: #3a2e0a; color: #f8d77a; border-color: #7a5d12; } }
@@ -338,6 +341,22 @@ table.tab { border-collapse: separate; border-spacing: 0; width: 100%; font-size
 .slider-linha { display: grid; grid-template-columns: auto 1fr 3.5em; gap: 8px 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--grid); }
 .slider-linha input[type="range"] { width: 100%; min-height: 32px; }
 .slider-linha .desc { grid-column: 1 / -1; font-size: var(--fs-xs); color: var(--text-2); margin-top: -4px; }
+.pct-linha, .pct-cab { display: grid; grid-template-columns: minmax(150px, 1.2fr) 2fr 5.5em 9.5em; gap: 6px 10px; align-items: center; }
+.pct-linha { padding: 5px 0; border-bottom: 1px solid var(--grid); }
+.pct-linha input[type="range"] { width: 100%; min-height: 28px; }
+.pct-num { display: inline-flex; align-items: center; gap: 2px; }
+.pct-num input { width: 4.6em; }
+.pct-info { text-align: right; color: var(--text-2); }
+.pct-linha .desc { grid-column: 1 / -1; font-size: var(--fs-xs); color: var(--text-2); margin-top: -2px; }
+.pct-aviso { color: #a16207; }
+@media (prefers-color-scheme: dark) { .pct-aviso { color: #facc15; } }
+.pct-total { margin: 0; }
+@media (max-width: 600px) {
+  .pct-linha { grid-template-columns: 1fr auto; }
+  .pct-linha .pct-nome { grid-column: 1 / -1; }
+  .pct-linha .pct-info { grid-column: 1 / -1; text-align: left; }
+  .pct-cab { display: none; }
+}
 .delta-pos { color: var(--win); font-weight: 600; }
 .delta-neg { color: var(--loss); font-weight: 600; }
 .progresso { height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; margin: 6px 0; }
@@ -389,7 +408,10 @@ table.tab { border-collapse: separate; border-spacing: 0; width: 100%; font-size
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <div class="topo__linha">
-    <h1 id="titulo">Painel do Brasileirão Série A</h1>
+    <div class="topo__marca">
+      <img class="topo__logo" src="config/tabela_brasileirao.png" alt="" width="36" height="36">
+      <h1 id="titulo">Painel do Brasileirão Série A</h1>
+    </div>
     <label class="topo__ano" id="rotulo-ano" hidden><span>Temporada</span>
       <select id="sel-ano" aria-label="Escolher a temporada"></select></label>
     <span class="selo-status" id="selo-status" hidden></span>
@@ -2767,18 +2789,100 @@ var Core = (function () {
   var SUBS = [['rodada', 'Próximos jogos'], ['temporada', 'Temporada'], ['cenarios', 'Cenários "E se…"'], ['evolucao', 'Evolução'],
     ['historico', 'Histórico de previsões'], ['regua', 'Régua histórica'], ['laboratorio', 'Laboratório de acerto'], ['qualidade', 'Qualidade do modelo']];
 
-  /* ===== Cenário (pesos, fatores ligados, resultados fixados e desfalques marcados) ===== */
-  var cen = null;
-  function cenarioPadrao() {
-    var c = { pesos: {}, ativos: {}, fixos: {}, desfalques: [] };
-    FATORES.forEach(function (f) { var cfg = (D.modelo.fatores || {})[f] || { peso: 1, ativo: true }; c.pesos[f] = cfg.peso; c.ativos[f] = cfg.ativo; });
+  /* ===== Pesos em percentuais (igual a modelo.multiplicadores no Python) =====
+     percentual = fatia do efeito total do modelo que cabe ao fator; os ligados somam 100% (senão, são normalizados).
+     multiplicador = (percentual / soma dos ligados) × escala / influencia_ref, arredondado a 2 casas. */
+  function basePesos() {
+    var fat = D.modelo.fatores || {}, esc = D.modelo.escala_pesos;
+    var novo = esc > 0 && FATORES.every(function (f) { return fat[f] && fat[f].percentual != null && fat[f].influencia_ref > 0; });
+    if (novo) {
+      var b = { pct: {}, infl: {}, escala: esc };
+      FATORES.forEach(function (f) { b.pct[f] = fat[f].percentual; b.infl[f] = fat[f].influencia_ref; });
+      return b;
+    }
+    // dados gerados antes dos percentuais: só os multiplicadores; percentuais proporcionais a eles reproduzem o modelo
+    var leg = { pct: {}, infl: {}, escala: 0 }, soma = 0;
+    FATORES.forEach(function (f) { soma += Math.max((fat[f] || {}).peso == null ? 1 : fat[f].peso, 0); });
+    FATORES.forEach(function (f) { var w = Math.max((fat[f] || {}).peso == null ? 1 : fat[f].peso, 0); leg.pct[f] = soma ? 100 * w / soma : 0; leg.infl[f] = 1; });
+    leg.escala = soma;
+    return leg;
+  }
+  function somaLigados(pct, ativos) { return FATORES.reduce(function (s, f) { return s + (ativos[f] ? Math.max(pct[f] || 0, 0) : 0); }, 0); }
+  /** Percentual efetivo de cada fator (depois de normalizar os ligados para 100%). */
+  function pctEfetivos(pct, ativos) {
+    var s = somaLigados(pct, ativos), out = {};
+    FATORES.forEach(function (f) { out[f] = ativos[f] && s > 0 ? 100 * Math.max(pct[f] || 0, 0) / s : 0; });
+    return out;
+  }
+  function multiplicadoresDe(pct, ativos) {
+    var b = basePesos(), ef = pctEfetivos(pct, ativos), out = {};
+    FATORES.forEach(function (f) { out[f] = b.infl[f] > 0 ? Math.round(100 * (ef[f] / 100) * b.escala / b.infl[f]) / 100 : 0; });
+    return out;
+  }
+  function pctPadrao() {
+    var b = basePesos(), fat = D.modelo.fatores || {}, c = { pct: {}, ativos: {} };
+    FATORES.forEach(function (f) { c.pct[f] = b.pct[f]; c.ativos[f] = (fat[f] || {}).ativo !== false; });
     return c;
   }
+
+  /* ===== Cenário (percentuais, fatores ligados, resultados fixados e desfalques marcados) ===== */
+  var cen = null;
+  function cenarioPadrao() {
+    var p = pctPadrao();
+    return { pct: p.pct, ativos: p.ativos, fixos: {}, desfalques: [] };
+  }
   function cenarioAtual() { if (!D.modelo) return null; if (!cen) cen = cenarioPadrao(); return cen; }
-  function pesosEfetivos(c) { var p = {}; FATORES.forEach(function (f) { p[f] = c.ativos[f] ? c.pesos[f] : 0; }); return p; }
+  function pesosEfetivos(c) { return multiplicadoresDe(c.pct, c.ativos); }
   function ehPadrao(c) {
-    var p = cenarioPadrao();
-    return !Object.keys(c.fixos).length && !c.desfalques.length && FATORES.every(function (f) { return p.pesos[f] === c.pesos[f] && p.ativos[f] === c.ativos[f]; });
+    var p = pesosEfetivos(cenarioPadrao()), q = pesosEfetivos(c);
+    return !Object.keys(c.fixos).length && !c.desfalques.length && FATORES.every(function (f) { return p[f] === q[f]; });
+  }
+
+  var AJUDA_PCT = ['Percentual = fatia do efeito total do modelo que cabe ao fator. 50% = o fator responde, em média, por metade do quanto a previsão se afasta de um jogo entre times iguais em campo neutro.',
+    'Os fatores ligados somam 100%; se a soma for outra, os valores são normalizados (o efetivo aparece à direita). Desligar um fator divide a fatia dele entre os outros.',
+    'Por trás: multiplicador = (percentual ÷ soma) × efeito total ÷ efeito médio do fator, e λ = e^(μ + Σ multiplicador × contribuição). O efeito total fica igual: mudar os percentuais só redistribui a força entre os fatores.',
+    'Os valores iniciais reproduzem o modelo calibrado. Um fator sem dados (ex.: desfalques, quando a fonte não traz jogadores) fica com a fatia, mas não mexe em nada.'];
+
+  /** Controles dos percentuais (Cenários e Laboratório): caixa liga/desliga, barra, número,
+   *  percentual efetivo e multiplicador resultante. `nota(f)` acrescenta um aviso por fator. */
+  function controlesPercentuais(c, aoMudar, nota, comDescricao) {
+    var fat = D.modelo.fatores || {}, info = {}, entradas = {};
+    var total = el('p', { classe: 'small pct-total', role: 'status' });
+    function atualizar() {
+      var ef = pctEfetivos(c.pct, c.ativos), m = multiplicadoresDe(c.pct, c.ativos), s = somaLigados(c.pct, c.ativos);
+      FATORES.forEach(function (f) {
+        info[f].textContent = c.ativos[f] ? A.num(ef[f], 1) + '% · ×' + A.num(m[f], 2) : 'desligado';
+        entradas[f].range.disabled = entradas[f].num.disabled = !c.ativos[f];
+      });
+      total.textContent = 'Soma dos ligados: ' + A.num(s, 1) + '%' + (Math.abs(s - 100) > 0.05 ? ' → normalizada para 100% (o valor efetivo de cada fator está à direita).' : '.');
+    }
+    var linhas = FATORES.map(function (f) {
+      var nomeF = (fat[f] || {}).rotulo || f;
+      var chk = el('input', { type: 'checkbox', checked: !!c.ativos[f], 'aria-label': 'Ligar ' + nomeF });
+      var rng = el('input', { type: 'range', min: 0, max: 100, step: 0.5, value: c.pct[f], 'aria-label': 'Percentual de ' + nomeF });
+      var num = el('input', { type: 'number', min: 0, max: 100, step: 0.5, value: Math.round(100 * c.pct[f]) / 100, classe: 'num', 'aria-label': 'Percentual de ' + nomeF + ' (digitado)' });
+      info[f] = el('span', { classe: 'num small pct-info' });
+      entradas[f] = { range: rng, num: num };
+      chk.addEventListener('change', function () { c.ativos[f] = chk.checked; atualizar(); aoMudar(); });
+      rng.addEventListener('input', function () { c.pct[f] = Number(rng.value); num.value = c.pct[f]; atualizar(); aoMudar(); });
+      num.addEventListener('input', function () { var v = Number(num.value); if (!isFinite(v) || v < 0) return; c.pct[f] = Math.min(v, 100); rng.value = c.pct[f]; atualizar(); aoMudar(); });
+      var aviso = nota ? nota(f) : null;
+      var info2 = (fat[f] || {}).descricao;
+      return el('div', { classe: 'pct-linha' }, [
+        el('label', { classe: 'pct-nome' }, [chk, ' ', el('b', { texto: nomeF })]), rng, el('span', { classe: 'pct-num' }, [num, '%']), info[f],
+        comDescricao || aviso ? el('div', { classe: 'desc' }, [comDescricao ? info2 + ((fat[f] || {}).backtestavel ? '' : ' (não validável no backtest: dados históricos insuficientes)') : '', aviso ? el('span', { classe: 'pct-aviso', texto: (comDescricao ? ' ' : '') + aviso }) : '']) : null]);
+    });
+    var ajustar = el('button', { type: 'button', classe: 'btn', texto: 'Ajustar para somar 100%' });
+    ajustar.addEventListener('click', function () {
+      var ef = pctEfetivos(c.pct, c.ativos), maior = null, soma = 0;
+      FATORES.forEach(function (f) { if (c.ativos[f]) { c.pct[f] = Math.round(10 * ef[f]) / 10; soma += c.pct[f]; if (maior === null || c.pct[f] > c.pct[maior]) maior = f; } });
+      if (maior !== null) c.pct[maior] = Math.round(10 * (c.pct[maior] + 100 - soma)) / 10;  // sobra do arredondamento vai para o maior
+      FATORES.forEach(function (f) { entradas[f].range.value = c.pct[f]; entradas[f].num.value = c.pct[f]; });
+      atualizar(); aoMudar();
+    });
+    atualizar();
+    return { el: el('div', {}, [el('div', { classe: 'pct-cab xs muted' }, [el('span', { texto: 'Fator' }), el('span', { texto: 'Percentual' }), el('span', {}), el('span', { texto: 'Efetivo · multiplicador' })]),
+      el('div', {}, linhas), el('div', { classe: 'barra-controles', estilo: 'margin-top:6px;flex-wrap:wrap' }, [total, ajustar])]) };
   }
 
   function proximoJogo(tid) {
@@ -2854,9 +2958,9 @@ var Core = (function () {
       'Baixa: menos de 4 jogos — a previsão se apoia sobretudo nos anos anteriores.'],
     top5: ['Os cinco placares isolados mais prováveis da mesma matriz de placares.'],
     retrospecto: function () { return ['Últimos confrontos registrados entre os dois clubes (até 10), contados para o mandante de hoje.',
-      'No modelo é um fator fraco: peso ' + A.num(((D.modelo.fatores || {}).retrospecto || {}).peso, 2) + ' e encolhimento forte — poucos jogos quase não mexem na previsão.']; },
+      'No modelo é um fator fraco: ' + A.num(pctPadrao().pct.retrospecto, 1) + '% do efeito total e encolhimento forte — poucos jogos quase não mexem na previsão.']; },
     cascata: ['Parte de dois times iguais em campo neutro e liga os fatores um a um, na ordem da lista.',
-      'Cada barra = quantos pontos percentuais (p.p.) a chance de vitória do mandante mudou ao incluir aquele fator, já multiplicado pelo peso.',
+      'Cada barra = quantos pontos percentuais (p.p.) a chance de vitória do mandante mudou ao incluir aquele fator, já com o peso dele (multiplicador ×, que vem do percentual).',
       'Como o efeito não é linear, a ordem muda um pouco o tamanho de cada barra, mas não o resultado final.']
   };
 
@@ -2878,7 +2982,7 @@ var Core = (function () {
   var RODAPE_ABERTO = { rodada: ['gols', 'probs', 'confianca'], temporada: ['sim', 'regua'], cenarios: ['cenarios', 'gols'], evolucao: ['sim'],
     historico: ['metricas'], regua: ['regua'], laboratorio: ['gols', 'probs', 'metricas'], qualidade: ['metricas'] };
   function rodapeMetodo(sub) {
-    var c = cen || cenarioPadrao(), fat = D.modelo.fatores || {};
+    var c = cen || cenarioPadrao(), fat = D.modelo.fatores || {}, efC = pctEfetivos(c.pct, c.ativos), mC = pesosEfetivos(c);
     var sim = D.modelo.simulacao_atual || {}, comb = sim.combinacao || {}, n = sim.n || 10000;
     function secao(chave, titulo, corpo) {
       return el('details', { classe: 'metodo', open: (RODAPE_ABERTO[sub] || []).indexOf(chave) >= 0 }, [el('summary', { texto: titulo }), el('div', { classe: 'metodo__corpo' }, corpo)]);
@@ -2888,10 +2992,11 @@ var Core = (function () {
       el('h2', { texto: 'Como os cálculos são feitos' }),
       el('p', { classe: 'xs muted', texto: 'Passe o mouse (ou toque) nos ⓘ ao longo da aba para ver a explicação de cada número. Abaixo, o método completo.' }),
       secao('gols', '1. Gols esperados de cada jogo (λ)', [
-        p('Para cada partida o modelo estima quantos gols cada time deve marcar: λ = e^(μ + Σ peso × contribuição do fator). μ é a média de gols da liga (hoje ' + mediaGols() + ' por time por jogo) e cada fator empurra esse valor para cima ou para baixo.'),
+        p('Para cada partida o modelo estima quantos gols cada time deve marcar: λ = e^(μ + Σ multiplicador × contribuição do fator). μ é a média de gols da liga (hoje ' + mediaGols() + ' por time por jogo) e cada fator empurra esse valor para cima ou para baixo.'),
+        p('O peso de cada fator é um percentual: a fatia do efeito total do modelo que cabe a ele (os ligados somam 100%). O percentual vira o multiplicador pela conta (percentual ÷ soma) × efeito total ÷ efeito médio do fator.'),
         el('ul', {}, FATORES.map(function (f) {
           var info = fat[f] || { rotulo: f, descricao: '' };
-          return el('li', {}, [el('b', { texto: info.rotulo }), ' — peso ' + (c.ativos[f] ? A.num(c.pesos[f], 2) : '0 (desligado)') + '. ' + info.descricao]);
+          return el('li', {}, [el('b', { texto: info.rotulo }), ' — ' + (c.ativos[f] ? A.num(efC[f], 1) + '% do efeito (multiplicador ×' + A.num(mC[f], 2) + ')' : 'desligado') + '. ' + info.descricao]);
         })),
         p('A força de cada clube mistura o que ele fez nesta temporada com os anos anteriores: quanto mais jogos no ano, menos pesa o passado (encolhimento). O mesmo vale para o fator casa de cada clube.')]),
       secao('probs', '2. Das gols esperados às probabilidades', [
@@ -2905,7 +3010,7 @@ var Core = (function () {
         p('Hist: regressão logística treinada nas temporadas anteriores (' + (sim.n_temporadas_hist || 0) + ') com a posição, o aproveitamento, a distância em pontos para o 1º, o 4º e o 16º (ajustada pelos jogos que faltam) e a fração do campeonato já jogada.'),
         p('Final: combinação empilhada P = sigmoide(a·logit(Sim) + b·logit(Hist) + c), com a, b e c aprendidos no backtest. ' + (comb.aprendido_em ? 'Pesos atuais do título: a = ' + A.num((comb.titulo || {}).a, 2) + ', b = ' + A.num((comb.titulo || {}).b, 2) + '.' : 'O backtest ainda não rodou, então o resultado final é só a simulação (a = 1, b = 0).'))]),
       secao('cenarios', '6. Cenários "E se…"', [
-        p('Os pesos multiplicam a contribuição de cada fator (1,00 = como calibrado; 0 = desligado; 2 = efeito dobrado). Fixar um resultado troca o sorteio daquele jogo pelo placar escolhido; marcar um desfalque soma o efeito estimado do jogador (minutos e pontos por jogo do time com e sem ele).'),
+        p('Os pesos são percentuais que somam 100%: mudar um redistribui o efeito total entre os fatores, sem deixar o modelo mais ou menos confiante no geral. Os valores iniciais reproduzem o modelo calibrado. Fixar um resultado troca o sorteio daquele jogo pelo placar escolhido; marcar um desfalque soma o efeito estimado do jogador (minutos e pontos por jogo do time com e sem ele).'),
         p('O cenário-base e o alterado usam os mesmos sorteios aleatórios, então a diferença mostra só o efeito das mudanças.')]),
       secao('metricas', '7. Como medimos o acerto', [
         el('ul', {}, [
@@ -2936,7 +3041,7 @@ var Core = (function () {
     var linhas = passos.map(function (s) {
       var x0 = Math.min(s.de, s.ate), x1 = Math.max(s.de, s.ate), sobe = s.ate >= s.de;
       return el('div', { estilo: 'display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr 4.5em;gap:8px;align-items:center;font-size:12px;margin:3px 0' }, [
-        el('span', { texto: s.rotulo + (s.peso != null && s.peso !== 1 ? ' (peso ' + A.num(s.peso, 2) + ')' : '') }),
+        el('span', { texto: s.rotulo + (s.peso != null && s.peso !== 1 ? ' (×' + A.num(s.peso, 2) + ')' : '') }),
         el('div', { estilo: 'position:relative;height:14px;background:var(--surface-2);border-radius:3px' }, [
           el('span', { estilo: 'position:absolute;top:0;bottom:0;border-radius:3px;left:' + 100 * x0 + '%;width:' + Math.max(0.6, 100 * (x1 - x0)) + '%;background:' + (s.base ? 'var(--muted-line)' : sobe ? 'var(--s1)' : 'var(--s8)') })]),
         el('span', { classe: 'num', texto: s.base ? A.pct(s.ate, 0) : A.sinal(100 * (s.ate - s.de), 1) + ' p.p.' })
@@ -3191,19 +3296,7 @@ var Core = (function () {
 
   /* --- Cenários --- */
   SUB_RENDER.cenarios = function (area) {
-    var fat = D.modelo.fatores;
-    var sliders = el('div');
-    FATORES.forEach(function (f) {
-      var info = fat[f] || { rotulo: f, descricao: '' };
-      var id = 'peso-' + f;
-      var saida = el('output', { for: id, classe: 'num', texto: A.num(cen.pesos[f], 2) });
-      var range = el('input', { type: 'range', id: id, min: 0, max: 2, step: 0.05, value: cen.pesos[f], disabled: !cen.ativos[f] });
-      var chk = el('input', { type: 'checkbox', checked: cen.ativos[f], 'aria-label': 'Ligar ' + info.rotulo });
-      range.addEventListener('input', function () { cen.pesos[f] = Number(range.value); saida.textContent = A.num(cen.pesos[f], 2); agendar(); });
-      chk.addEventListener('change', function () { cen.ativos[f] = chk.checked; range.disabled = !chk.checked; agendar(); });
-      sliders.appendChild(el('div', { classe: 'slider-linha' }, [el('label', { for: id }, [chk, ' ', el('b', { texto: info.rotulo })]), range, saida,
-        el('div', { classe: 'desc', texto: info.descricao + (info.backtestavel ? '' : ' (não validável no backtest: dados históricos insuficientes)') })]));
-    });
+    var sliders = controlesPercentuais(cen, function () { agendar(); }, null, true).el;
     // fixar resultado de partida futura
     var futuras = D.partidas.filter(function (p) { return p.status !== 'encerrado' && D.modelo.partidas[p.id]; });
     var selP = el('select', { 'aria-label': 'Partida futura' }, futuras.map(function (p) { return el('option', { value: p.id, texto: 'R' + p.rodada + ' · ' + A.nome(p.mandante_id) + ' x ' + A.nome(p.visitante_id) }); }));
@@ -3239,8 +3332,8 @@ var Core = (function () {
     var resultado = el('div'), progresso = el('div', { classe: 'progresso' }, el('span'));
     var agendar = A.debounce(function () { simularComparacao(resultado, progresso); }, 600);
     anexar(area, [el('div', { classe: 'grade-2' }, [
-      el('div', { classe: 'cartao' }, [el('h2', {}, ['Pesos dos fatores', ajuda('Pesos dos fatores', ['O peso multiplica a contribuição do fator nos gols esperados: λ = e^(μ + Σ peso × contribuição).', '1,00 = como calibrado; 0 = desligado; 2,00 = efeito dobrado.', 'Desmarcar a caixa equivale a peso 0.'])]),
-        el('p', { classe: 'xs muted', texto: '1,00 = como calibrado; 0 = sem efeito. O recálculo é imediato.' }), sliders,
+      el('div', { classe: 'cartao' }, [el('h2', {}, ['Pesos dos fatores (%)', ajuda('Pesos em percentual', AJUDA_PCT)]),
+        el('p', { classe: 'xs muted', texto: 'Cada percentual é a fatia do efeito total do modelo que cabe ao fator; os ligados somam 100%. Desligar um fator divide a fatia dele entre os outros. O recálculo é imediato.' }), sliders,
         el('button', { type: 'button', classe: 'btn', estilo: 'margin-top:8px', texto: 'Restaurar padrão', on: { click: function () { cen = cenarioPadrao(); E.simNavegador = null; A.desenharSubPrevisao(); } } })]),
       el('div', { classe: 'cartao' }, [el('h2', { texto: 'E se…' }),
         el('h3', {}, ['Fixar o resultado de uma partida futura', ajuda('Fixar resultado', ['Em todas as simulações, essa partida passa a terminar com o placar escolhido, em vez de ser sorteada.'])]),
@@ -3685,17 +3778,22 @@ var Core = (function () {
   }
 
   /* --- Laboratório de acerto: refaz as previsões registradas com pesos e regras escolhidos na tela --- */
-  var LAB_CHAVE = 'lab_cfg';
+  var LAB_CHAVE = 'lab_cfg_pct';
   function labPadrao() {
-    var c = { pesos: {}, ativos: {}, regra: 'maior', margem: 5, tipo: 'ultima', recon: false };
-    FATORES.forEach(function (f) { var x = (D.modelo.fatores || {})[f] || { peso: 1, ativo: true }; c.pesos[f] = x.peso; c.ativos[f] = x.ativo; });
-    return c;
+    var p = pctPadrao();
+    return { pct: p.pct, ativos: p.ativos, regra: 'maior', margem: 5, tipo: 'ultima', recon: false };
   }
   function labCfg() {
     var c = labPadrao(), s = {};
     try { s = JSON.parse(localStorage.getItem(LAB_CHAVE) || '{}') || {}; } catch (e) { s = {}; }
-    Object.keys(s).forEach(function (k) { if (k === 'pesos' || k === 'ativos') Object.assign(c[k], s[k]); else c[k] = s[k]; });
+    Object.keys(s).forEach(function (k) { if (k === 'pct' || k === 'ativos') Object.assign(c[k], s[k]); else c[k] = s[k]; });
     return c;
+  }
+  /** Fatores que valem zero em todas as previsões registradas (sem dados na época). */
+  function fatoresSemDados() {
+    var regs = (D.previsoes || {}).registros || [], out = {};
+    FATORES.forEach(function (f) { out[f] = regs.length > 0 && regs.every(function (r) { var x = (r.contrib || {})[f]; return !x || (x[0] === 0 && x[1] === 0); }); });
+    return out;
   }
   function labSalvar(c) { try { localStorage.setItem(LAB_CHAVE, JSON.stringify(c)); } catch (e) { /* segue */ } }
   /** Resultado escolhido pela regra: o mais provável, ou empate quando mandante e visitante estão perto. */
@@ -3708,20 +3806,20 @@ var Core = (function () {
     return { acerto: decidir(p, c) === real ? 1 : 0, brier: p.reduce(function (s, x, i) { return s + (x - o[i]) * (x - o[i]); }, 0), ll: -Math.log(Math.max(p[real], 1e-6)) };
   }
   /** Recalcula um registro com os pesos do laboratório. */
-  function refazer(r, c, versoes) {
+  function refazer(r, mult, versoes) {
     var pesosV = (versoes[r.versao] || {}).pesos || {};
     var mu = r.mu != null ? r.mu : Math.log(r.lambda[0]) - Object.keys(r.contrib).reduce(function (s, f) { return s + (pesosV[f] || 0) * r.contrib[f][0]; }, 0);
     var lm = mu, lv = mu;
-    Object.keys(r.contrib).forEach(function (f) { var w = c.ativos[f] ? (c.pesos[f] || 0) : 0; lm += w * r.contrib[f][0]; lv += w * r.contrib[f][1]; });
+    Object.keys(r.contrib).forEach(function (f) { var w = mult[f] || 0; lm += w * r.contrib[f][0]; lv += w * r.contrib[f][1]; });
     var res = Core.resumoPartida(Math.exp(lm), Math.exp(lv), r.rho != null ? r.rho : D.modelo.rho, D.modelo.max_gols);
     return { probs: [res.p_mandante, res.p_empate, res.p_visitante], provavel: res.provavel };
   }
   function calcularLab(c) {
     var P = D.previsoes || {}, versoes = P.versoes || {};
     var regs = (P.registros || []).filter(function (r) { return r.resultado && r.tipo === c.tipo && (c.recon || !r.reconstruido); });
-    var porR = {};
+    var porR = {}, mult = multiplicadoresDe(c.pct, c.ativos);
     regs.forEach(function (r) {
-      var real = r.resultado.real, novo = refazer(r, c, versoes);
+      var real = r.resultado.real, novo = refazer(r, mult, versoes);
       (porR[r.rodada] = porR[r.rodada] || []).push({
         novo: avaliar(novo.probs, real, c), orig: avaliar(r.probs, real, c),
         elo: avaliar(r.base_elo, real, c), mand: avaliar(r.base_mandante, real, c),
@@ -3740,16 +3838,9 @@ var Core = (function () {
     var redesenhar = A.debounce(function () { labSalvar(c); desenharResultado(); }, 150);
     function sliders() {
       limpar(controlesEl);
-      var fat = D.modelo.fatores || {};
-      var linhas = FATORES.map(function (f) {
-        var nomeF = (fat[f] || {}).rotulo || f;
-        var chk = el('input', { type: 'checkbox', checked: !!c.ativos[f], 'aria-label': 'Ligar ' + nomeF });
-        var rng = el('input', { type: 'range', min: 0, max: 3, step: 0.05, value: c.pesos[f], 'aria-label': 'Peso de ' + nomeF });
-        var val = el('span', { classe: 'num', estilo: 'min-width:3em;display:inline-block', texto: A.num(c.pesos[f], 2) });
-        chk.addEventListener('change', function () { c.ativos[f] = chk.checked; redesenhar(); });
-        rng.addEventListener('input', function () { c.pesos[f] = Number(rng.value); val.textContent = A.num(c.pesos[f], 2); redesenhar(); });
-        return el('div', { estilo: 'display:grid;grid-template-columns:auto minmax(140px,1fr) 2fr auto;gap:8px;align-items:center;margin:4px 0' },
-          [chk, el('span', { classe: 'small', texto: nomeF }), rng, val]);
+      var semDados = fatoresSemDados(), algumSem = FATORES.some(function (f) { return semDados[f]; });
+      var ctrl = controlesPercentuais(c, redesenhar, function (f) {
+        return semDados[f] ? 'Sem dados nos jogos registrados: a fatia dele não mexe em nada aqui e tira força dos outros fatores.' : null;
       });
       var regra = el('select', { 'aria-label': 'Regra de decisão' }, [el('option', { value: 'maior', texto: 'o resultado mais provável' }), el('option', { value: 'margem', texto: 'empate quando mandante e visitante estão perto' })]);
       regra.value = c.regra;
@@ -3762,21 +3853,21 @@ var Core = (function () {
       margem.addEventListener('input', function () { c.margem = Number(margem.value) || 0; redesenhar(); });
       tipo.addEventListener('change', function () { c.tipo = tipo.value; redesenhar(); });
       recon.addEventListener('change', function () { c.recon = recon.checked; redesenhar(); });
-      var copiar = el('button', { type: 'button', classe: 'btn', texto: 'Copiar pesos (JSON)' });
+      var copiar = el('button', { type: 'button', classe: 'btn', texto: 'Copiar percentuais (JSON)' });
       copiar.addEventListener('click', function () {
-        var out = { fatores: {} };
-        FATORES.forEach(function (f) { out.fatores[f] = { ativo: !!c.ativos[f], peso: c.pesos[f] }; });
+        var out = { fatores: {} }, ef = pctEfetivos(c.pct, c.ativos);
+        FATORES.forEach(function (f) { out.fatores[f] = { ativo: !!c.ativos[f], percentual: c.ativos[f] ? Math.round(100 * ef[f]) / 100 : Math.round(100 * (c.pct[f] || 0)) / 100 }; });
         var txt = JSON.stringify(out, null, 2);
         (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject(new Error('sem clipboard'))).then(function () {
-          A.anunciar('Pesos copiados. Cole em config/modelo.json (campo "fatores") para o script usar.'); copiar.textContent = 'Copiado ✓';
-        }, function () { window.prompt('Copie os pesos:', txt); });
+          A.anunciar('Percentuais copiados. Em config/modelo.json, troque o "ativo" e o "percentual" de cada fator para o script usar.'); copiar.textContent = 'Copiado ✓';
+        }, function () { window.prompt('Copie os percentuais:', txt); });
       });
       var restaurar = el('button', { type: 'button', classe: 'btn', texto: 'Restaurar pesos do modelo' });
       restaurar.addEventListener('click', function () { c = labPadrao(); labSalvar(c); sliders(); desenharResultado(); });
-      anexar(controlesEl, [el('h3', {}, ['Pesos dos fatores', ajuda('Como o laboratório recalcula', ['Cada previsão registrada guarda a contribuição de cada fator (em escala log) e μ, a média da liga naquele momento.',
-        'Aqui: λ = e^(μ + Σ seu peso × contribuição), e daí as probabilidades (Poisson + Dixon-Coles), exatamente como o script faria com esses pesos.',
-        'Os dados de cada jogo são os da época: nada do que aconteceu depois entra na conta.'])]),
-        el('div', {}, linhas),
+      anexar(controlesEl, [el('h3', {}, ['Pesos dos fatores (%)', ajuda('Como o laboratório recalcula', AJUDA_PCT.concat(['Cada previsão registrada guarda a contribuição de cada fator (em escala log) e μ, a média da liga naquele momento. Aqui o laboratório refaz λ com os seus percentuais e daí as probabilidades (Poisson + Dixon-Coles), exatamente como o script faria.',
+        'Os dados de cada jogo são os da época: nada do que aconteceu depois entra na conta.']))]),
+        algumSem ? el('p', { classe: 'xs muted', texto: 'Fatores sem dados nos jogos registrados não podem ser testados aqui: o percentual dado a eles fica parado e os outros perdem força na mesma proporção. No modelo ao vivo eles só agem quando a fonte de dados os fornece.' }) : null,
+        ctrl.el,
         el('div', { classe: 'barra-controles', estilo: 'margin-top:8px;flex-wrap:wrap' }, [
           el('label', {}, ['Conta como palpite: ', regra]), el('label', {}, ['margem ', margem, ' p.p.']),
           el('label', {}, ['Previsão usada: ', tipo]), el('label', {}, [recon, ' incluir reconstruídas (retrospectivas)']),
@@ -3826,7 +3917,7 @@ var Core = (function () {
     }
     var temp = D.statusTemporada === 'encerrada' ? cartaoTemporadaLab() : null;
     anexar(area, [el('div', { classe: 'cartao' }, [el('h2', { texto: 'Laboratório de acerto: jogo a jogo' }),
-      el('p', { classe: 'xs muted', texto: 'Mude os pesos e a regra de palpite e veja na hora como teriam se saído as previsões registradas desta temporada. Nada aqui altera o modelo publicado: para adotar, copie os pesos para config/modelo.json e rode o script.' }),
+      el('p', { classe: 'xs muted', texto: 'Mude os percentuais e a regra de palpite e veja na hora como teriam se saído as previsões registradas desta temporada contra os resultados reais. Nada aqui altera o modelo publicado: para adotar, copie os percentuais para config/modelo.json e rode o script.' }),
       controlesEl, resultado]), temp]);
     sliders();
     desenharResultado();
