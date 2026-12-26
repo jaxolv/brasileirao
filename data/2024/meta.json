@@ -5,10 +5,10 @@
  "status_temporada": "encerrada",
  "tabela_provisoria": false,
  "inicio_previsto": null,
- "atualizado_em": "26/12/2026 15:30",
- "atualizado_em_iso": "2026-12-26T18:30:49Z",
- "agora_referencia": "2026-12-26T18:30:46Z",
- "agora_referencia_br": "26/12/2026 15:30",
+ "atualizado_em": "26/12/2026 15:40",
+ "atualizado_em_iso": "2026-12-26T18:40:18Z",
+ "agora_referencia": "2026-12-26T18:40:16Z",
+ "agora_referencia_br": "26/12/2026 15:40",
  "rodada_atual": 38,
  "proxima_rodada": null,
  "total_rodadas": 38,
@@ -37,5 +37,5 @@
   "status": "sem tabela oficial para comparar"
  },
  "versao_modelo": "e56c4b101e36",
- "duracao_seg": 3.0
+ "duracao_seg": 2.5
 }

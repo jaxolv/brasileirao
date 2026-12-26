@@ -8,7 +8,7 @@
   "UoAxb1Tq": {
    "nome": "Athletico",
    "sigla": "CAP",
-   "escudo": "config/escudos/atletico-mg.png"
+   "escudo": "config/escudos/athletico.png"
   },
   "KGO4pUqO": {
    "sigla": "CTB"
@@ -25,6 +25,42 @@
   "2i0B6Zul": {
    "nome": "Remo",
    "sigla": "REM"
+  },
+  "42FbPIs2": {
+   "escudo": "config/escudos/fortaleza.png"
+  },
+  "p0JrJCV5": {
+   "escudo": "config/escudos/ceara.png"
+  },
+  "GS36K259": {
+   "escudo": "config/escudos/juventude.png"
+  },
+  "KIBeGAFO": {
+   "escudo": "config/escudos/sport.png"
+  },
+  "48b7cubd": {
+   "escudo": "config/escudos/criciuma.png"
+  },
+  "8M0mP8nt": {
+   "escudo": "config/escudos/atletico-go.png"
+  },
+  "zVvjqDOo": {
+   "escudo": "config/escudos/cuiaba.png"
+  },
+  "hfAZyE0t": {
+   "escudo": "config/escudos/goias.png"
+  },
+  "xUT0Bp8o": {
+   "escudo": "config/escudos/america-mg.png"
+  },
+  "rPzY7fWt": {
+   "escudo": "config/escudos/avai.png"
+  },
+  "300002495476441": {
+   "escudo": "config/escudos/novorizontino.png"
+  },
+  "300000301292551": {
+   "escudo": "config/escudos/vila-nova.png"
   }
  },
  "partidas": {
