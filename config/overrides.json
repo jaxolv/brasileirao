@@ -1,28 +1,28 @@
 {
  "_leia_me": "Ajustes manuais. Chaves que começam com '_' são comentários e são ignoradas. Os ids de partida e de clube estão em data/partidas.json e data/times.json.",
  "clubes": {
-  "_leia_me": "Correção de nome, sigla e brasão. A chave é o id do clube (veja data/<ano>/times.json) ou o nome exatamente como a fonte manda (ex.: 'Mineiro'). Todos os campos são opcionais. 'escudo' = caminho de uma imagem PNG, JPG ou WebP dentro do projeto (ex.: config/escudos/atletico-mg.png). Vale para todos os anos e é reaplicado a cada atualização. Para ativar o exemplo, tire o '_' do início da chave.",
-  "1766": {
+  "_leia_me": "Correção de nome, sigla e brasão. A chave é o código do FlashScore do clube (veja config/clubes.json ou 'flashscore_id' em data/<ano>/times.json), o id numérico ou o nome exatamente como a fonte manda (ex.: 'Mineiro'). Todos os campos são opcionais. 'escudo' = caminho de uma imagem PNG, JPG ou WebP dentro do projeto (ex.: config/escudos/atletico-mg.png). Vale para todos os anos e é reaplicado a cada atualização. Para ativar o exemplo, tire o '_' do início da chave.",
+  "hGLC5Bah": {
    "nome": "Atlético-MG"
   },
-  "1768": {
+  "UoAxb1Tq": {
    "nome": "Athletico",
    "sigla": "CAP",
    "escudo": "config/escudos/atletico-mg.png"
   },
-  "4241": {
+  "KGO4pUqO": {
    "sigla": "CTB"
   },
-  "1767": {
+  "E1EFmhVh": {
    "sigla": "GRE"
   },
-  "6684": {
+  "tSCiHj0I": {
    "sigla": "INT"
   },
-  "1776": {
+  "QgP0oAUH": {
    "sigla": "SPO"
   },
-  "4287": {
+  "2i0B6Zul": {
    "nome": "Remo",
    "sigla": "REM"
   }

@@ -1,27 +1,29 @@
 # Painel do Brasileirão Série A 2027
 
-Site estático e interativo (GitHub Pages) com **5 abas** — Tabela (com recortes), Confrontos, Histórico de posição, Palpites e Previsão estatística — alimentado por arquivos JSON que um único comando gera a partir de uma API oficial de futebol.
+Site estático e interativo (GitHub Pages) com **5 abas** — Tabela (com recortes), Confrontos, Histórico de posição, Palpites e Previsão estatística — alimentado por arquivos JSON gerados a partir da **base oficial do projeto: o banco SQLite do coletor FlashScore** (`brasileirao.db`).
 
-- `python rodar_api.py` consulta a API, calcula tudo e grava os JSON em `data/<ano>/`.
+- O **coletor** (projeto separado, `flashscore_brasileirao.py`) baixa cada jogo e grava no banco assim que termina.
+- `python atualizar_painel.py` lê o banco, calcula tudo e grava os JSON em `data/<ano>/`. Com `--publicar`, faz commit e push de `data/`; com `--coletar`, roda antes o coletor para baixar os jogos novos.
+- O painel **não consome nenhuma API**: `rodar_api.py` só lê o banco local (o nome do script ficou por compatibilidade).
 - **Vários anos**: o seletor "Temporada" no topo troca entre as temporadas geradas (ex.: 2026 encerrada e 2027 em pré-temporada).
-- `index.html` lê esses JSON. O navegador **nunca** chama a API (a chave fica protegida e não há problema de CORS).
-- Uma GitHub Action roda o script sozinha (a cada 30 min em dias de jogo, 1x por dia nos demais) e publica os dados.
+- `index.html` lê esses JSON; o navegador não acessa o banco nem a internet para buscar dados.
+- A GitHub Action só roda os testes. Os dados são atualizados no computador onde está o banco.
 
 > As previsões são estimativas probabilísticas, não garantias, e não constituem recomendação de apostas.
 
-**Primeira vez aqui?** Vá direto para a seção [2. Primeiro uso](#2-primeiro-uso-passo-a-passo). Em 5 minutos, sem chave de API, você vê o painel funcionando com dados fictícios.
+**Primeira vez aqui?** Vá direto para a seção [2. Primeiro uso](#2-primeiro-uso-passo-a-passo). Em 5 minutos, sem o banco, você vê o painel funcionando com dados fictícios (modo demo).
 
 ---
 
 ## 1. Estrutura
 
 ```
-rodar_api.py              # comando único: ingestão → classificação → vagas → modelo → simulação → histórico
+atualizar_painel.py       # comando do dia a dia: banco → painel (→ publicar, com --publicar; coletor antes, com --coletar)
+rodar_api.py              # gera o painel: leitura do banco → classificação → vagas → modelo → simulação → histórico
 providers/                # camada de provedores (troca de fonte sem mexer no resto)
-  base.py                 #   interface comum, esquema normalizado, cache, HTTP com retry/backoff/429
-  api_football.py         #   provedor principal (API-Football / API-Sports)
-  football_data.py        #   alternativa gratuita (football-data.org)
-  demo.py                 #   temporada fictícia completa (sem chave)
+  base.py                 #   interface comum e esquema normalizado
+  flashscore.py           #   fonte oficial: banco SQLite do coletor FlashScore (somente leitura)
+  demo.py                 #   temporada fictícia completa (sem banco)
 classificacao.py          # desempate oficial (versão de referência; espelhada no index.html)
 vagas.py                  # motor de vagas (Libertadores, Sul-Americana, rebaixamento)
 competicoes.py            # estado das copas (Libertadores, Sul-Americana, Copa do Brasil)
@@ -36,7 +38,7 @@ previsoes.py              # registro imutável das previsões e snapshots de pro
 backtest.py               # calibração walk-forward (Brier, log loss) e ajuste de pesos
 gerar_preview.py          # painel em arquivo único, com dados embutidos (para compartilhar)
 calendario.py             # tabela de jogos provisória da pré-temporada (antes da CBF divulgar a oficial)
-config/                   # vagas.json, modelo.json, overrides.json, provedor.json, temporadas.json (editáveis)
+config/                   # vagas.json, modelo.json, overrides.json, provedor.json, temporadas.json, clubes.json (editáveis)
 data/                     # gerado pelo script (vem com dados do modo demo para você já ver o site)
   temporadas.json         #   índice dos anos que o seletor do site mostra
   escudos.json            #   brasões em base64, um arquivo só para todos os anos
@@ -44,7 +46,7 @@ data/                     # gerado pelo script (vem com dados do modo demo para 
   2026/, 2027/ …          #   arquivos do painel de cada temporada
 tests/                    # pytest (desempate, vagas, paridade Python × JS, modelo, provedores, pipeline)
 index.html                # o site inteiro (HTML + CSS + JS puro, sem build)
-.github/workflows/atualizar.yml
+.github/workflows/testes.yml   # testes a cada push
 ```
 
 ## 2. Primeiro uso (passo a passo)
@@ -94,120 +96,88 @@ python -m pytest -q tests
 ```
 O esperado é que todos passem. Sem Node.js instalado, o resultado é `40 passed, 3 skipped`: os 3 testes pulados são os de paridade com o JavaScript.
 
-### 2.4 Obter a chave da API (passo a passo)
+### 2.4 Ligar o painel ao banco do FlashScore
 
-O painel funciona sem chave, no modo demo. A chave só é necessária para trocar os dados fictícios pelos reais. Ela é **gratuita** para começar e não pede cartão de crédito.
+O banco é gerado pelo coletor (projeto `flashscore_brasileirao`, veja o `MANUAL.md` dele). Este painel só **lê** o banco, nunca o altera.
 
-**a) Criar a conta e copiar a chave**
-
-1. Acesse **https://dashboard.api-football.com** e clique em *Sign up*. Use o seu e-mail e confirme o cadastro pelo link que chega na caixa de entrada (confira também o spam).
-2. Entre no painel. O plano **Free** já vem ativo: 100 requisições por dia, zeradas à meia-noite UTC (21h de Brasília).
-3. Copie a chave em **Account → My Access**. É um texto longo de letras e números.
-4. Guarde a chave como uma senha: **nunca** a cole no `index.html`, em issues, prints ou mensagens. Quem tiver a chave gasta a sua cota.
-
-> Use o cadastro direto no site da API-Football (dashboard.api-football.com), não o da RapidAPI. As chaves são diferentes e o script usa o endereço direto (`v3.football.api-sports.io`).
-
-**b) Colocar a chave no projeto (no seu computador)**
-
-1. Na pasta do projeto, crie o arquivo `.env` a partir do modelo:
+1. Na pasta do painel, crie o `.env` a partir do modelo:
    - Windows (PowerShell): `Copy-Item .env.example .env` e depois `notepad .env`
-   - macOS / Linux: `cp .env.example .env` e abra o arquivo num editor
-2. Cole a chave na linha `API_FOOTBALL_KEY=` (sem espaços nem aspas): `API_FOOTBALL_KEY=abc123...`
-3. Salve. O `.env` está no `.gitignore` e **não vai para o GitHub**. Antes de qualquer commit, confira com `git status` que ele não aparece na lista.
+   - macOS / Linux: `cp .env.example .env`
+2. Preencha os dois caminhos (sem aspas):
+   ```
+   FLASHSCORE_DB=C:\caminho\do\coletor\dados\brasileirao.db
+   FLASHSCORE_COLETOR=C:\caminho\do\coletor
+   ```
+3. Salve. O `.env` está no `.gitignore` e **não vai para o GitHub** (os caminhos são do seu computador).
 
-**c) Testar a chave**
-
-```bash
-python rodar_api.py --temporada 2026 --verbose
-```
-
-A primeira coisa que o script faz é checar a conta (`/status`) e se a temporada está liberada no seu plano (`/leagues?id=71&season=2026`). As respostas possíveis:
+Teste: `python rodar_api.py --temporada 2026 --verbose`. A primeira linha do log mostra o banco, quantos jogos ele tem na temporada e a data da última importação.
 
 | O que aparece | O que significa | O que fazer |
 |---|---|---|
-| `API-Football: plano=Free, uso hoje=N/100, liga=71` e o script segue | chave válida e temporada liberada | nada: siga para a seção 2.5 |
-| `Chave ausente` | o `.env` não foi criado ou está com outro nome | repita o passo b (o arquivo se chama exatamente `.env`) |
-| `Acesso negado (401/403)` ou `recusou …: token: …` | chave copiada errada ou com espaço | copie de novo em *My Access* e confira o `.env` |
-| `recusou …: plan: …` ou `Temporada … não está disponível no seu plano` | o plano gratuito não cobre esse ano | veja "Limites do plano gratuito" abaixo |
-| `cota da API esgotada` ou `Orçamento desta execução esgotado` (o script termina com código 2) | as requisições do dia (ou da execução) acabaram | rode de novo depois das 21h de Brasília: o cache guarda o que já veio, então ele continua de onde parou |
+| `FlashScore (banco local): ... | 380 jogos de 2026` | banco encontrado | nada: siga para a seção 2.5 |
+| `Banco do FlashScore não configurado` | falta `FLASHSCORE_DB` no `.env` | repita o passo 2 |
+| `Banco do FlashScore não encontrado em ...` | caminho errado | confira o caminho do `brasileirao.db` |
+| `A temporada ... ainda não tem jogos no banco` | o coletor ainda não baixou esse ano | rode o coletor; se for pré-temporada, o painel usa `config/temporadas.json` |
 
-**d) Limites do plano gratuito (e quando vale pagar)**
-
-- **100 requisições por dia** (o script para sozinho em 90 por execução, em `config/provedor.json` → `limite_execucao`).
-- A **primeira carga é a mais cara**: lista de jogos, detalhes (20 jogos por chamada, ≈ 19 chamadas para 380 jogos), elencos, desfalques, outras competições e o histórico, com uma chamada por temporada passada. No plano gratuito ela pode levar **2 ou 3 dias**: rode uma vez por dia até o aviso de cota sumir. Depois disso, o dia a dia cabe folgado na cota, porque o cache (`cache/`) só busca o que mudou.
-- **Alcance histórico:** a API-Football diz que a diferença entre os planos é o volume e o alcance histórico. O gratuito cobre temporadas recentes. Se um ano não estiver liberado, o script avisa, anota em `data/historico/_indisponiveis.json` (tenta de novo em 7 dias) e a régua usa os anos que houver.
-- **Plano Pro** (cerca de US$ 19/mês, 7.500 requisições/dia): carrega tudo numa execução só e libera o histórico completo desde 2006. Dá para assinar por um mês, fazer a carga inicial (histórico + `--reconstruir`) e voltar para o gratuito: o que já foi baixado fica salvo em `data/historico/`.
-- **Alternativa 100% gratuita:** o **football-data.org** cobre o Brasileirão Série A no plano gratuito (10 requisições/min). Cadastre-se em https://www.football-data.org/client/register, coloque a chave em `FOOTBALL_DATA_KEY=` no `.env` e rode com `--provedor football_data`. Ela traz menos coisas: sem estatísticas de jogadores, desfalques e outras competições. A tela avisa o que ficou de fora.
-
-**e) Levar a chave para o GitHub (só quando for publicar)**
-
-No repositório: **Settings → Secrets and variables → Actions → New repository secret**, nome `API_FOOTBALL_KEY`, valor = a chave. É assim que a automação (seção 2.7) usa a chave sem que ela apareça no código.
-
-### 2.5 Rodar com dados reais
+### 2.5 Uso do dia a dia (a cada jogo ou rodada)
 
 ```bash
-python rodar_api.py --temporada 2026 2027 --reconstruir   # uma vez: 2026 inteira, rodada a rodada, + 2027
-python rodar_api.py                    # dia a dia: só a temporada "padrao" de config/temporadas.json (2027)
-python backtest.py                     # calibra o modelo nas temporadas passadas (rode de vez em quando)
+python atualizar_painel.py --publicar     # gera o painel com o que está no banco e publica no GitHub Pages
 ```
+
+O comando faz, em ordem:
+
+1. **Coletor** (só com `--coletar`; `FLASHSCORE_COLETOR`): `descobrir` e `extrair` da temporada. Só os jogos que ainda não foram baixados são abertos, e cada um vai para o banco assim que termina.
+2. **Painel**: `rodar_api.py --temporada <ano>`, que lê o banco e regrava `data/<ano>/`.
+3. **Publicar** (só com `--publicar`): `git add data/`, commit e push. Só a pasta `data/` entra no commit.
+
+| Objetivo | Comando |
+|---|---|
+| Só gerar o painel com o que já está no banco | `python atualizar_painel.py` |
+| Baixar os jogos novos antes de gerar | `python atualizar_painel.py --coletar` |
+| Outra temporada | `python atualizar_painel.py --temporada 2027` |
+| Coletar sem mostrar o navegador | `--coletar --oculto` |
+| Recalcular as previsões das rodadas passadas | `python rodar_api.py --temporada 2026 --reconstruir` |
+| Calibrar o modelo nas temporadas passadas | `python backtest.py` (de vez em quando) |
 
 **Como funcionam os vários anos**
 
 - Cada ano tem a sua pasta `data/<ano>/` e entra no seletor do site. O ano aberto por padrão é o `"padrao"` de `config/temporadas.json`.
-- Os anos anteriores ao escolhido são baixados **uma vez** e guardados compactos em `data/historico/<ano>.json`. Nas execuções seguintes, saem do disco, sem requisição. Uma temporada encerrada do próprio painel (ex.: 2026) vira histórico automaticamente.
-- `--reconstruir` refaz as previsões de cada rodada já disputada **usando só o que se sabia antes dela**. Essas previsões ficam marcadas como *reconstruídas (retrospectivas)*, separadas das feitas ao vivo. É assim que 2026 ganha o acompanhamento rodada a rodada mesmo sem o painel ter rodado durante o ano.
-- **Pré-temporada:** enquanto a API não tiver os jogos de 2027, os 20 clubes vêm de `config/temporadas.json`: os de 2026, menos os que caíram (`saem`) e mais os que subiram (`entram`). A tabela de jogos é **provisória** (sorteio em turno e returno, avisado na tela) e é trocada sozinha pela oficial assim que a API publicar. Confira os nomes em `saem`/`entram` com a grafia da API.
-- **Plano da API:** com o plano gratuito, a API-Football pode não liberar 2026 inteira nem os anos antigos. O script avisa qual temporada ficou de fora; o painel funciona com o que houver.
-
-Opções: `--provedor football_data` (alternativa gratuita, precisa de `FOOTBALL_DATA_KEY`), `--forcar` (ignora o cache), `--reconstruir` (recalcula rodadas passadas, rotulado como retrospectivo), `--simulacoes N`, `--verbose` (log detalhado).
-
-A **primeira execução com dados reais demora mais e consome mais requisições**, porque baixa o histórico. As seguintes usam o cache (`cache/`) e buscam só o que mudou.
+- Os anos anteriores ao escolhido saem do banco e ficam compactos em `data/historico/<ano>.json` (o banco começa em 2022: `config/provedor.json` → `historico.inicio`). Uma temporada encerrada do próprio painel vira histórico automaticamente.
+- `--reconstruir` refaz as previsões de cada rodada já disputada **usando só o que se sabia antes dela**. Elas ficam marcadas como *reconstruídas (retrospectivas)*.
+- **Temporada em andamento:** o banco só tem jogos disputados. Os confrontos que faltam (turno e returno) entram como agendados, com **rodada e data estimadas** (aviso na tela), até a temporada terminar.
+- **Pré-temporada:** enquanto o banco não tiver jogos do ano, os 20 clubes vêm de `config/temporadas.json`: os do ano-base, menos os que caíram (`saem`) e mais os que subiram (`entram`). Clubes que nunca jogaram a Série A no banco (ex.: Novorizontino, Vila Nova) ficam em `config/clubes.json` → `fora_do_banco`. A tabela de jogos é **provisória** e some sozinha quando os jogos chegarem ao banco.
 
 ### 2.5.1 Conferir no seu computador antes de publicar
 
-Nada precisa ir para o GitHub para você ver o painel com os dados reais:
-
 ```bash
-python rodar_api.py --temporada 2026 2027 --reconstruir   # gera data/2026 e data/2027 com os dados da API
-python -m http.server 8000                                # deixe aberto e acesse http://localhost:8000
+python atualizar_painel.py                # gera data/ com o que está no banco
+python -m http.server 8000                # deixe aberto e acesse http://localhost:8000
 ```
 
-- Troque de ano pelo seletor **Temporada**, no topo. Confira a tabela final de 2026 (campeão e rebaixados), a pré-temporada de 2027 (quem saiu e quem chegou), a régua (aba 1) e o Laboratório de acerto (aba 5).
-- Para ver no celular, na mesma rede Wi-Fi: `python -m http.server 8000 --bind 0.0.0.0` e acesse `http://IP-DO-COMPUTADOR:8000` (o IP aparece com `ipconfig` no Windows). Se o Windows perguntar, permita o acesso só na rede privada.
+- Troque de ano pelo seletor **Temporada**, no topo.
+- Para ver no celular, na mesma rede Wi-Fi: `python -m http.server 8000 --bind 0.0.0.0` e acesse `http://IP-DO-COMPUTADOR:8000` (o IP aparece com `ipconfig` no Windows).
 - Para mandar para alguém conferir sem servidor: `python gerar_preview.py` cria `preview.html` (arquivo único, abre com dois cliques).
-- Se algo estiver errado (ex.: nome de clube diferente em `config/temporadas.json`), corrija e rode o script de novo. As requisições já feitas ficam no cache.
-- **Antes da primeira carga real**, apague as pastas do demo para não publicar dados fictícios junto: `data/2026`, `data/2027`, `data/historico` e `data/temporadas.json`. No Windows (PowerShell): `Remove-Item -Recurse data\2026, data\2027, data\historico, data\temporadas.json`. Elas são recriadas pelo script. Para voltar ao demo depois: `python rodar_api.py --demo --temporada 2026 2027`.
 
 ### 2.6 Publicar no GitHub Pages
 
-1. Crie um repositório vazio no GitHub e envie esta pasta. O `.gitignore` já impede que `.env`, `cache/` e `preview.html` subam.
-   ```bash
-   git add .
-   git commit -m "Painel do Brasileirão"
-   git branch -M main
-   git remote add origin https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
-   git push -u origin main
-   ```
-   Antes do commit, confira com `git status` que o `.env` **não** aparece na lista.
+1. Envie esta pasta para um repositório no GitHub. O `.gitignore` já impede que `.env`, `cache/` e `preview.html` subam. Antes do commit, confira com `git status` que o `.env` **não** aparece na lista.
 2. **Settings → Pages → Build and deployment**: *Deploy from a branch*, branch `main`, pasta `/ (root)`.
-3. O endereço aparece na mesma tela (algo como `https://seu-usuario.github.io/seu-repositorio/`). A primeira publicação leva de 1 a 2 minutos.
+3. O endereço aparece na mesma tela (algo como `https://seu-usuario.github.io/seu-repositorio/`).
 
-### 2.7 Automação (GitHub Actions)
+Depois disso, cada `python atualizar_painel.py --publicar` atualiza o site em 1 ou 2 minutos.
 
-1. **Settings → Secrets and variables → Actions → New repository secret**: nome `API_FOOTBALL_KEY`, valor = sua chave. (Se usar a alternativa: `FOOTBALL_DATA_KEY`.)
-2. Opcional, em *Variables*: `PROVEDOR` (`api_football` ou `football_data`). O ano vem de `config/temporadas.json` (`"padrao"`). `TEMPORADA` só é necessária para forçar outro.
-3. **Settings → Actions → General → Workflow permissions**: marque *Read and write permissions*.
-4. Pronto. A aba **Actions** mostra cada execução. O botão *Run workflow* roda na hora, com as opções de reconstruir e de escolher os anos (ex.: `2026 2027`).
+### 2.7 GitHub Actions
 
-O cache das respostas da API é guardado entre execuções (`actions/cache`), por isso cada rodada da Action busca só o que mudou.
+`.github/workflows/testes.yml` roda os testes a cada push. A Action **não atualiza dados**: ela não tem acesso ao banco do seu computador.
 
-### 2.8 Depois de configurado: o que fazer de vez em quando
+### 2.8 De vez em quando
 
-- **Nada, no dia a dia**: a Action atualiza os dados e o site sozinha.
 - **Uma vez por mês (ou quando mudar algo no modelo)**: `python backtest.py`, para recalibrar os pesos, e depois um commit do `config/modelo.json`.
-- **Quando a API não souber de algo** (portões fechados, jogo adiado, lesão não informada, chaveamento de copa): edite `config/overrides.json` (seção 8).
+- **Quando a fonte não souber de algo** (portões fechados, jogo adiado, chaveamento de copa, brasão de clube novo): edite `config/overrides.json` (seção 8).
+- **Clube novo na Série A**: confira sigla, estádio e cores em `config/clubes.json`.
 - **Quando sair o regulamento de 2027**: revise `config/vagas.json` (seção 6, "Pendências").
-- **Na virada de ano** (ex.: fim de 2027): em `config/temporadas.json`, mude `"padrao"` para 2028 e crie a entrada de 2028 com `base`, `saem` e `entram`. Depois rode `python rodar_api.py --temporada 2027 2028`.
+- **Na virada de ano** (ex.: fim de 2027): em `config/temporadas.json`, mude `"padrao"` para 2028 e crie a entrada de 2028 com `base`, `saem` e `entram`. Depois rode `python atualizar_painel.py --temporada 2027 2028`.
 
 ## 3. Guia rápido do painel
 
@@ -220,6 +190,15 @@ O cache das respostas da API é guardado entre execuções (`actions/cache`), po
 | **5. Previsão estatística** | Próximos jogos, Temporada (Monte Carlo), Cenários "E se…", Evolução, Histórico de previsões, Régua histórica, **Laboratório de acerto** e Qualidade do modelo. | Passe o mouse (ou toque) nos **ⓘ** para ver como cada número é calculado. No fim da aba, o rodapé **"Como os cálculos são feitos"** traz o método completo, com as seções da visão atual já abertas. |
 
 ## 4. Mudanças recentes
+
+### 26/12/2026: fonte oficial passa a ser o banco do FlashScore
+
+- **Sem API:** os provedores API-Football e football-data.org saíram. O painel lê o banco SQLite do coletor FlashScore (`providers/flashscore.py`), em modo somente leitura.
+- **Mais dados reais:** estatísticas de jogo, eventos (gols, assistências, cartões), escalações com minutos e desfalques por lesão, que o football-data.org não tinha. O desempate por cartões passa a valer.
+- **Histórico 2022–2025** vem do banco.
+- **`atualizar_painel.py`**: um comando para gerar o painel e, se pedido, coletar antes (`--coletar`) e publicar depois (`--publicar`).
+- **GitHub Action** só roda os testes; a atualização dos dados é feita no computador onde está o banco.
+- **Ids novos** (do FlashScore): `config/overrides.json` e `data/escudos.json` foram convertidos; `config/clubes.json` guarda sigla, estádio e cores. As previsões de 2026 foram recalculadas como retrospectivas (`--reconstruir`).
 
 ### 03/12/2026: várias temporadas, régua de pontos e laboratório de acerto
 
@@ -252,22 +231,23 @@ O cache das respostas da API é guardado entre execuções (`actions/cache`), po
 - **Confrontos:** brasões organizados em duas prateleiras de 10, na ordem da tabela, com posição, pontos e faixa da zona em cada cartão.
 - **Previsão estatística:** tooltips ⓘ explicando os cálculos (probabilidades, gols esperados, placar mais provável, confiança, retrospecto, explicação por fator, colunas da simulação, mapa de posições, pesos, métricas de acerto, calibração, régua e backtest) e rodapé "Como os cálculos são feitos", com os valores atuais do modelo.
 
-## 5. Fontes de dados e orçamento de requisições
+## 5. Fonte de dados
 
-**SofaScore e Flashscore não são usados**: não têm API pública oficial, os endpoints mudam sem aviso, têm bloqueio anti-bot e raspar costuma violar os termos de uso.
+A fonte oficial é o banco SQLite do coletor FlashScore (`brasileirao.db`). O painel só o lê, nunca altera, e não chama nenhuma API.
 
-| Dado | API-Football | football-data.org (grátis) |
-|---|---|---|
-| Calendário, placares, classificação | ✓ | ✓ (com atraso) |
-| Estatísticas (posse, chutes, escanteios, faltas) | ✓ | ✗ — aviso na tela |
-| Eventos (gols, cartões) e jogadores | ✓ | ✗ — cartões ficam zerados no desempate |
-| Lesionados, transferências | ✓ | ✗ |
-| Forma em outras competições | ✓ | parcial |
-| Libertadores / Sul-Americana / Copa do Brasil | ✓ | só Libertadores (resto via `overrides.json`) |
+| Dado | Banco FlashScore |
+|---|---|
+| Placares, rodadas, datas | ✓ (jogos disputados) |
+| Estatísticas (posse, chutes, chutes no alvo, escanteios, faltas, cartões) | ✓ |
+| Eventos (gols, gols contra, pênaltis, cartões, assistências) | ✓ |
+| Escalações, minutos jogados, posições | ✓ |
+| Desfalques (indisponíveis do último jogo de cada clube) | ✓ (suspensões são calculadas pelos cartões) |
+| Histórico de temporadas | ✓ desde 2022 |
+| Jogos futuros | ✗ — estimados (temporada em andamento) ou tabela provisória (pré-temporada) |
+| Forma em outras competições, Libertadores, Sul-Americana, Copa do Brasil | ✗ — via `config/overrides.json` |
+| Transferências | ✗ |
 
-**Economia de chamadas** (API-Football): a lista de partidas sai em 1 chamada; os detalhes vêm em lotes de 20 jogos com `GET /fixtures?ids=…` (380 jogos ≈ 19 chamadas no ano, contra 760 a 1.140 se fosse endpoint por endpoint). Se o seu plano não trouxer os detalhes nesse lote, ligue `usar_endpoints_individuais` em `config/provedor.json`. O retrospecto entre clubes é calculado do histórico já baixado (a API só é chamada para os jogos da próxima rodada).
-
-Estimativa num dia de jogo com os tempos de cache padrão: ~65 a 75 chamadas (lista de partidas a cada execução, detalhes dos jogos encerrados, forma externa 1x/dia, rankings e copas 2x/dia). Cabe no plano gratuito com folga pequena; no primeiro dia, o download do histórico consome mais. Cada execução imprime no log e grava em `meta.json` quantas chamadas fez e em quais endpoints. Os limites ficam em `config/provedor.json` (`limite_execucao`, `ttl_horas`, `intervalo_seg`).
+**Ids:** o FlashScore identifica clubes, jogos e jogadores por códigos de 8 caracteres (ex.: `hMn9FTbH`). O painel usa ids numéricos, então cada código vira um número fixo (base 62). O código original aparece como `flashscore_id` em `data/<ano>/times.json` e `partidas.json`, e pode ser usado como chave em `config/overrides.json`.
 
 ## 6. Regras da tabela e das vagas
 
@@ -286,7 +266,7 @@ Ficaram configuráveis em `config/vagas.json`, sem decisão no código:
 5. Quantas vagas da Sul-Americana e onde começam (hoje: 6, logo após a última vaga da Libertadores).
 6. Em que fase os clubes da Série A entram na Copa do Brasil (`fase_entrada_serie_a`, hoje 5).
 
-Regra de suspensão usada (`desfalques.py`): 3º amarelo acumulado = 1 jogo; vermelho = pelo menos 1 jogo (penas maiores do STJD não vêm da API — use `overrides.json`); amarelos do jogo da expulsão não acumulam. Confirme no regulamento.
+Regra de suspensão usada (`desfalques.py`): 3º amarelo acumulado = 1 jogo; vermelho = pelo menos 1 jogo (penas maiores do STJD não vêm da fonte — use `overrides.json`); amarelos do jogo da expulsão não acumulam. Confirme no regulamento.
 
 ## 7. Modelo de previsão (aba 5)
 
@@ -316,9 +296,9 @@ Regra de suspensão usada (`desfalques.py`): 3º amarelo acumulado = 1 jogo; ver
 
 - `partidas.<id>.mando`: `portoes_fechados`, `neutro` ou `torcida_unica` (muda o fator casa).
 - `partidas.<id>.nova_data` / `status`: jogo adiado com nova data.
-- `desfalques`: jogadores fora que a API não conhece (`time_id`, `jogador`, `motivo`, `ate`).
-- `competicoes_externas`: chaveamento ou campeão quando a API não traz (exemplos no próprio arquivo).
-- `clubes`: corrige **nome, sigla e brasão** que a fonte manda errado. Vale para todos os anos (inclusive o histórico) e é reaplicado a cada atualização, então a API nunca desfaz a correção.
+- `desfalques`: jogadores fora que a fonte não conhece (`time_id`, `jogador`, `motivo`, `ate`).
+- `competicoes_externas`: chaveamento ou campeão das copas (a fonte só tem a Série A) (exemplos no próprio arquivo).
+- `clubes`: corrige **nome, sigla e brasão** que a fonte manda errado. Vale para todos os anos (inclusive o histórico) e é reaplicado a cada atualização, então a fonte nunca desfaz a correção.
 
 ```json
 "clubes": {
@@ -341,15 +321,16 @@ Cobrem: os 7 critérios de desempate (incluindo confronto direto ignorado com tr
 
 ## 10. O que ficou de fora ou degradado (limitações da fonte de dados)
 
-- **Temporada 2027 e histórico ainda não validados com a chave real**: o script checa na primeira execução.
-- **football-data.org**: sem cartões, estatísticas, escalações, lesionados e transferências; o desempate por cartões fica sem efeito e as telas mostram aviso. Copa do Brasil e Sul-Americana só via `overrides.json`.
-- **Viagens** no fator de cansaço usam "jogos fora nos últimos 14 dias" como aproximação (a API não dá distâncias).
+- **Jogos futuros**: o banco só tem jogos disputados. Na temporada em andamento, os jogos restantes têm rodada e data estimadas; na pré-temporada, a tabela é provisória.
+- **Copas e forma externa**: o banco só tem a Série A. Libertadores, Sul-Americana e Copa do Brasil (vagas extras) entram por `config/overrides.json`; o fator "outras competições" fica neutro.
+- **Desfalques**: são os indisponíveis informados no último jogo de cada clube (o FlashScore não dá previsão de retorno).
+- **Brasões** de clubes novos não vêm do banco: use `escudo` em `config/overrides.json` (sem brasão, o site mostra "—").
+- **Viagens** no fator de cansaço usam "jogos fora nos últimos 14 dias" como aproximação (a fonte não dá distâncias).
 - **Cansaço** só é aplicado aos jogos dos próximos 10 dias (o calendário das outras copas mais à frente não é conhecido).
 - **Copas na simulação**: com a fase de grupos em andamento, o mata-mata é sorteado sem respeitar grupos; clubes estrangeiros usam Elo padrão (`elo_externo`). É o elo mais frágil do modelo, e o site mostra quanto da probabilidade depende dele.
-- **Clube brasileiro de fora da Série A** nas copas continentais é tratado como estrangeiro (a API não informa o país do clube no jogo).
-- **Retrospecto**: calculado com os jogos de Série A do histórico baixado; via API, só para a próxima rodada.
-- **Fatores sem validação histórica** (outras competições, desfalques, momento do adversário) mantêm os pesos padrão, porque a API não guarda esses dados para temporadas passadas.
-- **Endpoint `teams/statistics`**: não é chamado; tudo o que ele traria é calculado das partidas (economiza 20 chamadas por execução).
+- **Clube brasileiro de fora da Série A** nas copas continentais é tratado como estrangeiro (a fonte não informa o país do clube no jogo).
+- **Retrospecto**: calculado com os jogos de Série A do histórico do banco (desde 2022).
+- **Fatores sem validação histórica** (outras competições, desfalques, momento do adversário) mantêm os pesos padrão.
 - **Exportação PNG/PDF** precisa de internet na primeira visita (html2canvas e jsPDF vêm do cdnjs); depois fica no cache do navegador.
 
 ## 11. Problemas comuns
@@ -361,7 +342,9 @@ Cobrem: os 7 critérios de desempate (incluindo confronto direto ignorado com tr
 | Erro ao ativar o `.venv` no PowerShell | política de execução: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
 | Porta 8000 ocupada | use outra: `python -m http.server 8080` e abra `http://localhost:8080` |
 | Painel não mostra as mudanças mais recentes | cache do navegador: recarregue com `Ctrl+F5` (no Mac, `Cmd+Shift+R`) |
-| `Acesso negado (401/403)` | chave errada ou ausente no `.env` / Secret |
-| "Temporada … não está disponível no seu plano" | plano sem acesso à temporada: teste `--temporada 2026` ou `--demo`, ou mude de plano |
-| "Cota da API esgotada" | limite diário atingido; os dados anteriores são mantidos e a próxima execução continua de onde parou |
-| Action falha no `git push` | falta *Read and write permissions* em Settings → Actions |
+| `Banco do FlashScore não configurado / não encontrado` | `FLASHSCORE_DB` ausente ou errado no `.env` |
+| `A temporada … ainda não tem jogos no banco` | rode o coletor (`python atualizar_painel.py`); em pré-temporada é normal |
+| `Coletor não encontrado` | `FLASHSCORE_COLETOR` ausente ou errado no `.env` |
+| O coletor parou com "PAREI: o FlashScore pediu verificação" | espere algumas horas; o painel é gerado com o que já está no banco |
+| `ZoneInfoNotFoundError` (Windows) | rode `pip install -r requirements.txt` (instala o `tzdata`) |
+| `git push` falha no `--publicar` | confira o login do Git e o ramo atual (o Pages publica o `main`) |
