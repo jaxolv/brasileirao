@@ -1,148 +1,570 @@
 {
  "jogadores": {
-  "amarelos": [],
-  "vermelhos": []
+  "amarelos": [
+   {
+    "jogador_id": 29577084189259,
+    "nome": "Juninho Capixaba",
+    "time_id": 161786240783904,
+    "total": 14,
+    "amarelos": 14
+   },
+   {
+    "jogador_id": 37417334141603,
+    "nome": "Matheus Pereira",
+    "time_id": 1644364238482,
+    "total": 13,
+    "amarelos": 13
+   },
+   {
+    "jogador_id": 122393604317034,
+    "nome": "Camilo",
+    "time_id": 160655344594992,
+    "total": 12,
+    "amarelos": 12
+   },
+   {
+    "jogador_id": 84537918263657,
+    "nome": "Gabriel Mercado",
+    "time_id": 195290857915134,
+    "total": 12,
+    "amarelos": 12
+   },
+   {
+    "jogador_id": 204151631679877,
+    "nome": "Nicolás Acevedo",
+    "time_id": 107932468850816,
+    "total": 12,
+    "amarelos": 12
+   },
+   {
+    "jogador_id": 179745877293169,
+    "nome": "Rodrigo Garro",
+    "time_id": 92202052648452,
+    "total": 11,
+    "amarelos": 11
+   },
+   {
+    "jogador_id": 165752703737565,
+    "nome": "Thiago Santos",
+    "time_id": 71363154460112,
+    "total": 11,
+    "amarelos": 11
+   },
+   {
+    "jogador_id": 108613861776021,
+    "nome": "Alix",
+    "time_id": 161786240783904,
+    "total": 10,
+    "amarelos": 10
+   },
+   {
+    "jogador_id": 113262796026638,
+    "nome": "Gomez A.",
+    "time_id": 8586170774291,
+    "total": 10,
+    "amarelos": 10
+   },
+   {
+    "jogador_id": 132222659895108,
+    "nome": "Noriega E.",
+    "time_id": 49372463834185,
+    "total": 10,
+    "amarelos": 10
+   },
+   {
+    "jogador_id": 106623716013677,
+    "nome": "Acosta L.",
+    "time_id": 51071968182232,
+    "total": 9,
+    "amarelos": 9
+   },
+   {
+    "jogador_id": 122925685250452,
+    "nome": "Alan Franco",
+    "time_id": 152357649177991,
+    "total": 9,
+    "amarelos": 9
+   },
+   {
+    "jogador_id": 79472228501576,
+    "nome": "Barreal A.",
+    "time_id": 172753923993673,
+    "total": 9,
+    "amarelos": 9
+   },
+   {
+    "jogador_id": 137958900665258,
+    "nome": "Bernabei A.",
+    "time_id": 195290857915134,
+    "total": 9,
+    "amarelos": 9
+   },
+   {
+    "jogador_id": 131632786432564,
+    "nome": "Emmanuel Martinez",
+    "time_id": 30300728233923,
+    "total": 9,
+    "amarelos": 9
+   },
+   {
+    "jogador_id": 138868228352616,
+    "nome": "Escobar G.",
+    "time_id": 172753923993673,
+    "total": 9,
+    "amarelos": 9
+   },
+   {
+    "jogador_id": 92675438497019,
+    "nome": "Ferraresi",
+    "time_id": 160403434040781,
+    "total": 9,
+    "amarelos": 9
+   },
+   {
+    "jogador_id": 159606924654261,
+    "nome": "Jadson",
+    "time_id": 108498491921414,
+    "total": 9,
+    "amarelos": 9
+   },
+   {
+    "jogador_id": 209707045169319,
+    "nome": "Léo Pereira",
+    "time_id": 115302232746935,
+    "total": 9,
+    "amarelos": 9
+   },
+   {
+    "jogador_id": 107573602166747,
+    "nome": "Moura Neto",
+    "time_id": 181087277606239,
+    "total": 9,
+    "amarelos": 9
+   },
+   {
+    "jogador_id": 159801433298081,
+    "nome": "Neymar",
+    "time_id": 172753923993673,
+    "total": 9,
+    "amarelos": 9
+   },
+   {
+    "jogador_id": 137472340521337,
+    "nome": "Pulgar",
+    "time_id": 115302232746935,
+    "total": 9,
+    "amarelos": 9
+   },
+   {
+    "jogador_id": 139190390658618,
+    "nome": "Ruan Tressoldi",
+    "time_id": 152357649177991,
+    "total": 9,
+    "amarelos": 9
+   },
+   {
+    "jogador_id": 3512398767854,
+    "nome": "Vitor Naum",
+    "time_id": 195290857915134,
+    "total": 9,
+    "amarelos": 9
+   },
+   {
+    "jogador_id": 187534712779708,
+    "nome": "Agustín Canobbio",
+    "time_id": 51071968182232,
+    "total": 8,
+    "amarelos": 8
+   },
+   {
+    "jogador_id": 43412924679904,
+    "nome": "Arthur Dias",
+    "time_id": 108498491921414,
+    "total": 8,
+    "amarelos": 8
+   },
+   {
+    "jogador_id": 140846298415654,
+    "nome": "Fabrício Bruno",
+    "time_id": 1644364238482,
+    "total": 8,
+    "amarelos": 8
+   },
+   {
+    "jogador_id": 496750756431,
+    "nome": "Gabriel",
+    "time_id": 172753923993673,
+    "total": 8,
+    "amarelos": 8
+   },
+   {
+    "jogador_id": 8040496965812,
+    "nome": "Giay A.",
+    "time_id": 152724060434291,
+    "total": 8,
+    "amarelos": 8
+   },
+   {
+    "jogador_id": 85553839782723,
+    "nome": "Gustavo Henrique",
+    "time_id": 172753923993673,
+    "total": 8,
+    "amarelos": 8
+   }
+  ],
+  "vermelhos": [
+   {
+    "jogador_id": 180406682725888,
+    "nome": "Abel Ferreira",
+    "time_id": 152724060434291,
+    "total": 2,
+    "vermelhos": 2
+   },
+   {
+    "jogador_id": 22220209930166,
+    "nome": "André",
+    "time_id": 92202052648452,
+    "total": 2,
+    "vermelhos": 2
+   },
+   {
+    "jogador_id": 160982476423304,
+    "nome": "Carrascal J.",
+    "time_id": 115302232746935,
+    "total": 2,
+    "vermelhos": 2
+   },
+   {
+    "jogador_id": 175286889955420,
+    "nome": "Fabinho",
+    "time_id": 161786240783904,
+    "total": 2,
+    "vermelhos": 2
+   },
+   {
+    "jogador_id": 194143602401267,
+    "nome": "Jorginho",
+    "time_id": 115302232746935,
+    "total": 2,
+    "vermelhos": 2
+   },
+   {
+    "jogador_id": 52533580308926,
+    "nome": "Marçal",
+    "time_id": 160403434040781,
+    "total": 2,
+    "vermelhos": 2
+   },
+   {
+    "jogador_id": 187534712779708,
+    "nome": "Agustín Canobbio",
+    "time_id": 51071968182232,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 210008457011988,
+    "nome": "Agustín Sant'Anna",
+    "time_id": 161786240783904,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 14909043790462,
+    "nome": "Alexander Barboza",
+    "time_id": 160403434040781,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 14909043790462,
+    "nome": "Alexander Barboza",
+    "time_id": 152724060434291,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 108613861776021,
+    "nome": "Alix",
+    "time_id": 161786240783904,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 179718389708827,
+    "nome": "Allan",
+    "time_id": 92202052648452,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 107079044142939,
+    "nome": "Allan",
+    "time_id": 152724060434291,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 195318841888516,
+    "nome": "Andreas Pereira",
+    "time_id": 152724060434291,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 209378631232059,
+    "nome": "Arroyo K.",
+    "time_id": 1644364238482,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 189983370630057,
+    "nome": "Arthur Cabral",
+    "time_id": 160403434040781,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 201506786358554,
+    "nome": "Arthur Gabriel",
+    "time_id": 152724060434291,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 79472228501576,
+    "nome": "Barreal A.",
+    "time_id": 172753923993673,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 137958900665258,
+    "nome": "Bernabei A.",
+    "time_id": 195290857915134,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 139930394098692,
+    "nome": "Borbas T.",
+    "time_id": 152357649177991,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 144566039020492,
+    "nome": "Breno",
+    "time_id": 71363154460112,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 100021113111139,
+    "nome": "Bruno",
+    "time_id": 71363154460112,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 36647928507817,
+    "nome": "Bruno Santos",
+    "time_id": 181087277606239,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 106308570973746,
+    "nome": "Caca",
+    "time_id": 30300728233923,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 14822692672695,
+    "nome": "Carlos Eduardo",
+    "time_id": 181087277606239,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 101064429018044,
+    "nome": "Castro L.",
+    "time_id": 49372463834185,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 166002446365627,
+    "nome": "Cauan Barros",
+    "time_id": 8586170774291,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 21875894326136,
+    "nome": "Cuca",
+    "time_id": 172753923993673,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 102007090335012,
+    "nome": "Cuesta C.",
+    "time_id": 8586170774291,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 72178377548045,
+    "nome": "Danilo",
+    "time_id": 115302232746935,
+    "total": 1,
+    "vermelhos": 1
+   }
+  ]
  },
  "times": [
   {
-   "time_id": 1777,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 172753923993673,
+   "amarelos": 113,
+   "vermelhos": 6,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 51.1
   },
   {
-   "time_id": 1770,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 161786240783904,
+   "amarelos": 102,
+   "vermelhos": 6,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 50.2
   },
   {
-   "time_id": 4286,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 92202052648452,
+   "amarelos": 98,
+   "vermelhos": 6,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 54.8
   },
   {
-   "time_id": 1772,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 49372463834185,
+   "amarelos": 98,
+   "vermelhos": 6,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 47.6
   },
   {
-   "time_id": 4287,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 195290857915134,
+   "amarelos": 97,
+   "vermelhos": 5,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 46.5
   },
   {
-   "time_id": 1779,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 1644364238482,
+   "amarelos": 97,
+   "vermelhos": 4,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 54.8
   },
   {
-   "time_id": 4241,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 160403434040781,
+   "amarelos": 94,
+   "vermelhos": 7,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 47.8
   },
   {
-   "time_id": 1771,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 181087277606239,
+   "amarelos": 92,
+   "vermelhos": 6,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 49.5
   },
   {
-   "time_id": 1783,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 51071968182232,
+   "amarelos": 88,
+   "vermelhos": 3,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 59.1
   },
   {
-   "time_id": 1765,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 9542603685835,
+   "amarelos": 87,
+   "vermelhos": 5,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 43.5
   },
   {
-   "time_id": 1767,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 160655344594992,
+   "amarelos": 87,
+   "vermelhos": 2,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 42.3
   },
   {
-   "time_id": 6684,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 93970504933453,
+   "amarelos": 86,
+   "vermelhos": 4,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 53.0
   },
   {
-   "time_id": 1766,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 30300728233923,
+   "amarelos": 86,
+   "vermelhos": 4,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 44.1
   },
   {
-   "time_id": 4364,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 152724060434291,
+   "amarelos": 85,
+   "vermelhos": 7,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 51.9
   },
   {
-   "time_id": 1769,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 107932468850816,
+   "amarelos": 85,
+   "vermelhos": 4,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 53.6
   },
   {
-   "time_id": 1768,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 108498491921414,
+   "amarelos": 79,
+   "vermelhos": 4,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 47.9
   },
   {
-   "time_id": 6685,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 115302232746935,
+   "amarelos": 76,
+   "vermelhos": 7,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 57.4
   },
   {
-   "time_id": 1776,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 71363154460112,
+   "amarelos": 72,
+   "vermelhos": 8,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 40.6
   },
   {
-   "time_id": 1780,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 8586170774291,
+   "amarelos": 72,
+   "vermelhos": 3,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 54.3
   },
   {
-   "time_id": 1782,
-   "amarelos": 0,
-   "vermelhos": 0,
+   "time_id": 152357649177991,
+   "amarelos": 68,
+   "vermelhos": 6,
    "jogos": 38,
-   "posse_media": null
+   "posse_media": 50.1
   }
  ]
 }
