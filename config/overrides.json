@@ -84,23 +84,136 @@
   }
  ],
  "competicoes_externas": {
-  "_leia_me": "Use quando a API não trouxer o chaveamento. Exemplo de Copa do Brasil definida: {\"status\": \"definido\", \"campeao\": 127, \"vice\": \"BR:Clube da Série B\"}. Exemplo indefinido: {\"status\": \"indefinido\", \"participantes\": [{\"id\": 127, \"nome\": \"Clube\", \"tipo\": \"serie_a\"}, {\"id\": 9001, \"nome\": \"Rival\", \"tipo\": \"ext\", \"elo\": 1650}], \"chaveamento\": [[127, 9001]], \"ida_e_volta\": true, \"final_jogo_unico\": true} Finalistas conhecidos, final ainda não disputada: {\"status\": \"final\", \"finalistas\": [127, 128]} (os dois já ficam classificados quando campeão e vice dão a mesma fase). \"temporada\" limita o cenário àquele ano.",
-  "copa_do_brasil": {
-   "temporada": 2026,
-   "status": "final",
-   "fase": "Final",
-   "finalistas": [
-    1769,
-    1767
-   ],
-   "finalistas_nomes": [
-    "Palmeiras",
-    "Grêmio"
-   ],
-   "campeao": null,
-   "vice": null,
-   "final_jogo_unico": true,
-   "_obs": "Final em jogo único em 06/12/2026 (Mané Garrincha). Depois da final, troque para status 'definido' com campeao/vice."
+  "_leia_me": "Resultado das copas que mexem nas vagas, um bloco por temporada (a fonte de dados só tem a Série A). Campeão/vice da Série A = id do clube (data/<ano>/times.json); clube estrangeiro = \"EXT\"; brasileiro fora da Série A = \"BR:Nome\". Copa definida: {\"status\": \"definido\", \"campeao\": id, \"vice\": id}. Final marcada e não disputada: {\"status\": \"final\", \"finalistas\": [id1, id2]}. Indefinida: {\"status\": \"indefinido\", \"participantes\": [{\"id\": id, \"nome\": \"Clube\", \"tipo\": \"serie_a\"}, {\"id\": 9001, \"nome\": \"Rival\", \"tipo\": \"ext\", \"elo\": 1650}], \"chaveamento\": [[id, 9001]], \"ida_e_volta\": true, \"final_jogo_unico\": true}. O bloco do ano substitui o que a fonte trouxer. As regras de vagas de cada ano ficam em config/vagas.json -> por_temporada.",
+  "2022": {
+   "libertadores": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 115302232746935,
+    "vice": 108498491921414,
+    "campeao_nome": "Flamengo",
+    "vice_nome": "Athletico"
+   },
+   "copa_do_brasil": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 115302232746935,
+    "vice": 92202052648452,
+    "campeao_nome": "Flamengo",
+    "vice_nome": "Corinthians"
+   },
+   "sulamericana": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": "EXT",
+    "vice": 93970504933453,
+    "campeao_nome": "Independiente del Valle (EQU)",
+    "vice_nome": "São Paulo"
+   }
+  },
+  "2023": {
+   "libertadores": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 51071968182232,
+    "vice": "EXT",
+    "campeao_nome": "Fluminense",
+    "vice_nome": "Boca Juniors (ARG)"
+   },
+   "copa_do_brasil": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 93970504933453,
+    "vice": 115302232746935,
+    "campeao_nome": "São Paulo",
+    "vice_nome": "Flamengo"
+   },
+   "sulamericana": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": "EXT",
+    "vice": 14214353643654,
+    "campeao_nome": "LDU (EQU)",
+    "vice_nome": "Fortaleza"
+   }
+  },
+  "2024": {
+   "libertadores": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 160403434040781,
+    "vice": 152357649177991,
+    "campeao_nome": "Botafogo",
+    "vice_nome": "Atlético-MG"
+   },
+   "copa_do_brasil": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 115302232746935,
+    "vice": 152357649177991,
+    "campeao_nome": "Flamengo",
+    "vice_nome": "Atlético-MG"
+   },
+   "sulamericana": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": "EXT",
+    "vice": 1644364238482,
+    "campeao_nome": "Racing (ARG)",
+    "vice_nome": "Cruzeiro"
+   }
+  },
+  "2025": {
+   "libertadores": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 115302232746935,
+    "vice": 152724060434291,
+    "campeao_nome": "Flamengo",
+    "vice_nome": "Palmeiras"
+   },
+   "copa_do_brasil": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 92202052648452,
+    "vice": 8586170774291,
+    "campeao_nome": "Corinthians",
+    "vice_nome": "Vasco"
+   },
+   "sulamericana": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": "EXT",
+    "vice": 152357649177991,
+    "campeao_nome": "Lanús (ARG)",
+    "vice_nome": "Atlético-MG"
+   }
+  },
+  "2026": {
+   "libertadores": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 152724060434291,
+    "vice": "EXT",
+    "campeao_nome": "Palmeiras",
+    "vice_nome": "Estudiantes (ARG)"
+   },
+   "copa_do_brasil": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 152724060434291,
+    "vice": 49372463834185,
+    "campeao_nome": "Palmeiras",
+    "vice_nome": "Grêmio"
+   },
+   "sulamericana": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": "EXT",
+    "vice": 152357649177991,
+    "campeao_nome": "Boca Juniors (ARG)",
+    "vice_nome": "Atlético-MG"
+   }
   }
  }
 }

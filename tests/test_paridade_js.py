@@ -110,3 +110,34 @@ def test_donos_das_competicoes_iguais_em_python_e_js(cfg_vagas):
     js = rodar_js({"partidas": [], "times": [], "tabelas": [], "vagas": [], "donos": casos})
     for caso, res_js in zip(casos, js["donos"]):
         assert donos_das_competicoes(caso["cfg"], caso["comps"]) == res_js
+
+
+def test_regras_da_temporada_iguais_em_python_e_js():
+    from vagas import regras_da_temporada
+    cfg = json.loads((ROOT / "config" / "vagas.json").read_text(encoding="utf-8"))
+    cfg["por_temporada"]["2030"] = {"libertadores": {"max_clubes": 9, "_x": 1}, "rotas": {"sula_campeao": {"ativa": True}}}
+    anos = [2022, 2025, 2026, 2027, 2030, None]
+    script = core_js_source() + """
+const e = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+process.stdout.write(JSON.stringify(e.anos.map(a => Core.regrasDaTemporada(e.cfg, a))));
+"""
+    res = subprocess.run([NODE, "-e", script], input=json.dumps({"cfg": cfg, "anos": anos}), capture_output=True, text=True, encoding="utf-8", timeout=60)
+    assert res.returncode == 0, res.stderr
+    for ano, js in zip(anos, json.loads(res.stdout)):
+        assert regras_da_temporada(cfg, ano) == js, ano
+
+
+def test_vagas_com_rotas_acumuladas_iguais_em_python_e_js():
+    cfg = json.loads((ROOT / "config" / "vagas.json").read_text(encoding="utf-8"))
+    cfg["libertadores"]["acumula_rotas"] = True
+    ordem = list(range(1, 21))
+    rnd = random.Random(3)
+    casos = []
+    for _ in range(80):
+        donos = {r["id"]: rnd.choice([None, "EXT", "BR:Clube", *rnd.sample(ordem, 3)]) for r in cfg["rotas"] if r["ativa"]}
+        rnd.shuffle(ordem)
+        casos.append({"ordem": list(ordem), "cfg": cfg, "donos": donos})
+    js = rodar_js({"partidas": [], "times": [], "tabelas": [], "vagas": casos})
+    for caso, res_js in zip(casos, js["vagas"]):
+        py = json.loads(json.dumps(calcular_vagas(caso["ordem"], caso["cfg"], caso["donos"])))
+        assert py == res_js

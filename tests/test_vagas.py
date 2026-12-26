@@ -187,3 +187,42 @@ def test_override_de_copa_respeita_temporada():
     ov = {"competicoes_externas": {"copa_do_brasil": {"temporada": 2026, "status": "final", "finalistas": [1, 2]}}}
     assert aplicar_overrides({}, ov, 2026)["copa_do_brasil"]["finalistas"] == [1, 2]
     assert "copa_do_brasil" not in aplicar_overrides({}, ov, 2027)
+
+
+def test_override_por_ano_substitui_o_que_veio_da_fonte():
+    from competicoes import aplicar_overrides
+    ov = {"competicoes_externas": {"2024": {"libertadores": {"status": "definido", "campeao": 7, "vice": "EXT"}}}}
+    antigo = {"libertadores": {"status": "definido", "campeao": 1769, "situacao": {"1769": "campeão"}}}
+    out = aplicar_overrides(antigo, ov, 2024)["libertadores"]
+    assert out["campeao"] == 7 and out["situacao"] == {} and out["fonte"].startswith("manual")
+    assert aplicar_overrides({}, ov, 2023) == {}
+
+
+def test_regras_da_temporada_desliga_vice_da_copa_do_brasil(cfg_vagas):
+    from vagas import regras_da_temporada
+    cfg = copy.deepcopy(cfg_vagas)
+    cfg["por_temporada"] = {"2024": {"rotas": {"cdb_vice": {"ativa": False}}, "libertadores": {"max_clubes": 9}}}
+    r24 = regras_da_temporada(cfg, 2024)
+    assert not next(r for r in r24["rotas"] if r["id"] == "cdb_vice")["ativa"]
+    assert r24["libertadores"]["max_clubes"] == 9
+    assert r24["libertadores"]["grupos_tabela"] == cfg["libertadores"]["grupos_tabela"]
+    assert regras_da_temporada(cfg, 2026) is cfg
+    assert next(r for r in cfg["rotas"] if r["id"] == "cdb_vice")["ativa"] == cfg_vagas["rotas"][2]["ativa"]  # não altera o original
+    # só o campeão da Copa do Brasil ganha vaga: o vice fica pela tabela
+    donos = donos_das_competicoes(r24, {"copa_do_brasil": {"status": "definido", "campeao": 15, "vice": 16}})
+    assert "cdb_vice" not in donos
+    res = calcular_vagas(IDS, r24, donos)
+    assert zona_de(res, 15) == "lib_grupos" and zona_de(res, 16) != "lib_grupos"
+
+
+def test_acumula_rotas_clube_com_dois_titulos_abre_duas_vagas(cfg_vagas):
+    # 2022: o Flamengo (5º) ganhou Libertadores e Copa do Brasil; o 8º foi à pré-Libertadores
+    cfg = so_rotas(cfg_vagas, {"lib_campeao", "cdb_campeao"})
+    donos = {"lib_campeao": 5, "cdb_campeao": 5}
+    atual = calcular_vagas(IDS, cfg, donos)
+    assert atual["lib_total"] == 7 and zona_de(atual, 8) == "sula"
+    cfg["libertadores"]["acumula_rotas"] = True
+    antiga = calcular_vagas(IDS, cfg, donos)
+    assert antiga["lib_total"] == 8
+    assert faixa(antiga, "lib_grupos") == [1, 2, 3, 4, 5, 6]
+    assert faixa(antiga, "lib_preliminar") == [7, 8]

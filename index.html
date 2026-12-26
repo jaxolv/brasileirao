@@ -649,6 +649,21 @@ var Core = (function () {
     return [a, fin[0] === a ? fin[1] : fin[0]];
   }
 
+  /** Regras de vagas com os ajustes de por_temporada[ano] (mesma lógica de vagas.regras_da_temporada). */
+  function regrasDaTemporada(cfg, ano) {
+    var aj = ano != null && cfg.por_temporada ? cfg.por_temporada[String(ano)] : null;
+    if (!aj || typeof aj !== 'object') return cfg;
+    function semComentario(o) { var r = {}; Object.keys(o || {}).forEach(function (k) { if (k.charAt(0) !== '_') r[k] = o[k]; }); return r; }
+    var out = Object.assign({}, cfg), rotas = aj.rotas || {};
+    out.rotas = (cfg.rotas || []).map(function (r) { return Object.assign({}, r, semComentario(rotas[r.id])); });
+    Object.keys(aj).forEach(function (k) {
+      if (k === 'rotas' || k.charAt(0) === '_') return;
+      var v = aj[k];
+      out[k] = v && typeof v === 'object' && !Array.isArray(v) && cfg[k] && typeof cfg[k] === 'object' ? Object.assign({}, cfg[k], semComentario(v)) : v;
+    });
+    return out;
+  }
+
   function donosDasCompeticoes(cfg, comps) {
     var donos = {};
     comps = comps || {};
@@ -706,7 +721,8 @@ var Core = (function () {
         return;
       }
       if (!donosRotas[dono]) { donosRotas[dono] = { g: false }; nDonos++; }
-      if (fase === 'grupos' && !donosRotas[dono].g) { donosRotas[dono].g = true; donosComG++; }
+      else if (lib.acumula_rotas) nDonos++; // regra antiga (até 2025): cada rota abre a sua vaga
+      if (fase === 'grupos' && (lib.acumula_rotas || !donosRotas[dono].g)) { donosRotas[dono].g = true; donosComG++; }
       if (donoValido(dono, posicao, rebaixados, cfg)) {
         if (!validos[dono]) { validos[dono] = []; ordemValidos.push(dono); }
         validos[dono].push([r, fase]);
@@ -1018,7 +1034,7 @@ var Core = (function () {
 
   var api = {
     CRITERIOS: CRITERIOS, classificar: classificar, acumular: acumular, ordenar: ordenar, cartoesPartida: cartoesPartida,
-    calcularVagas: calcularVagas, donosDasCompeticoes: donosDasCompeticoes, finalistasClassificados: finalistasClassificados,
+    calcularVagas: calcularVagas, donosDasCompeticoes: donosDasCompeticoes, finalistasClassificados: finalistasClassificados, regrasDaTemporada: regrasDaTemporada,
     matrizPlacar: matrizPlacar, resumoPartida: resumoPartida, simular: simular, simularCopa: simularCopa,
     rng: rng, erroMonteCarlo: erroMonteCarlo
   };
@@ -1236,6 +1252,7 @@ var Core = (function () {
     D.encerradas = D.partidas.filter(function (p) { return p.status === 'encerrado'; });
     D.rodadaAtual = D.meta.rodada_atual || 0;
     D.cap = D.meta.capacidades || {};
+    D.vagasCfg = Core.regrasDaTemporada(D.vagasCfg, D.meta.temporada); // regras do ano (config/vagas.json -> por_temporada)
     D.donos = Core.donosDasCompeticoes(D.vagasCfg, D.competicoes || {});
     D.cacheTabelas = {};
     var enc = D.encerradas.length;
@@ -1712,7 +1729,8 @@ var Core = (function () {
     var info = el('button', { classe: 'btn-icone', type: 'button', 'aria-label': 'Como as vagas foram calculadas', texto: 'ⓘ' });
     comTip(info, function () {
       var out = [el('b', { texto: 'Como as vagas foram calculadas' }), el('br'),
-        'Base pela tabela: ' + D.vagasCfg.libertadores.grupos_tabela + ' na fase de grupos + ' + D.vagasCfg.libertadores.preliminar_tabela + ' na preliminar. Cada clube classificado por copa abre uma vaga a mais; as classificações não se acumulam (duas rotas do mesmo clube contam uma vez)' +
+        'Base pela tabela: ' + D.vagasCfg.libertadores.grupos_tabela + ' na fase de grupos + ' + D.vagasCfg.libertadores.preliminar_tabela + ' na preliminar. Cada clube classificado por copa abre uma vaga a mais; ' +
+          (D.vagasCfg.libertadores.acumula_rotas ? 'nesta temporada as classificações se acumulam (um clube com duas rotas abre duas vagas)' : 'as classificações não se acumulam (duas rotas do mesmo clube contam uma vez)') +
           (D.vagasCfg.libertadores.max_clubes ? ', até o máximo de ' + D.vagasCfg.libertadores.max_clubes + ' clubes brasileiros' : '') + '.', el('br')];
       (D.vagasCfg.rotas || []).forEach(function (r) {
         if (!r.ativa) return;
@@ -1725,7 +1743,9 @@ var Core = (function () {
         else txt = nome(dono);
         out.push('• ' + rotuloOrigem(r.id) + ': ' + txt, el('br'));
       });
-      out.push('Total de vagas do Brasil: ' + vg.lib_total + '. A vaga que um clube teria pela tabela passa para o próximo colocado. O vice da Copa do Brasil herda a vaga direta quando o campeão já tem vaga na fase de grupos.');
+      var viceCdb = (D.vagasCfg.rotas || []).some(function (r) { return r.id === 'cdb_vice' && r.ativa; });
+      out.push('Total de vagas do Brasil: ' + vg.lib_total + '. A vaga que um clube teria pela tabela passa para o próximo colocado.' +
+        (viceCdb ? ' O vice da Copa do Brasil herda a vaga direta quando o campeão já tem vaga na fase de grupos.' : ' Nesta temporada o vice da Copa do Brasil não ganha vaga.'));
       return out;
     });
     var extra = [];

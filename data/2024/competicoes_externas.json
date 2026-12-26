@@ -1,1 +1,47 @@
-{}
+{
+ "libertadores": {
+  "nome": "Libertadores",
+  "final_jogo_unico": true,
+  "participantes": [],
+  "chaveamento": null,
+  "situacao": {},
+  "status": "definido",
+  "fase": "Final",
+  "campeao": 160403434040781,
+  "vice": 152357649177991,
+  "campeao_nome": "Botafogo",
+  "vice_nome": "Atlético-MG",
+  "temporada": 2024,
+  "fonte": "manual (overrides.json)"
+ },
+ "copa_do_brasil": {
+  "nome": "Copa do Brasil",
+  "final_jogo_unico": false,
+  "participantes": [],
+  "chaveamento": null,
+  "situacao": {},
+  "status": "definido",
+  "fase": "Final",
+  "campeao": 115302232746935,
+  "vice": 152357649177991,
+  "campeao_nome": "Flamengo",
+  "vice_nome": "Atlético-MG",
+  "temporada": 2024,
+  "fonte": "manual (overrides.json)"
+ },
+ "sulamericana": {
+  "nome": "Sul-Americana",
+  "final_jogo_unico": true,
+  "participantes": [],
+  "chaveamento": null,
+  "situacao": {},
+  "status": "definido",
+  "fase": "Final",
+  "campeao": "EXT",
+  "vice": 1644364238482,
+  "campeao_nome": "Racing (ARG)",
+  "vice_nome": "Cruzeiro",
+  "temporada": 2024,
+  "fonte": "manual (overrides.json)"
+ }
+}

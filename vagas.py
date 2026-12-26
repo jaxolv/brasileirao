@@ -20,6 +20,29 @@ ZONA_SULA = "sula"
 ZONA_REBAIXAMENTO = "rebaixamento"
 
 
+def regras_da_temporada(cfg: dict, ano) -> dict:
+    """Regras de `config/vagas.json` com os ajustes de `por_temporada[ano]`.
+
+    Ex.: {"2024": {"rotas": {"cdb_vice": {"ativa": false}}}} desliga a vaga do
+    vice da Copa do Brasil em 2024. Outras seções (ex.: "libertadores") são
+    mescladas campo a campo. Não altera `cfg`. Mesma lógica em `Core.regrasDaTemporada`."""
+    ajustes = (cfg.get("por_temporada") or {}).get(str(ano)) if ano is not None else None
+    if not isinstance(ajustes, dict):
+        return cfg
+    out = dict(cfg)
+    rotas = ajustes.get("rotas") or {}
+    out["rotas"] = [{**r, **{k: v for k, v in (rotas.get(r["id"]) or {}).items() if not k.startswith("_")}}
+                    for r in cfg.get("rotas", [])]
+    for chave, valor in ajustes.items():
+        if chave == "rotas" or chave.startswith("_"):
+            continue
+        if isinstance(valor, dict) and isinstance(cfg.get(chave), dict):
+            out[chave] = {**cfg[chave], **{k: v for k, v in valor.items() if not k.startswith("_")}}
+        else:
+            out[chave] = valor
+    return out
+
+
 def _clube_serie_a(dono) -> bool:
     return isinstance(dono, int) and not isinstance(dono, bool)
 
@@ -139,11 +162,16 @@ def _calcular(ordem: list, cfg: dict, donos: dict, indefinidas_na_tabela: bool) 
         if _dono_valido(dono, posicao, rebaixados, cfg):
             donos_validos.setdefault(dono, []).append((rota, fase))
 
-    total = base_lib + len(donos_rotas) + n_indef
+    if lib.get("acumula_rotas"):
+        # regra antiga (até 2025): cada rota abre a sua vaga, mesmo com o mesmo dono
+        total = base_lib + sum(len(rs) for rs in donos_rotas.values()) + n_indef
+        grupos_extra = sum(1 for rs in donos_rotas.values() for _, f in rs if f == "grupos")
+    else:
+        total = base_lib + len(donos_rotas) + n_indef
+        grupos_extra = sum(1 for rs in donos_rotas.values() if any(f == "grupos" for _, f in rs))
     if lib.get("max_clubes"):
         total = min(total, lib["max_clubes"])
-    grupos_total = (lib["grupos_tabela"] + n_indef_grupos
-                    + sum(1 for rs in donos_rotas.values() if any(f == "grupos" for _, f in rs)))
+    grupos_total = lib["grupos_tabela"] + n_indef_grupos + grupos_extra
 
     vagas_tabela = total - len(donos_validos) - indef_total
     pela_tabela = [t for t in ordem if t not in donos_validos and t not in rebaixados][:max(vagas_tabela, 0)]

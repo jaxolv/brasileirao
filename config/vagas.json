@@ -30,6 +30,13 @@
   "fase_entrada_serie_a": 5,
   "_confirmar": "Pendência 6: fase em que os 20 clubes da Série A entram na Copa do Brasil."
  },
+ "por_temporada": {
+  "_leia_me": "Ajustes das regras acima para um ano específico (o resto vale como está). 'rotas' muda campos de uma rota pelo id; outras seções (ex.: 'libertadores') são mescladas campo a campo. Até 2025 só o campeão da Copa do Brasil ia à Libertadores e cada título abria a sua vaga, mesmo do mesmo clube ('acumula_rotas'); a partir de 2026 os dois finalistas da Copa do Brasil vão (se não forem rebaixados) e as classificações não se acumulam.",
+  "2022": {"libertadores": {"acumula_rotas": true}, "rotas": {"cdb_vice": {"ativa": false}}},
+  "2023": {"libertadores": {"acumula_rotas": true}, "rotas": {"cdb_vice": {"ativa": false}}},
+  "2024": {"libertadores": {"acumula_rotas": true}, "rotas": {"cdb_vice": {"ativa": false}}},
+  "2025": {"libertadores": {"acumula_rotas": true}, "rotas": {"cdb_vice": {"ativa": false}}}
+ },
  "rotulos_zona": {
   "lib_grupos": "Libertadores — fase de grupos",
   "lib_preliminar": "Libertadores — fase preliminar",

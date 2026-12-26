@@ -5,10 +5,10 @@
  "status_temporada": "encerrada",
  "tabela_provisoria": false,
  "inicio_previsto": null,
- "atualizado_em": "26/12/2026 15:40",
- "atualizado_em_iso": "2026-12-26T18:40:18Z",
- "agora_referencia": "2026-12-26T18:40:16Z",
- "agora_referencia_br": "26/12/2026 15:40",
+ "atualizado_em": "26/12/2026 16:31",
+ "atualizado_em_iso": "2026-12-26T19:31:18Z",
+ "agora_referencia": "2026-12-26T19:31:14Z",
+ "agora_referencia_br": "26/12/2026 16:31",
  "rodada_atual": 38,
  "proxima_rodada": null,
  "total_rodadas": 38,
@@ -30,12 +30,11 @@
   "confronto_direto": false
  },
  "avisos": [
-  "Fonte FlashScore (banco local): sem forma em outras competições, copas e transferências. Libertadores, Sul-Americana e Copa do Brasil podem ser informadas em config/overrides.json.",
-  "Brasão de Athletico não aplicado: 'config/escudos/atletico-mg.png' não existe ou não é uma imagem PNG/JPG/WebP."
+  "Fonte FlashScore (banco local): sem forma em outras competições, copas e transferências. Libertadores, Sul-Americana e Copa do Brasil podem ser informadas em config/overrides.json."
  ],
  "validacao_classificacao": {
   "status": "sem tabela oficial para comparar"
  },
  "versao_modelo": "e56c4b101e36",
- "duracao_seg": 2.5
+ "duracao_seg": 3.7
 }

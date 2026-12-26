@@ -49,7 +49,7 @@ from providers.flashscore import id_num
 from simulacao import erro_monte_carlo, jogos_restantes, montar_base_simulacao, simular
 from utils import (STATUS_AGENDADO, STATUS_ENCERRADO, TOTAL_RODADAS, data_path, fmt_br, load_config, local_day,
                    log, normalizar_nome, parse_iso, read_json, root_path, to_utc_iso, write_json)
-from vagas import calcular_vagas, donos_das_competicoes
+from vagas import calcular_vagas, donos_das_competicoes, regras_da_temporada
 
 def temporada_padrao() -> int:
     cfg = read_json(utils.config_path("temporadas.json"), {}) or {}
@@ -206,7 +206,7 @@ class Pipeline:
         self.ano = ano
         utils.usar_temporada(ano)
         self.cfg_provedor = load_config("provedor.json")
-        self.cfg_vagas = load_config("vagas.json")
+        self.cfg_vagas = regras_da_temporada(load_config("vagas.json"), ano)
         self.cfg_modelo = load_config("modelo.json")
         self.cfg_temporadas = read_json(utils.config_path("temporadas.json"), {}) or {}
         self.overrides = read_json(utils.config_path("overrides.json"), {}) or {}

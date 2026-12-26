@@ -1,1 +1,47 @@
-{}
+{
+ "libertadores": {
+  "nome": "Libertadores",
+  "final_jogo_unico": true,
+  "participantes": [],
+  "chaveamento": null,
+  "situacao": {},
+  "status": "definido",
+  "fase": "Final",
+  "campeao": 115302232746935,
+  "vice": 108498491921414,
+  "campeao_nome": "Flamengo",
+  "vice_nome": "Athletico",
+  "temporada": 2022,
+  "fonte": "manual (overrides.json)"
+ },
+ "copa_do_brasil": {
+  "nome": "Copa do Brasil",
+  "final_jogo_unico": false,
+  "participantes": [],
+  "chaveamento": null,
+  "situacao": {},
+  "status": "definido",
+  "fase": "Final",
+  "campeao": 115302232746935,
+  "vice": 92202052648452,
+  "campeao_nome": "Flamengo",
+  "vice_nome": "Corinthians",
+  "temporada": 2022,
+  "fonte": "manual (overrides.json)"
+ },
+ "sulamericana": {
+  "nome": "Sul-Americana",
+  "final_jogo_unico": true,
+  "participantes": [],
+  "chaveamento": null,
+  "situacao": {},
+  "status": "definido",
+  "fase": "Final",
+  "campeao": "EXT",
+  "vice": 93970504933453,
+  "campeao_nome": "Independiente del Valle (EQU)",
+  "vice_nome": "São Paulo",
+  "temporada": 2022,
+  "fonte": "manual (overrides.json)"
+ }
+}
