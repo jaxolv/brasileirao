@@ -1,0 +1,185 @@
+{
+ "jogadores": [
+  {
+   "jogador_id": 179745877293169,
+   "nome": "Rodrigo Garro",
+   "time_id": 92202052648452,
+   "assistencias": 11
+  },
+  {
+   "jogador_id": 194313500289990,
+   "nome": "Estêvão",
+   "time_id": 152724060434291,
+   "assistencias": 9
+  },
+  {
+   "jogador_id": 121311205021004,
+   "nome": "Ganso",
+   "time_id": 51071968182232,
+   "assistencias": 7
+  },
+  {
+   "jogador_id": 37417334141603,
+   "nome": "Matheus Pereira",
+   "time_id": 1644364238482,
+   "assistencias": 7
+  },
+  {
+   "jogador_id": 94569825871333,
+   "nome": "Savarino",
+   "time_id": 160403434040781,
+   "assistencias": 7
+  },
+  {
+   "jogador_id": 91856625104986,
+   "nome": "Cauly",
+   "time_id": 107932468850816,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 147819884659300,
+   "nome": "Gérson",
+   "time_id": 115302232746935,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 42278005649543,
+   "nome": "Jean Lucas",
+   "time_id": 107932468850816,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 36560555570176,
+   "nome": "João Lucas",
+   "time_id": 57939082126759,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 51505487303706,
+   "nome": "Lucas Moura",
+   "time_id": 93970504933453,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 189286724532134,
+   "nome": "Pochettino T.",
+   "time_id": 14214353643654,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 137958900665258,
+   "nome": "Bernabei A.",
+   "time_id": 195290857915134,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 153914012738857,
+   "nome": "Cuello",
+   "time_id": 108498491921414,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 147267431187153,
+   "nome": "De Arrascaeta",
+   "time_id": 115302232746935,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 22553739859686,
+   "nome": "Gustavo Scarpa",
+   "time_id": 152357649177991,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 166662247494928,
+   "nome": "Hulk",
+   "time_id": 152357649177991,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 159606924654261,
+   "nome": "Jadson",
+   "time_id": 57939082126759,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 2608635009034,
+   "nome": "Lucas Piton",
+   "time_id": 8586170774291,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 131866692656792,
+   "nome": "Luiz Araújo",
+   "time_id": 115302232746935,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 147705596507383,
+   "nome": "Marcelo Hermes",
+   "time_id": 14574869932701,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 153075344581592,
+   "nome": "Marlon Freitas",
+   "time_id": 160403434040781,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 51496833478948,
+   "nome": "Matheusinho",
+   "time_id": 30300728233923,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 87321155976993,
+   "nome": "Pedro",
+   "time_id": 115302232746935,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 215915863590227,
+   "nome": "Wellington Rato",
+   "time_id": 93970504933453,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 194188663138660,
+   "nome": "William",
+   "time_id": 1644364238482,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 108200969019160,
+   "nome": "Yuri Alberto",
+   "time_id": 92202052648452,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 188946083711071,
+   "nome": "Zapelli B.",
+   "time_id": 108498491921414,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 107535898945310,
+   "nome": "Éverton Ribeiro",
+   "time_id": 107932468850816,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 51368674768505,
+   "nome": "Ademir",
+   "time_id": 107932468850816,
+   "assistencias": 4
+  },
+  {
+   "jogador_id": 30153275422067,
+   "nome": "Alerrandro",
+   "time_id": 30300728233923,
+   "assistencias": 4
+  }
+ ],
+ "fonte": "calculado a partir dos eventos"
+}

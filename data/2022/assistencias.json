@@ -1,0 +1,185 @@
+{
+ "jogadores": [
+  {
+   "jogador_id": 22553739859686,
+   "nome": "Gustavo Scarpa",
+   "time_id": 152724060434291,
+   "assistencias": 12
+  },
+  {
+   "jogador_id": 147267431187153,
+   "nome": "De Arrascaeta",
+   "time_id": 115302232746935,
+   "assistencias": 10
+  },
+  {
+   "jogador_id": 121096208852324,
+   "nome": "Jhon Arias",
+   "time_id": 51071968182232,
+   "assistencias": 9
+  },
+  {
+   "jogador_id": 123185452797619,
+   "nome": "Dudu",
+   "time_id": 152724060434291,
+   "assistencias": 8
+  },
+  {
+   "jogador_id": 56612700653733,
+   "nome": "Ângelo",
+   "time_id": 172753923993673,
+   "assistencias": 7
+  },
+  {
+   "jogador_id": 21883239804156,
+   "nome": "Artur",
+   "time_id": 161786240783904,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 77994856978670,
+   "nome": "Ayrton Lucas",
+   "time_id": 115302232746935,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 65192928991508,
+   "nome": "Dadá Belmonte",
+   "time_id": 153767930579519,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 188425377470386,
+   "nome": "Welington",
+   "time_id": 93970504933453,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 7480453292784,
+   "nome": "de Pena Carlos",
+   "time_id": 195290857915134,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 56474364270156,
+   "nome": "Alef Manga",
+   "time_id": 71363154460112,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 168100710923191,
+   "nome": "Alexandre Alemão",
+   "time_id": 195290857915134,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 151466924184312,
+   "nome": "Diego",
+   "time_id": 153767930579519,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 85023146708301,
+   "nome": "Everton",
+   "time_id": 115302232746935,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 121311205021004,
+   "nome": "Ganso",
+   "time_id": 51071968182232,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 28855651504381,
+   "nome": "Igor Gomes",
+   "time_id": 93970504933453,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 187059236465229,
+   "nome": "Juninho",
+   "time_id": 209505839504118,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 29577084189259,
+   "nome": "Juninho Capixaba",
+   "time_id": 14214353643654,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 138875352679881,
+   "nome": "Marcos Rocha",
+   "time_id": 152724060434291,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 189200170542871,
+   "nome": "Marinho",
+   "time_id": 115302232746935,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 15253197841503,
+   "nome": "Matheus Martins",
+   "time_id": 51071968182232,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 71010565515604,
+   "nome": "Maurício",
+   "time_id": 195290857915134,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 107820035645098,
+   "nome": "Nacho Fernández",
+   "time_id": 152357649177991,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 154447943787340,
+   "nome": "Reinaldo",
+   "time_id": 93970504933453,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 36986163091574,
+   "nome": "Airton",
+   "time_id": 29423237288685,
+   "assistencias": 4
+  },
+  {
+   "jogador_id": 49626917840340,
+   "nome": "Alan Patrick",
+   "time_id": 195290857915134,
+   "assistencias": 4
+  },
+  {
+   "jogador_id": 153914012738857,
+   "nome": "Cuello",
+   "time_id": 108498491921414,
+   "assistencias": 4
+  },
+  {
+   "jogador_id": 64633362554138,
+   "nome": "Daniel Guedes",
+   "time_id": 216632195232902,
+   "assistencias": 4
+  },
+  {
+   "jogador_id": 217915331702576,
+   "nome": "David Terans",
+   "time_id": 108498491921414,
+   "assistencias": 4
+  },
+  {
+   "jogador_id": 49830314494895,
+   "nome": "Fabricio Daniel",
+   "time_id": 71363154460112,
+   "assistencias": 4
+  }
+ ],
+ "fonte": "calculado a partir dos eventos"
+}

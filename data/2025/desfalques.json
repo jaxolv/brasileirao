@@ -1,0 +1,222 @@
+{
+ "152357649177991": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 9
+ },
+ "107932468850816": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 204151631679877,
+    "nome": "Nicolás Acevedo",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 165785855895684
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 5
+ },
+ "160403434040781": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 9
+ },
+ "179620539162511": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 24339207878385,
+    "nome": "Pedro Henrique",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 168193985831592
+   },
+   {
+    "jogador_id": 102115920129063,
+    "nome": "Fernandinho",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 168193985831592
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 7
+ },
+ "92202052648452": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 6
+ },
+ "1644364238482": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 5
+ },
+ "115302232746935": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 9
+ },
+ "51071968182232": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 10
+ },
+ "14214353643654": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 86781056316545,
+    "nome": "Mancuso E.",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 123168020228404
+   },
+   {
+    "jogador_id": 181453686324184,
+    "nome": "Bareiro A.",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 123168020228404
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 12
+ },
+ "49372463834185": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 9773138698503,
+    "nome": "Alysson",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 189374193146163
+   },
+   {
+    "jogador_id": 112853240049526,
+    "nome": "Cuéllar",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 189374193146163
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 9
+ },
+ "195290857915134": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 49626917840340,
+    "nome": "Alan Patrick",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 70902807692072
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 10
+ },
+ "57939082126759": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 6
+ },
+ "181087277606239": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 94865420523725,
+    "nome": "José Aldo",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 38304211506143
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 10
+ },
+ "152724060434291": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 6
+ },
+ "161786240783904": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 138392258865705,
+    "nome": "Isidro Pitta",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 70902807692072
+   },
+   {
+    "jogador_id": 216274521309209,
+    "nome": "Cleiton",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 70902807692072
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 12
+ },
+ "172753923993673": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 11
+ },
+ "71465368731906": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 11
+ },
+ "93970504933453": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 5
+ },
+ "8586170774291": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 42769964191540,
+    "nome": "Hugo Moura",
+    "motivo": "cartão vermelho",
+    "partida_origem": 167016955321638
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 5
+ },
+ "30300728233923": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 8
+ }
+}

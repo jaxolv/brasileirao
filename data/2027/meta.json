@@ -5,10 +5,10 @@
  "status_temporada": "pre_temporada",
  "tabela_provisoria": true,
  "inicio_previsto": "2027-01-27",
- "atualizado_em": "26/12/2026 15:23",
- "atualizado_em_iso": "2026-12-26T18:23:19Z",
- "agora_referencia": "2026-12-26T18:23:10Z",
- "agora_referencia_br": "26/12/2026 15:23",
+ "atualizado_em": "26/12/2026 15:31",
+ "atualizado_em_iso": "2026-12-26T18:31:06Z",
+ "agora_referencia": "2026-12-26T18:30:55Z",
+ "agora_referencia_br": "26/12/2026 15:30",
  "rodada_atual": 0,
  "proxima_rodada": 1,
  "total_rodadas": 38,
@@ -37,5 +37,5 @@
   "status": "sem jogos ainda"
  },
  "versao_modelo": "e56c4b101e36",
- "duracao_seg": 9.1
+ "duracao_seg": 11.4
 }

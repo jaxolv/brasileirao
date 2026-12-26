@@ -1,0 +1,257 @@
+{
+ "209505839504118": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 208163438136650,
+    "nome": "Everaldo",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 195219668068639
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 13
+ },
+ "108498491921414": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 10
+ },
+ "29423237288685": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 195210040204992,
+    "nome": "Willian Maranhão",
+    "motivo": "cartão vermelho",
+    "partida_origem": 195219668068639
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 11
+ },
+ "152357649177991": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 214924131788320,
+    "nome": "Jemerson",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 173892779844289
+   },
+   {
+    "jogador_id": 145625171544873,
+    "nome": "Matías Zaracho",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 173892779844289
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 10
+ },
+ "188121968344739": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 11
+ },
+ "160403434040781": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 5
+ },
+ "179620539162511": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 16
+ },
+ "92202052648452": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 86660428849444,
+    "nome": "Roger Guedes",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 173892779844289
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 11
+ },
+ "71363154460112": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 56474364270156,
+    "nome": "Alef Manga",
+    "motivo": "cartão vermelho",
+    "partida_origem": 137375943033333
+   },
+   {
+    "jogador_id": 49830314494895,
+    "nome": "Fabricio Daniel",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 137375943033333
+   },
+   {
+    "jogador_id": 194262212058971,
+    "nome": "Jesus Trindade",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 137375943033333
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 13
+ },
+ "216632195232902": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 7
+ },
+ "115302232746935": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 6
+ },
+ "51071968182232": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 28865426605306,
+    "nome": "Yago",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 120837754057136
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 10
+ },
+ "14214353643654": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 131382145046189,
+    "nome": "Ze Welison",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 108506473539979
+   },
+   {
+    "jogador_id": 210936303311626,
+    "nome": "Titi",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 108506473539979
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 9
+ },
+ "153767930579519": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 6
+ },
+ "195290857915134": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 168100710923191,
+    "nome": "Alexandre Alemão",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 31541179401627
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 9
+ },
+ "57939082126759": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 100105678833950,
+    "nome": "Guilherme Parede",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 217704730677885
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 8
+ },
+ "152724060434291": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 30288947443325,
+    "nome": "López J.",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 31541179401627
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 9
+ },
+ "161786240783904": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 30153275422067,
+    "nome": "Alerrandro",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 120837754057136
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 6
+ },
+ "172753923993673": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 120966962136566,
+    "nome": "Rodrigo Fernandez",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 108506473539979
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 13
+ },
+ "93970504933453": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 24091933531566,
+    "nome": "Galoppo",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 52757821450775
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 6
+ }
+}

@@ -1,0 +1,286 @@
+{
+ "108498491921414": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 58714511063673,
+    "nome": "Thiago Heleno",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 195674732002578
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 9
+ },
+ "29423237288685": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 8
+ },
+ "152357649177991": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 50161262280306,
+    "nome": "Everson",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 195674732002578
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 10
+ },
+ "107932468850816": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 195557357741208,
+    "nome": "Everaldo",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 71851075384896
+   },
+   {
+    "jogador_id": 28865426605306,
+    "nome": "Yago",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 71851075384896
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 8
+ },
+ "160403434040781": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 11
+ },
+ "92202052648452": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 31313382868654,
+    "nome": "José Martínez",
+    "motivo": "cartão vermelho",
+    "partida_origem": 146162812679849
+   },
+   {
+    "jogador_id": 181751731094847,
+    "nome": "André Carrillo",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 146162812679849
+   },
+   {
+    "jogador_id": 174118853305911,
+    "nome": "Hugo Souza",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 146162812679849
+   },
+   {
+    "jogador_id": 56584895936765,
+    "nome": "Matheus Bidu",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 146162812679849
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 13
+ },
+ "14574869932701": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 115154382362064,
+    "nome": "Figueiredo",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 165769805834042
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 5
+ },
+ "1644364238482": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 37417334141603,
+    "nome": "Matheus Pereira",
+    "motivo": "cartão vermelho",
+    "partida_origem": 7677017179181
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 11
+ },
+ "216632195232902": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 5
+ },
+ "115302232746935": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 7
+ },
+ "51071968182232": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 99103104136700,
+    "nome": "Lima",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 35982124762512
+   },
+   {
+    "jogador_id": 167380560806092,
+    "nome": "Martinelli",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 35982124762512
+   },
+   {
+    "jogador_id": 196931697115431,
+    "nome": "Germán Cano",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 35982124762512
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 6
+ },
+ "14214353643654": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 933728501696,
+    "nome": "Tinga",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 66714834397609
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 8
+ },
+ "49372463834185": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 121785748032995,
+    "nome": "Dodi",
+    "motivo": "cartão vermelho",
+    "partida_origem": 146162812679849
+   },
+   {
+    "jogador_id": 93453650506283,
+    "nome": "Monsalve",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 146162812679849
+   },
+   {
+    "jogador_id": 154447943787340,
+    "nome": "Reinaldo",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 146162812679849
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 9
+ },
+ "195290857915134": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 94997866690624,
+    "nome": "Bruno Tabata",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 66714834397609
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 11
+ },
+ "57939082126759": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 159467457661048,
+    "nome": "Lucas Barbosa",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 7677017179181
+   },
+   {
+    "jogador_id": 172855488098569,
+    "nome": "Alan",
+    "motivo": "cartão vermelho",
+    "partida_origem": 7677017179181
+   },
+   {
+    "jogador_id": 195803025254350,
+    "nome": "Marcelinho",
+    "motivo": "cartão vermelho",
+    "partida_origem": 7677017179181
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 9
+ },
+ "152724060434291": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 6
+ },
+ "161786240783904": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 105732320416496,
+    "nome": "Vinicinho",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 165769805834042
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 9
+ },
+ "93970504933453": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 8
+ },
+ "8586170774291": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 11
+ },
+ "30300728233923": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 11
+ }
+}

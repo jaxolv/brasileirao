@@ -1,0 +1,185 @@
+{
+ "jogadores": [
+  {
+   "jogador_id": 57195682476055,
+   "nome": "Paulinho",
+   "time_id": 152357649177991,
+   "gols": 20
+  },
+  {
+   "jogador_id": 139073278553849,
+   "nome": "Luis Suárez",
+   "time_id": 49372463834185,
+   "gols": 17
+  },
+  {
+   "jogador_id": 139571858788122,
+   "nome": "Tiquinho Soares",
+   "time_id": 160403434040781,
+   "gols": 17
+  },
+  {
+   "jogador_id": 166662247494928,
+   "nome": "Hulk",
+   "time_id": 152357649177991,
+   "gols": 15
+  },
+  {
+   "jogador_id": 86340197487218,
+   "nome": "Marcos Leonardo",
+   "time_id": 172753923993673,
+   "gols": 13
+  },
+  {
+   "jogador_id": 87321155976993,
+   "nome": "Pedro",
+   "time_id": 115302232746935,
+   "gols": 13
+  },
+  {
+   "jogador_id": 100563772451117,
+   "nome": "Deyverson",
+   "time_id": 216632195232902,
+   "gols": 12
+  },
+  {
+   "jogador_id": 196270262879242,
+   "nome": "Robson",
+   "time_id": 71363154460112,
+   "gols": 12
+  },
+  {
+   "jogador_id": 160402637893325,
+   "nome": "Vitor Roque",
+   "time_id": 108498491921414,
+   "gols": 12
+  },
+  {
+   "jogador_id": 180650153965655,
+   "nome": "Eduardo Sasha",
+   "time_id": 161786240783904,
+   "gols": 11
+  },
+  {
+   "jogador_id": 132190517817646,
+   "nome": "Endrick",
+   "time_id": 152724060434291,
+   "gols": 11
+  },
+  {
+   "jogador_id": 137926601761155,
+   "nome": "Gonzalo Mastriani",
+   "time_id": 209505839504118,
+   "gols": 11
+  },
+  {
+   "jogador_id": 196931697115431,
+   "nome": "Germán Cano",
+   "time_id": 51071968182232,
+   "gols": 10
+  },
+  {
+   "jogador_id": 64136339268929,
+   "nome": "Pablo Vegetti",
+   "time_id": 8586170774291,
+   "gols": 10
+  },
+  {
+   "jogador_id": 139930394098692,
+   "nome": "Borbas T.",
+   "time_id": 161786240783904,
+   "gols": 9
+  },
+  {
+   "jogador_id": 98851042290154,
+   "nome": "Calleri",
+   "time_id": 93970504933453,
+   "gols": 9
+  },
+  {
+   "jogador_id": 71247230007324,
+   "nome": "Enner Valencia",
+   "time_id": 195290857915134,
+   "gols": 9
+  },
+  {
+   "jogador_id": 195557357741208,
+   "nome": "Everaldo",
+   "time_id": 107932468850816,
+   "gols": 9
+  },
+  {
+   "jogador_id": 153763930291117,
+   "nome": "Juan Lucero",
+   "time_id": 14214353643654,
+   "gols": 9
+  },
+  {
+   "jogador_id": 147142282751135,
+   "nome": "Luciano",
+   "time_id": 93970504933453,
+   "gols": 9
+  },
+  {
+   "jogador_id": 2360110769035,
+   "nome": "Raphael Veiga",
+   "time_id": 152724060434291,
+   "gols": 9
+  },
+  {
+   "jogador_id": 122857636060524,
+   "nome": "Bruno Rodrigues",
+   "time_id": 1644364238482,
+   "gols": 8
+  },
+  {
+   "jogador_id": 8148216159115,
+   "nome": "Franco Cristaldo",
+   "time_id": 49372463834185,
+   "gols": 8
+  },
+  {
+   "jogador_id": 43291920171438,
+   "nome": "Gabriel Pec",
+   "time_id": 8586170774291,
+   "gols": 8
+  },
+  {
+   "jogador_id": 108200969019160,
+   "nome": "Yuri Alberto",
+   "time_id": 92202052648452,
+   "gols": 8
+  },
+  {
+   "jogador_id": 146393404008939,
+   "nome": "Ángel Romero",
+   "time_id": 92202052648452,
+   "gols": 8
+  },
+  {
+   "jogador_id": 65277429395544,
+   "nome": "Clayson",
+   "time_id": 216632195232902,
+   "gols": 7
+  },
+  {
+   "jogador_id": 147267431187153,
+   "nome": "De Arrascaeta",
+   "time_id": 115302232746935,
+   "gols": 7
+  },
+  {
+   "jogador_id": 121096208852324,
+   "nome": "Jhon Arias",
+   "time_id": 51071968182232,
+   "gols": 7
+  },
+  {
+   "jogador_id": 101531719742287,
+   "nome": "Júnior Santos",
+   "time_id": 160403434040781,
+   "gols": 7
+  }
+ ],
+ "fonte": "calculado a partir dos eventos"
+}

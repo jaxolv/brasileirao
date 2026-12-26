@@ -1,0 +1,185 @@
+{
+ "jogadores": [
+  {
+   "jogador_id": 166662247494928,
+   "nome": "Hulk",
+   "time_id": 152357649177991,
+   "assistencias": 11
+  },
+  {
+   "jogador_id": 139073278553849,
+   "nome": "Luis Suárez",
+   "time_id": 49372463834185,
+   "assistencias": 11
+  },
+  {
+   "jogador_id": 147819884659300,
+   "nome": "Gérson",
+   "time_id": 115302232746935,
+   "assistencias": 8
+  },
+  {
+   "jogador_id": 1292836858220,
+   "nome": "Pavón",
+   "time_id": 152357649177991,
+   "assistencias": 8
+  },
+  {
+   "jogador_id": 91856625104986,
+   "nome": "Cauly",
+   "time_id": 107932468850816,
+   "assistencias": 7
+  },
+  {
+   "jogador_id": 121311205021004,
+   "nome": "Ganso",
+   "time_id": 51071968182232,
+   "assistencias": 7
+  },
+  {
+   "jogador_id": 121096208852324,
+   "nome": "Jhon Arias",
+   "time_id": 51071968182232,
+   "assistencias": 7
+  },
+  {
+   "jogador_id": 2360110769035,
+   "nome": "Raphael Veiga",
+   "time_id": 152724060434291,
+   "assistencias": 7
+  },
+  {
+   "jogador_id": 14822692672695,
+   "nome": "Carlos Eduardo",
+   "time_id": 160403434040781,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 147267431187153,
+   "nome": "De Arrascaeta",
+   "time_id": 115302232746935,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 72892122889061,
+   "nome": "Guilherme",
+   "time_id": 153767930579519,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 31643667914672,
+   "nome": "Lucas Evangelista",
+   "time_id": 161786240783904,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 203967121153967,
+   "nome": "Mathias Vilasanti",
+   "time_id": 49372463834185,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 71010565515604,
+   "nome": "Maurício",
+   "time_id": 195290857915134,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 87450484080539,
+   "nome": "Mayke",
+   "time_id": 152724060434291,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 154447943787340,
+   "nome": "Reinaldo",
+   "time_id": 49372463834185,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 30417262502087,
+   "nome": "Soteldo Y.",
+   "time_id": 172753923993673,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 85321866298059,
+   "nome": "Thaciano",
+   "time_id": 107932468850816,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 187534712779708,
+   "nome": "Agustín Canobbio",
+   "time_id": 108498491921414,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 49626917840340,
+   "nome": "Alan Patrick",
+   "time_id": 195290857915134,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 56598103628020,
+   "nome": "Alisson",
+   "time_id": 93970504933453,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 175189202967689,
+   "nome": "Calebe",
+   "time_id": 14214353643654,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 131632786432564,
+   "nome": "Emmanuel Martinez",
+   "time_id": 209505839504118,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 85023146708301,
+   "nome": "Everton",
+   "time_id": 115302232746935,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 8148216159115,
+   "nome": "Franco Cristaldo",
+   "time_id": 49372463834185,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 59140759822181,
+   "nome": "Lucas Lima",
+   "time_id": 172753923993673,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 8352154184733,
+   "nome": "Piquerez",
+   "time_id": 152724060434291,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 9439815363731,
+   "nome": "Tchê Tchê",
+   "time_id": 160403434040781,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 217117086512797,
+   "nome": "Vitor",
+   "time_id": 108498491921414,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 122857636060524,
+   "nome": "Bruno Rodrigues",
+   "time_id": 1644364238482,
+   "assistencias": 4
+  }
+ ],
+ "fonte": "calculado a partir dos eventos"
+}

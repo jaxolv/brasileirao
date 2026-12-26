@@ -1,0 +1,185 @@
+{
+ "jogadores": [
+  {
+   "jogador_id": 196931697115431,
+   "nome": "Germán Cano",
+   "time_id": 51071968182232,
+   "gols": 26
+  },
+  {
+   "jogador_id": 100726114053515,
+   "nome": "Pedro Raúl",
+   "time_id": 153767930579519,
+   "gols": 19
+  },
+  {
+   "jogador_id": 98851042290154,
+   "nome": "Calleri",
+   "time_id": 93970504933453,
+   "gols": 18
+  },
+  {
+   "jogador_id": 115518567723816,
+   "nome": "Bissoli",
+   "time_id": 188121968344739,
+   "gols": 14
+  },
+  {
+   "jogador_id": 86340197487218,
+   "nome": "Marcos Leonardo",
+   "time_id": 172753923993673,
+   "gols": 13
+  },
+  {
+   "jogador_id": 217915331702576,
+   "nome": "David Terans",
+   "time_id": 108498491921414,
+   "gols": 12
+  },
+  {
+   "jogador_id": 166662247494928,
+   "nome": "Hulk",
+   "time_id": 152357649177991,
+   "gols": 12
+  },
+  {
+   "jogador_id": 17239814696021,
+   "nome": "Rony",
+   "time_id": 152724060434291,
+   "gols": 12
+  },
+  {
+   "jogador_id": 496750756431,
+   "nome": "Gabriel",
+   "time_id": 115302232746935,
+   "gols": 11
+  },
+  {
+   "jogador_id": 131425274004548,
+   "nome": "Luan Cândido",
+   "time_id": 161786240783904,
+   "gols": 11
+  },
+  {
+   "jogador_id": 147142282751135,
+   "nome": "Luciano",
+   "time_id": 93970504933453,
+   "gols": 11
+  },
+  {
+   "jogador_id": 87321155976993,
+   "nome": "Pedro",
+   "time_id": 115302232746935,
+   "gols": 11
+  },
+  {
+   "jogador_id": 14812195288167,
+   "nome": "Mendoza S.",
+   "time_id": 179620539162511,
+   "gols": 10
+  },
+  {
+   "jogador_id": 86660428849444,
+   "nome": "Roger Guedes",
+   "time_id": 92202052648452,
+   "gols": 10
+  },
+  {
+   "jogador_id": 56474364270156,
+   "nome": "Alef Manga",
+   "time_id": 71363154460112,
+   "gols": 9
+  },
+  {
+   "jogador_id": 145352699189916,
+   "nome": "Gustavo Gómez",
+   "time_id": 152724060434291,
+   "gols": 9
+  },
+  {
+   "jogador_id": 168100710923191,
+   "nome": "Alexandre Alemão",
+   "time_id": 195290857915134,
+   "gols": 8
+  },
+  {
+   "jogador_id": 121185403882518,
+   "nome": "Diego Churin",
+   "time_id": 29423237288685,
+   "gols": 8
+  },
+  {
+   "jogador_id": 175109141968993,
+   "nome": "Leo Gamalho",
+   "time_id": 71363154460112,
+   "gols": 8
+  },
+  {
+   "jogador_id": 215915863590227,
+   "nome": "Wellington Rato",
+   "time_id": 29423237288685,
+   "gols": 8
+  },
+  {
+   "jogador_id": 108200969019160,
+   "nome": "Yuri Alberto",
+   "time_id": 92202052648452,
+   "gols": 8
+  },
+  {
+   "jogador_id": 123185452797619,
+   "nome": "Dudu",
+   "time_id": 152724060434291,
+   "gols": 7
+  },
+  {
+   "jogador_id": 56935632859994,
+   "nome": "Erison",
+   "time_id": 160403434040781,
+   "gols": 7
+  },
+  {
+   "jogador_id": 22553739859686,
+   "nome": "Gustavo Scarpa",
+   "time_id": 152724060434291,
+   "gols": 7
+  },
+  {
+   "jogador_id": 121096208852324,
+   "nome": "Jhon Arias",
+   "time_id": 51071968182232,
+   "gols": 7
+  },
+  {
+   "jogador_id": 215015433529960,
+   "nome": "Moisés",
+   "time_id": 14214353643654,
+   "gols": 7
+  },
+  {
+   "jogador_id": 24339207878385,
+   "nome": "Pedro Henrique",
+   "time_id": 195290857915134,
+   "gols": 7
+  },
+  {
+   "jogador_id": 216695526707049,
+   "nome": "Thiago Galhardo",
+   "time_id": 14214353643654,
+   "gols": 7
+  },
+  {
+   "jogador_id": 49626917840340,
+   "nome": "Alan Patrick",
+   "time_id": 195290857915134,
+   "gols": 6
+  },
+  {
+   "jogador_id": 30153275422067,
+   "nome": "Alerrandro",
+   "time_id": 161786240783904,
+   "gols": 6
+  }
+ ],
+ "fonte": "calculado a partir dos eventos"
+}

@@ -1,0 +1,185 @@
+{
+ "jogadores": [
+  {
+   "jogador_id": 159588939681540,
+   "nome": "Kaio Jorge",
+   "time_id": 1644364238482,
+   "gols": 21
+  },
+  {
+   "jogador_id": 147267431187153,
+   "nome": "De Arrascaeta",
+   "time_id": 115302232746935,
+   "gols": 18
+  },
+  {
+   "jogador_id": 160402637893325,
+   "nome": "Vitor Roque",
+   "time_id": 152724060434291,
+   "gols": 16
+  },
+  {
+   "jogador_id": 64136339268929,
+   "nome": "Pablo Vegetti",
+   "time_id": 8586170774291,
+   "gols": 14
+  },
+  {
+   "jogador_id": 43890343779436,
+   "nome": "Rayan",
+   "time_id": 8586170774291,
+   "gols": 14
+  },
+  {
+   "jogador_id": 154447943787340,
+   "nome": "Reinaldo",
+   "time_id": 181087277606239,
+   "gols": 13
+  },
+  {
+   "jogador_id": 161812284513889,
+   "nome": "Carlos",
+   "time_id": 49372463834185,
+   "gols": 12
+  },
+  {
+   "jogador_id": 30288947443325,
+   "nome": "López J.",
+   "time_id": 152724060434291,
+   "gols": 12
+  },
+  {
+   "jogador_id": 87321155976993,
+   "nome": "Pedro",
+   "time_id": 115302232746935,
+   "gols": 12
+  },
+  {
+   "jogador_id": 49626917840340,
+   "nome": "Alan Patrick",
+   "time_id": 195290857915134,
+   "gols": 11
+  },
+  {
+   "jogador_id": 100726114053515,
+   "nome": "Pedro Raúl",
+   "time_id": 179620539162511,
+   "gols": 11
+  },
+  {
+   "jogador_id": 159217785197463,
+   "nome": "Willian José",
+   "time_id": 107932468850816,
+   "gols": 11
+  },
+  {
+   "jogador_id": 99113252183381,
+   "nome": "Jhon Jhon",
+   "time_id": 161786240783904,
+   "gols": 10
+  },
+  {
+   "jogador_id": 108200969019160,
+   "nome": "Yuri Alberto",
+   "time_id": 92202052648452,
+   "gols": 10
+  },
+  {
+   "jogador_id": 79472228501576,
+   "nome": "Barreal A.",
+   "time_id": 172753923993673,
+   "gols": 9
+  },
+  {
+   "jogador_id": 147142282751135,
+   "nome": "Luciano",
+   "time_id": 93970504933453,
+   "gols": 9
+  },
+  {
+   "jogador_id": 87211945326383,
+   "nome": "Renato Kayzer",
+   "time_id": 30300728233923,
+   "gols": 9
+  },
+  {
+   "jogador_id": 52372450688409,
+   "nome": "Bruno Henrique",
+   "time_id": 115302232746935,
+   "gols": 8
+  },
+  {
+   "jogador_id": 180650153965655,
+   "nome": "Eduardo Sasha",
+   "time_id": 161786240783904,
+   "gols": 8
+  },
+  {
+   "jogador_id": 187211608750481,
+   "nome": "Gabriel Taliari",
+   "time_id": 57939082126759,
+   "gols": 8
+  },
+  {
+   "jogador_id": 166662247494928,
+   "nome": "Hulk",
+   "time_id": 152357649177991,
+   "gols": 8
+  },
+  {
+   "jogador_id": 159801433298081,
+   "nome": "Neymar",
+   "time_id": 172753923993673,
+   "gols": 8
+  },
+  {
+   "jogador_id": 181453686324184,
+   "nome": "Bareiro A.",
+   "time_id": 14214353643654,
+   "gols": 7
+  },
+  {
+   "jogador_id": 100563772451117,
+   "nome": "Deyverson",
+   "time_id": 14214353643654,
+   "gols": 7
+  },
+  {
+   "jogador_id": 101545115153595,
+   "nome": "Galeano",
+   "time_id": 179620539162511,
+   "gols": 7
+  },
+  {
+   "jogador_id": 138392258865705,
+   "nome": "Isidro Pitta",
+   "time_id": 161786240783904,
+   "gols": 7
+  },
+  {
+   "jogador_id": 131866692656792,
+   "nome": "Luiz Araújo",
+   "time_id": 115302232746935,
+   "gols": 7
+  },
+  {
+   "jogador_id": 37417334141603,
+   "nome": "Matheus Pereira",
+   "time_id": 1644364238482,
+   "gols": 7
+  },
+  {
+   "jogador_id": 50272480447215,
+   "nome": "Moreira N.",
+   "time_id": 8586170774291,
+   "gols": 7
+  },
+  {
+   "jogador_id": 52640878839973,
+   "nome": "Negueba",
+   "time_id": 181087277606239,
+   "gols": 7
+  }
+ ],
+ "fonte": "calculado a partir dos eventos"
+}

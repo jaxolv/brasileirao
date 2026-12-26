@@ -1,0 +1,218 @@
+{
+ "209505839504118": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 10
+ },
+ "108498491921414": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 6
+ },
+ "152357649177991": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 57195682476055,
+    "nome": "Paulinho",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 217905632146721
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 11
+ },
+ "107932468850816": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 51368674768505,
+    "nome": "Ademir",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 217905632146721
+   },
+   {
+    "jogador_id": 138366893360720,
+    "nome": "Vitor Hugo",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 217905632146721
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 9
+ },
+ "160403434040781": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 12
+ },
+ "92202052648452": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 9
+ },
+ "71363154460112": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 8
+ },
+ "1644364238482": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 36117493381240,
+    "nome": "Lucas Silva",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 196738635835365
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 5
+ },
+ "216632195232902": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 65277429395544,
+    "nome": "Clayson",
+    "motivo": "cartão vermelho",
+    "partida_origem": 152685708380523
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 3
+ },
+ "115302232746935": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 7
+ },
+ "51071968182232": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 11
+ },
+ "14214353643654": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 131382145046189,
+    "nome": "Ze Welison",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 120744190640654
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 11
+ },
+ "153767930579519": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 10
+ },
+ "49372463834185": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 158878682560253,
+    "nome": "Walter Kannemann",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 188330249426532
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 11
+ },
+ "195290857915134": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 10
+ },
+ "152724060434291": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 58285652854236,
+    "nome": "Richard",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 196738635835365
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 11
+ },
+ "161786240783904": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 115506875696370,
+    "nome": "Leonardo Realpe",
+    "motivo": "cartão vermelho",
+    "partida_origem": 210368681771297
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 8
+ },
+ "172753923993673": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 58075113543206,
+    "nome": "Gabriel Inocencio",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 120744190640654
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 8
+ },
+ "93970504933453": {
+  "lesionados": [],
+  "suspensos": [],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 10
+ },
+ "8586170774291": {
+  "lesionados": [],
+  "suspensos": [
+   {
+    "jogador_id": 43291920171438,
+    "nome": "Gabriel Pec",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 210368681771297
+   }
+  ],
+  "vendidos": [],
+  "manuais": [],
+  "pendurados": 16
+ }
+}

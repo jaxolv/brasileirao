@@ -1,0 +1,222 @@
+[
+ {
+  "id": 209505839504118,
+  "flashscore_id": "xUT0Bp8o",
+  "nome": "América-MG",
+  "sigla": "AME",
+  "cidade": null,
+  "estadio": null,
+  "cores": null
+ },
+ {
+  "id": 108498491921414,
+  "flashscore_id": "UoAxb1Tq",
+  "nome": "Athletico",
+  "sigla": "CAP",
+  "cidade": "PR",
+  "estadio": "Estádio Joaquim Américo Guimarães",
+  "cores": [
+   "Black",
+   "White",
+   "Red"
+  ]
+ },
+ {
+  "id": 29423237288685,
+  "flashscore_id": "8M0mP8nt",
+  "nome": "Atlético-GO",
+  "sigla": "ACG",
+  "cidade": null,
+  "estadio": null,
+  "cores": null
+ },
+ {
+  "id": 152357649177991,
+  "flashscore_id": "hGLC5Bah",
+  "nome": "Atlético-MG",
+  "sigla": "CAM",
+  "cidade": "MG",
+  "estadio": "Estádio Raimundo Sampaio",
+  "cores": [
+   "Black",
+   "White"
+  ]
+ },
+ {
+  "id": 188121968344739,
+  "flashscore_id": "rPzY7fWt",
+  "nome": "Avaí",
+  "sigla": "AVA",
+  "cidade": null,
+  "estadio": null,
+  "cores": null
+ },
+ {
+  "id": 160403434040781,
+  "flashscore_id": "jXzWoWa5",
+  "nome": "Botafogo",
+  "sigla": "BOT",
+  "cidade": "RJ",
+  "estadio": "Estádio Nilton Santos",
+  "cores": [
+   "Black",
+   "White"
+  ]
+ },
+ {
+  "id": 179620539162511,
+  "flashscore_id": "p0JrJCV5",
+  "nome": "Ceará",
+  "sigla": "CEA",
+  "cidade": null,
+  "estadio": null,
+  "cores": null
+ },
+ {
+  "id": 92202052648452,
+  "flashscore_id": "QBGfQbSe",
+  "nome": "Corinthians",
+  "sigla": "COR",
+  "cidade": "SP",
+  "estadio": "Neo Química Arena",
+  "cores": [
+   "Black",
+   "White"
+  ]
+ },
+ {
+  "id": 71363154460112,
+  "flashscore_id": "KGO4pUqO",
+  "nome": "Coritiba",
+  "sigla": "CTB",
+  "cidade": "PR",
+  "estadio": "Estádio Major Antônio Couto Pereira",
+  "cores": [
+   "Green",
+   "White"
+  ]
+ },
+ {
+  "id": 216632195232902,
+  "flashscore_id": "zVvjqDOo",
+  "nome": "Cuiabá",
+  "sigla": "CUI",
+  "cidade": null,
+  "estadio": null,
+  "cores": null
+ },
+ {
+  "id": 115302232746935,
+  "flashscore_id": "WjxY29qB",
+  "nome": "Flamengo",
+  "sigla": "FLA",
+  "cidade": "RJ",
+  "estadio": "Estadio Jornalista Mário Filho",
+  "cores": [
+   "Red",
+   "Black",
+   "White"
+  ]
+ },
+ {
+  "id": 51071968182232,
+  "flashscore_id": "EV9L3kU4",
+  "nome": "Fluminense",
+  "sigla": "FLU",
+  "cidade": "RJ",
+  "estadio": "Estadio Jornalista Mário Filho",
+  "cores": [
+   "Maroon",
+   "Green",
+   "White"
+  ]
+ },
+ {
+  "id": 14214353643654,
+  "flashscore_id": "42FbPIs2",
+  "nome": "Fortaleza",
+  "sigla": "FOR",
+  "cidade": null,
+  "estadio": null,
+  "cores": null
+ },
+ {
+  "id": 153767930579519,
+  "flashscore_id": "hfAZyE0t",
+  "nome": "Goiás",
+  "sigla": "GOI",
+  "cidade": null,
+  "estadio": null,
+  "cores": null
+ },
+ {
+  "id": 195290857915134,
+  "flashscore_id": "tSCiHj0I",
+  "nome": "Internacional",
+  "sigla": "INT",
+  "cidade": "RS",
+  "estadio": "Estádio José Pinheiro Borba",
+  "cores": [
+   "Red",
+   "White"
+  ]
+ },
+ {
+  "id": 57939082126759,
+  "flashscore_id": "GS36K259",
+  "nome": "Juventude",
+  "sigla": "JUV",
+  "cidade": null,
+  "estadio": null,
+  "cores": null
+ },
+ {
+  "id": 152724060434291,
+  "flashscore_id": "hMn9FTbH",
+  "nome": "Palmeiras",
+  "sigla": "PAL",
+  "cidade": "SP",
+  "estadio": "Allianz Parque",
+  "cores": [
+   "Green",
+   "White"
+  ]
+ },
+ {
+  "id": 161786240783904,
+  "flashscore_id": "jwKvKhGa",
+  "nome": "Red Bull Bragantino",
+  "sigla": "RBB",
+  "cidade": "SP",
+  "estadio": "Estádio Nabi Abi Chedid",
+  "cores": [
+   "White",
+   "Black"
+  ]
+ },
+ {
+  "id": 172753923993673,
+  "flashscore_id": "n3QdnjFB",
+  "nome": "Santos",
+  "sigla": "SAN",
+  "cidade": "SP",
+  "estadio": "Estádio Urbano Caldeira",
+  "cores": [
+   "Black",
+   "White"
+  ]
+ },
+ {
+  "id": 93970504933453,
+  "flashscore_id": "QgP0oAUH",
+  "nome": "São Paulo",
+  "sigla": "SPO",
+  "cidade": "SP",
+  "estadio": "Estádio do Morumbi",
+  "cores": [
+   "White",
+   "Red",
+   "Black"
+  ]
+ }
+]
