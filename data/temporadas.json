@@ -1,7 +1,7 @@
 {
- "padrao": 2026,
+ "padrao": 2027,
  "modo": "real",
- "provedor": "football_data",
+ "provedor": "flashscore",
  "anos": [
   {
    "ano": 2026,
@@ -9,7 +9,15 @@
    "rodada_atual": 38,
    "tabela_provisoria": false,
    "campeao": "Flamengo",
-   "atualizado_em": "03/12/2026 11:47"
+   "atualizado_em": "26/12/2026 14:01"
+  },
+  {
+   "ano": 2027,
+   "status": "pre_temporada",
+   "rodada_atual": 0,
+   "tabela_provisoria": true,
+   "campeao": null,
+   "atualizado_em": "26/12/2026 15:08"
   }
  ]
 }

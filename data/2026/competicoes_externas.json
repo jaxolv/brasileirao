@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {
  "libertadores": {
   "nome": "Libertadores",
@@ -43,3 +44,6 @@
   "fonte": "manual (overrides.json)"
  }
 }
+=======
+{}
+>>>>>>> fonte-flashscore-sqlite

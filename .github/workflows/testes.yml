@@ -1,0 +1,26 @@
+name: Testes
+
+# Os dados do painel são gerados no computador onde está o banco do FlashScore
+# (python atualizar_painel.py) e publicados por push. Aqui só rodam os testes.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Testes
+        run: python -m pytest -q tests

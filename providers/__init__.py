@@ -1,22 +1,21 @@
-"""Provedores de dados. Use `criar_provedor` para obter o provedor pelo nome."""
-from __future__ import annotations
+"""Provedores de dados. Use `criar_provedor` para obter o provedor pelo nome.
 
-import os
+- flashscore: banco SQLite local gerado pelo coletor do FlashScore (fonte oficial)
+- demo: temporada fictícia completa (testes e demonstração)
+"""
+from __future__ import annotations
 
 from providers.base import Cache, ErroProvedor, LimiteDiarioAtingido, Provider
 
-NOMES = ("api_football", "football_data", "demo")
+NOMES = ("flashscore", "demo")
 
 
 def criar_provedor(nome: str, temporada: int, config: dict, forcar: bool = False, semente: int = 2027,
                    rodada_demo: int | None = None) -> Provider:
     cache = Cache(nome, desligado=forcar)
-    if nome == "api_football":
-        from providers.api_football import ApiFootballProvider
-        return ApiFootballProvider(temporada, cache, config, os.environ.get("API_FOOTBALL_KEY", "").strip())
-    if nome == "football_data":
-        from providers.football_data import FootballDataProvider
-        return FootballDataProvider(temporada, cache, config, os.environ.get("FOOTBALL_DATA_KEY", "").strip())
+    if nome == "flashscore":
+        from providers.flashscore import FlashscoreProvider
+        return FlashscoreProvider(temporada, cache, config)
     if nome == "demo":
         from providers.demo import DemoProvider
         return DemoProvider(temporada, cache, config, semente=semente, rodada=rodada_demo)
