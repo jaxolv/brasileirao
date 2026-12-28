@@ -19,7 +19,13 @@ TAMANHO = 96
 
 def _para_data_uri(img: Image.Image) -> str:
     img = img.convert("RGBA")
-    img.thumbnail((TAMANHO, TAMANHO), Image.LANCZOS)
+    # Corta a margem transparente e encaixa o maior lado em TAMANHO (ampliando
+    # se preciso): assim todos os brasões ocupam o quadro por igual na tela.
+    caixa = img.getchannel("A").point(lambda a: 255 if a > 10 else 0).getbbox()
+    if caixa:
+        img = img.crop(caixa)
+    escala = TAMANHO / max(img.width, img.height)
+    img = img.resize((max(1, round(img.width * escala)), max(1, round(img.height * escala))), Image.LANCZOS)
     quadro = Image.new("RGBA", (TAMANHO, TAMANHO), (0, 0, 0, 0))
     quadro.paste(img, ((TAMANHO - img.width) // 2, (TAMANHO - img.height) // 2), img)
     buf = io.BytesIO()
