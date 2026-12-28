@@ -181,10 +181,14 @@ select, input[type="text"], input[type="number"] { border: 1px solid var(--borde
 .rodada-nav__num--completa { color: var(--win); }
 .rodada-nav__num--parcial { color: var(--s4); }
 .rodada-nav__num:disabled { cursor: default; color: var(--text-3); }
-.rodada-janela { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: var(--space-4); width: min(480px, calc(100vw - 24px)); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.rodada-janela { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: var(--space-4); width: min(580px, calc(100vw - 24px)); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 .rodada-janela::backdrop { background: rgba(0,0,0,.35); }
 .rodada-janela__topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3); }
-.rodada-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; }
+.rodada-turnos { display: grid; gap: var(--space-3); }
+.rodada-turno__titulo { margin: 0 0 6px; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-2); }
+.rodada-turno + .rodada-turno { border-top: 1px solid var(--border); padding-top: var(--space-3); }
+.rodada-grade { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 480px) { .rodada-grade { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .rodada-cel { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; line-height: 1.1; font-style: normal; }
 .rodada-cel small { font-size: .65rem; font-weight: 600; }
 .rodada-cel--completa { background: var(--win-bg); border-color: var(--win); color: var(--win); }
@@ -2043,7 +2047,7 @@ var Core = (function () {
     var meio = el('button', { type: 'button', classe: 'rodada-nav__num', 'aria-haspopup': 'dialog', on: { click: abrir } });
     var info = el('span', { classe: 'xs muted rodada-nav__info' });
 
-    var grade = el('div', { classe: 'rodada-grade', role: 'group', 'aria-label': 'Rodadas' });
+    var grade = el('div', { classe: 'rodada-turnos' }); // 1º turno e returno, cada um com a sua grade
     var dlg = el('dialog', { classe: 'rodada-janela', 'aria-labelledby': 'rodada-janela-titulo' }, [
       el('div', { classe: 'rodada-janela__topo' }, [
         el('strong', { id: 'rodada-janela-titulo', texto: 'Escolha a rodada' }),
@@ -2057,8 +2061,14 @@ var Core = (function () {
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); }); // clique fora da caixa fecha
     function montarGrade() {
       limpar(grade);
-      var cur = atual();
-      sit.lista.forEach(function (s) {
+      var cur = atual(), meta = Math.ceil(sit.lista.length / 2); // 38 rodadas: 1–19 e 20–38
+      var partes = [['Turno', sit.lista.slice(0, meta)], ['Returno', sit.lista.slice(meta)]];
+      partes.forEach(function (pt) {
+        if (!pt[1].length) return;
+        var rot = pt[0] + ' (rodadas ' + pt[1][0].r + '–' + pt[1][pt[1].length - 1].r + ')';
+        var g = el('div', { classe: 'rodada-grade', role: 'group', 'aria-label': rot });
+        grade.appendChild(el('section', { classe: 'rodada-turno' }, [el('h3', { classe: 'rodada-turno__titulo', texto: rot }), g]));
+        pt[1].forEach(function (s) {
         var b = el('button', { type: 'button', classe: 'rodada-cel rodada-cel--' + s.estado, disabled: !s.enc,
           'aria-current': s.r === cur ? 'true' : null,
           title: 'Rodada ' + s.r + ': ' + ESTADO_TXT[s.estado] + ' (' + s.enc + ' de ' + s.jogos + ' jogos encerrados)',
@@ -2067,7 +2077,8 @@ var Core = (function () {
           el('span', { texto: String(s.r) }),
           s.estado === 'completa' ? el('small', { 'aria-hidden': 'true', texto: '✓' }) :
           s.estado === 'parcial' ? el('small', { 'aria-hidden': 'true', texto: s.enc + '/' + s.jogos }) : null]);
-        grade.appendChild(b);
+        g.appendChild(b);
+        });
       });
     }
     function abrir() {

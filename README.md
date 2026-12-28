@@ -221,7 +221,7 @@ Manual completo da Previsão estatística, para quem não é da área de estatí
 
 ### 28/12/2026: seletor de rodada da tabela
 
-- **"Ver tabela" virou "Rodada: ‹ 32 ›"** (aba 1). As setas vão para a rodada anterior ou a próxima; clicar no número abre uma janela com todas as rodadas. Rodadas completas (todos os jogos encerrados) aparecem em verde com ✓; rodadas com só parte dos jogos aparecem tracejadas, com a contagem (ex.: 9/10); rodadas sem nenhum jogo ficam cinza e não podem ser escolhidas. A última rodada com jogos equivale à antiga opção "Atual".
+- **"Ver tabela" virou "Rodada: ‹ 32 ›"** (aba 1). As setas vão para a rodada anterior ou a próxima; clicar no número abre uma janela com todas as rodadas, separadas em Turno (1–19) e Returno (20–38). Rodadas completas (todos os jogos encerrados) aparecem em verde com ✓; rodadas com só parte dos jogos aparecem tracejadas, com a contagem (ex.: 9/10); rodadas sem nenhum jogo ficam cinza e não podem ser escolhidas. A última rodada com jogos equivale à antiga opção "Atual".
 
 ### 26/12/2026: fonte oficial passa a ser o banco do FlashScore
 
