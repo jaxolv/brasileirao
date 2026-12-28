@@ -1676,9 +1676,10 @@ var Core = (function () {
       if (z && z.zona) cls.push('zona-' + z.zona);
       var selos = [];
       if (z && z.zona && z.zona.indexOf('lib') === 0) {
-        // destaca quem se classificou fora do Brasileirão (títulos e finais de copas)
-        if (z.rotas && z.rotas.length) selos.push(el('span', { classe: 'selo selo--rota', texto: rotuloOrigem(z.origem) }));
-        else selos.push(el('span', { classe: 'selo', texto: 'pela tabela' }));
+        // destaca só quem se classificou fora do Brasileirão (títulos e finais de copas);
+        // a vaga pela tabela fica no tooltip ⓘ do fim da linha
+        var rot = z.rotas && z.rotas.length ? rotuloOrigem(z.origem) : null;
+        if (rot && rot !== 'pela tabela') selos.push(el('span', { classe: 'selo selo--rota', texto: rot }));
       }
       if (l.sorteio && completa) selos.push(el('span', { classe: 'selo selo--sorteio', texto: 'empate total — sorteio CBF' }));
       var delta = op.variacao ? op.variacao[l.time_id] : null;
