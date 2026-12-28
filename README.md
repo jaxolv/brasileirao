@@ -162,14 +162,40 @@ python -m http.server 8000                # deixe aberto e acesse http://localho
 ### 2.6 Publicar no GitHub Pages
 
 1. Envie esta pasta para um repositório no GitHub. O `.gitignore` já impede que `.env`, `cache/` e `preview.html` subam. Antes do commit, confira com `git status` que o `.env` **não** aparece na lista.
-2. **Settings → Pages → Build and deployment**: *Deploy from a branch*, branch `main`, pasta `/ (root)`.
+2. **Settings → Pages → Build and deployment → Source**: *GitHub Actions*. Quem publica é o workflow `.github/workflows/pages.yml`.
 3. O endereço aparece na mesma tela (algo como `https://seu-usuario.github.io/seu-repositorio/`).
 
 Depois disso, cada `python atualizar_painel.py --publicar` atualiza o site em 1 ou 2 minutos.
 
+#### Ambiente de teste (homologação)
+
+O mesmo Pages publica duas versões:
+
+| Ramo | Endereço | Para quê |
+|---|---|---|
+| `main` | `https://jaxolv.github.io/brasileirao/` | produção |
+| `teste` | `https://jaxolv.github.io/brasileirao/teste/` | conferir antes de ir para a produção |
+
+A versão de teste mostra uma faixa laranja **AMBIENTE DE TESTE** no topo e não aparece em buscadores (`noindex`). Um push em qualquer dos dois ramos republica os dois.
+
+```bash
+# 1. trabalhar no teste (traz o que já está na produção)
+git checkout teste
+git merge main
+
+# 2. mudar o que quiser, gerar os dados e publicar no teste
+python atualizar_painel.py --publicar      # no ramo teste, publica em /teste/
+#   (ou: git add ... && git commit -m "..." && git push)
+
+# 3. conferido em /teste/? levar para a produção
+git checkout main
+git merge teste
+git push
+```
+
 ### 2.7 GitHub Actions
 
-`.github/workflows/testes.yml` roda os testes a cada push. A Action **não atualiza dados**: ela não tem acesso ao banco do seu computador.
+`.github/workflows/testes.yml` roda os testes a cada push. `.github/workflows/pages.yml` publica o site (produção + `/teste/`) a cada push em `main` ou `teste`. A Action **não atualiza dados**: ela não tem acesso ao banco do seu computador.
 
 ### 2.8 De vez em quando
 
@@ -349,4 +375,4 @@ Cobrem: os 7 critérios de desempate (incluindo confronto direto ignorado com tr
 | `Coletor não encontrado` | `FLASHSCORE_COLETOR` ausente ou errado no `.env` |
 | O coletor parou com "PAREI: o FlashScore pediu verificação" | espere algumas horas; o painel é gerado com o que já está no banco |
 | `ZoneInfoNotFoundError` (Windows) | rode `pip install -r requirements.txt` (instala o `tzdata`) |
-| `git push` falha no `--publicar` | confira o login do Git e o ramo atual (o Pages publica o `main`) |
+| `git push` falha no `--publicar` | confira o login do Git e o ramo atual (o site publica `main` e `teste`) |

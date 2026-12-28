@@ -1,0 +1,92 @@
+name: Publicar site (produção + teste)
+
+# Publica as duas versões do painel num só GitHub Pages:
+#   main  -> https://<usuario>.github.io/brasileirao/        (produção)
+#   teste -> https://<usuario>.github.io/brasileirao/teste/  (homologação)
+# Requer Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+# Um push em qualquer um dos dois ramos republica os dois (cada um com seu conteúdo).
+on:
+  push:
+    branches: [main, teste]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar produção (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: src-main
+
+      - name: Ver se o ramo teste existe
+        id: ramo
+        run: |
+          if git ls-remote --exit-code --heads "https://github.com/${{ github.repository }}.git" teste >/dev/null; then
+            echo "existe=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "existe=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Baixar teste
+        if: steps.ramo.outputs.existe == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: teste
+          path: src-teste
+
+      - name: Montar o site
+        run: |
+          copiar() {  # copia só o que a página usa
+            mkdir -p "$2"
+            cp "$1/index.html" "$2/"
+            for item in icone.png .nojekyll data config; do
+              [ -e "$1/$item" ] && cp -r "$1/$item" "$2/"
+            done
+            find "$2" -name '*.db' -delete
+          }
+          copiar src-main _site
+          rm -rf _site/teste   # garante que nada do main ocupe /teste/
+          if [ -d src-teste ]; then
+            copiar src-teste _site/teste
+            python3 - <<'PY'
+          from pathlib import Path
+          p = Path("_site/teste/index.html")
+          html = p.read_text(encoding="utf-8")
+          meta = '<meta name="robots" content="noindex, nofollow">\n'
+          faixa = (
+              '<div style="position:sticky;top:0;z-index:99999;background:#d97706;color:#fff;'
+              'font:600 13px/1.2 system-ui,sans-serif;text-align:center;padding:6px 8px;letter-spacing:.03em">'
+              'AMBIENTE DE TESTE · ramo <code>teste</code> · '
+              '<a href="../" style="color:#fff;text-decoration:underline">ir para a produção</a></div>\n'
+          )
+          html = html.replace("</head>", meta + "</head>", 1)
+          html = html.replace("<body>", "<body>\n" + faixa, 1)
+          p.write_text(html, encoding="utf-8")
+          PY
+          fi
+          du -sh _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    needs: montar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -76,9 +76,13 @@ def publicar() -> int:
     mensagem = f"chore(data): atualiza dados {datetime.now():%Y-%m-%d %H:%M}"
     if git("commit", "-m", mensagem).returncode != 0:
         return 1
-    r = git("push")
-    if r.returncode == 0 and ramo not in ("main", "master"):
-        print(f"\nAtenção: publicado no ramo '{ramo}'. O GitHub Pages costuma publicar só o 'main'.")
+    r = git("push", "-u", "origin", ramo)
+    if r.returncode == 0:
+        if ramo == "teste":
+            print("\nPublicado no AMBIENTE DE TESTE: .../brasileirao/teste/ (1 a 2 minutos).")
+            print("Para levar à produção: git checkout main && git merge teste && git push")
+        elif ramo not in ("main", "master"):
+            print(f"\nAtenção: publicado no ramo '{ramo}'. O site só publica 'main' (produção) e 'teste' (/teste/).")
     return r.returncode
 
 
