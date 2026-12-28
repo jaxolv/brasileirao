@@ -170,6 +170,34 @@ select, input[type="text"], input[type="number"] { border: 1px solid var(--borde
 .segmentado button { border: 0; background: var(--surface); padding: 8px 12px; min-height: 40px; cursor: pointer; font-size: var(--fs-sm); border-right: 1px solid var(--border); }
 .segmentado button:last-child { border-right: 0; }
 .segmentado button[aria-pressed="true"] { background: var(--accent); color: var(--accent-contrast); }
+/* Seletor de rodada "Rodada: ‹ 32 ›" e a janela com todas as rodadas */
+.rodada-nav { display: inline-flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.rodada-nav__caixa { display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; background: var(--surface); }
+.rodada-nav__seta, .rodada-nav__num { border: 0; background: var(--surface); min-height: 40px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.rodada-nav__seta { width: 38px; font-size: 1.35rem; line-height: 1; color: var(--text-2); }
+.rodada-nav__seta:hover:not(:disabled), .rodada-nav__num:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+.rodada-nav__seta:disabled { opacity: .35; cursor: not-allowed; }
+.rodada-nav__num { min-width: 56px; padding: 0 12px; font-weight: 700; font-size: var(--fs-md); border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+.rodada-nav__num--completa { color: var(--win); }
+.rodada-nav__num--parcial { color: var(--s4); }
+.rodada-nav__num:disabled { cursor: default; color: var(--text-3); }
+.rodada-janela { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: var(--space-4); width: min(480px, calc(100vw - 24px)); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.rodada-janela::backdrop { background: rgba(0,0,0,.35); }
+.rodada-janela__topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3); }
+.rodada-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; }
+.rodada-cel { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; line-height: 1.1; font-style: normal; }
+.rodada-cel small { font-size: .65rem; font-weight: 600; }
+.rodada-cel--completa { background: var(--win-bg); border-color: var(--win); color: var(--win); }
+.rodada-cel--parcial { background: var(--surface); border: 2px dashed var(--s4); color: var(--text); }
+.rodada-cel--parcial small { color: var(--s4); }
+.rodada-cel--futura, .rodada-cel:disabled { background: var(--surface-2); border-color: var(--border); color: var(--text-3); opacity: .55; cursor: not-allowed; }
+.rodada-cel:hover:not(:disabled) { filter: brightness(.96); }
+.rodada-cel[aria-current="true"] { background: var(--accent); border: 2px solid var(--accent); color: var(--accent-contrast); }
+.rodada-cel[aria-current="true"] small { color: var(--accent-contrast); }
+.rodada-cel--parcial[aria-current="true"] { border: 2px dashed var(--s4); }
+.rodada-legenda { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-3); }
+.rodada-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.rodada-legenda .rodada-cel { min-height: 20px; width: 20px; font-size: .65rem; cursor: default; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .th-ordenar { all: unset; cursor: pointer; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; border-radius: 4px; padding: 2px 2px; }
 .th-ordenar:hover { color: var(--text); text-decoration: underline; }
@@ -1312,7 +1340,7 @@ var Core = (function () {
       titulo: 'Classificação do campeonato',
       intro: 'Quem está em cada posição, quem vai para a Libertadores e a Sul-Americana e quem está na zona de rebaixamento.',
       passos: [
-        'Em "Ver tabela", escolha uma rodada para ver a classificação daquele momento.',
+        'Em "Rodada", use ‹ e › para voltar ou avançar, ou clique no número para ver todas as rodadas (✓ verde = completa, tracejada = em andamento, cinza = não iniciada).',
         'Use os botões de "Recorte" para ver só o 1º ou 2º turno, ou só os jogos em casa ou fora.',
         'A cor na borda da posição indica a zona (a legenda fica logo abaixo da tabela). O botão ⓘ de cada linha explica o desempate.',
         'Mais abaixo: a Mini-liga (só os jogos entre clubes que você escolher) e as estatísticas de jogadores e cartões.'
@@ -1973,17 +2001,108 @@ var Core = (function () {
     return faixas;
   }
 
+  /** Situação de cada rodada: quantos jogos tem e quantos já terminaram.
+   *  Uma rodada só pode ser escolhida se tiver pelo menos um jogo encerrado. */
+  function situacaoRodadas() {
+    var por = {}, total = 0;
+    D.partidas.forEach(function (p) {
+      if (!p.rodada) return;
+      var s = por[p.rodada] = por[p.rodada] || { jogos: 0, enc: 0 };
+      s.jogos++;
+      if (p.status === 'encerrado') s.enc++;
+      if (p.rodada > total) total = p.rodada;
+    });
+    var lista = [], ultima = 0;
+    for (var r = 1; r <= total; r++) {
+      var s = por[r] || { jogos: 0, enc: 0 };
+      var estado = !s.enc ? 'futura' : s.enc >= s.jogos ? 'completa' : 'parcial';
+      lista.push({ r: r, jogos: s.jogos, enc: s.enc, estado: estado });
+      if (s.enc) ultima = r;
+    }
+    return { lista: lista, ultima: ultima, acessivel: function (n) { return !!(lista[n - 1] && lista[n - 1].enc); } };
+  }
+
+  /** Seletor "Rodada: ‹ 32 ›" da aba Tabela. Clicar no número abre a janela com todas as rodadas.
+   *  E.rodadaTabela = null significa "todos os jogos encerrados" (a última rodada com jogos). */
+  function seletorRodada(aoMudar) {
+    var sit = situacaoRodadas();
+    var ESTADO_TXT = { completa: 'completa', parcial: 'em andamento', futura: 'não iniciada' };
+    function atual() { return E.rodadaTabela || sit.ultima; }
+    function vizinha(passo) {
+      for (var n = atual() + passo; n >= 1 && n <= sit.lista.length; n += passo) if (sit.acessivel(n)) return n;
+      return null;
+    }
+    function ir(n) {
+      if (!n || !sit.acessivel(n)) return;
+      E.rodadaTabela = n >= sit.ultima ? null : n;
+      aoMudar();
+      A.anunciar('Tabela após a rodada ' + n);
+    }
+    var ant = el('button', { type: 'button', classe: 'rodada-nav__seta', 'aria-label': 'Rodada anterior', texto: '‹', on: { click: function () { ir(vizinha(-1)); } } });
+    var prox = el('button', { type: 'button', classe: 'rodada-nav__seta', 'aria-label': 'Próxima rodada', texto: '›', on: { click: function () { ir(vizinha(1)); } } });
+    var meio = el('button', { type: 'button', classe: 'rodada-nav__num', 'aria-haspopup': 'dialog', on: { click: abrir } });
+    var info = el('span', { classe: 'xs muted rodada-nav__info' });
+
+    var grade = el('div', { classe: 'rodada-grade', role: 'group', 'aria-label': 'Rodadas' });
+    var dlg = el('dialog', { classe: 'rodada-janela', 'aria-labelledby': 'rodada-janela-titulo' }, [
+      el('div', { classe: 'rodada-janela__topo' }, [
+        el('strong', { id: 'rodada-janela-titulo', texto: 'Escolha a rodada' }),
+        el('button', { type: 'button', classe: 'btn-icone', 'aria-label': 'Fechar', texto: '✕', on: { click: function () { dlg.close(); } } })]),
+      grade,
+      el('div', { classe: 'rodada-legenda xs muted' }, [
+        el('span', {}, [el('i', { classe: 'rodada-cel rodada-cel--completa', 'aria-hidden': 'true', texto: '✓' }), 'Completa (todos os jogos)']),
+        el('span', {}, [el('i', { classe: 'rodada-cel rodada-cel--parcial', 'aria-hidden': 'true' }), 'Em andamento (parte dos jogos)']),
+        el('span', {}, [el('i', { classe: 'rodada-cel rodada-cel--futura', 'aria-hidden': 'true' }), 'Não iniciada'])])
+    ]);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); }); // clique fora da caixa fecha
+    function montarGrade() {
+      limpar(grade);
+      var cur = atual();
+      sit.lista.forEach(function (s) {
+        var b = el('button', { type: 'button', classe: 'rodada-cel rodada-cel--' + s.estado, disabled: !s.enc,
+          'aria-current': s.r === cur ? 'true' : null,
+          title: 'Rodada ' + s.r + ': ' + ESTADO_TXT[s.estado] + ' (' + s.enc + ' de ' + s.jogos + ' jogos encerrados)',
+          'aria-label': 'Rodada ' + s.r + ', ' + ESTADO_TXT[s.estado] + ', ' + s.enc + ' de ' + s.jogos + ' jogos',
+          on: { click: function () { dlg.close(); ir(s.r); } } }, [
+          el('span', { texto: String(s.r) }),
+          s.estado === 'completa' ? el('small', { 'aria-hidden': 'true', texto: '✓' }) :
+          s.estado === 'parcial' ? el('small', { 'aria-hidden': 'true', texto: s.enc + '/' + s.jogos }) : null]);
+        grade.appendChild(b);
+      });
+    }
+    function abrir() {
+      montarGrade();
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      var foco = grade.querySelector('[aria-current="true"]') || grade.querySelector('button:not([disabled])');
+      if (foco) foco.focus();
+    }
+    function atualizar() {
+      if (E.rodadaTabela && (!sit.acessivel(E.rodadaTabela) || E.rodadaTabela >= sit.ultima)) E.rodadaTabela = null; // ex.: valor de outra temporada
+      var n = atual(), s = sit.lista[n - 1];
+      meio.textContent = n ? String(n) : '–';
+      meio.className = 'rodada-nav__num' + (s ? ' rodada-nav__num--' + s.estado : '');
+      meio.disabled = !sit.ultima;
+      meio.setAttribute('aria-label', n ? 'Rodada ' + n + (s ? ', ' + ESTADO_TXT[s.estado] : '') + '. Abrir a lista de rodadas' : 'Nenhuma rodada jogada');
+      ant.disabled = !vizinha(-1);
+      prox.disabled = !vizinha(1);
+      var partes = [];
+      if (s) partes.push(s.estado === 'completa' ? '✓ completa' : s.enc + ' de ' + s.jogos + ' jogos');
+      if (!E.rodadaTabela) partes.push(D.statusTemporada === 'pre_temporada' ? 'antes da 1ª rodada' : D.statusTemporada === 'encerrada' ? 'tabela final' : 'tabela atual');
+      info.textContent = partes.join(' · ');
+    }
+    var no = el('div', { classe: 'rodada-nav', role: 'group', 'aria-label': 'Rodada da tabela' }, [
+      el('span', { classe: 'small muted', 'aria-hidden': 'true', texto: 'Rodada:' }),
+      el('div', { classe: 'rodada-nav__caixa' }, [ant, meio, prox]), info, dlg]);
+    return { no: no, atualizar: atualizar };
+  }
+
   /* ===== Aba 1 — Tabela (com recortes: geral, turnos, mandante, visitante) ===== */
   var RECORTES = [['geral', 'Geral', null, 'todos os jogos'], ['turno1', '1º turno', { rodada_max: 19 }, 'rodadas 1–19'], ['turno2', '2º turno', { rodada_min: 20 }, 'rodadas 20–38'],
     ['mandante', 'Mandante', { mando: 'mandante' }, 'só jogos em casa'], ['visitante', 'Visitante', { mando: 'visitante' }, 'só jogos fora de casa']];
   A.renderizadores.tabela = function (painel) {
     limpar(painel);
     if (D.statusTemporada === 'pre_temporada') painel.appendChild(avisoPreTemporada());
-    var R = D.rodadaAtual;
-    var sel = el('select', { id: 'sel-rodada-tabela' });
-    sel.appendChild(el('option', { value: '', texto: D.statusTemporada === 'pre_temporada' ? 'Antes da 1ª rodada' : D.statusTemporada === 'encerrada' ? 'Final' : 'Atual' }));
-    for (var r = R; r >= 1; r--) sel.appendChild(el('option', { value: r, texto: 'Após rodada ' + r }));
-    sel.value = E.rodadaTabela || '';
+    var sel = seletorRodada(function () { desenhar(); });
     var seg = el('div', { classe: 'segmentado', role: 'group', 'aria-label': 'Recorte da tabela' });
     RECORTES.forEach(function (rc) {
       var b = el('button', { type: 'button', texto: rc[1], 'data-v': rc[0], title: rc[3] });
@@ -1994,8 +2113,8 @@ var Core = (function () {
     var mini = el('div');
     var projecao = el('div');
     function desenhar() {
-      var rod = sel.value ? Number(sel.value) : null;
-      E.rodadaTabela = rod;
+      sel.atualizar();
+      var rod = E.rodadaTabela || null;
       Array.prototype.forEach.call(seg.children, function (b) { b.setAttribute('aria-pressed', b.dataset.v === E.recorte ? 'true' : 'false'); });
       if (A.Regua) A.Regua.desenharProjecao(projecao, rod || D.rodadaAtual);
       var rc = RECORTES.filter(function (x) { return x[0] === E.recorte; })[0] || RECORTES[0];
@@ -2018,16 +2137,15 @@ var Core = (function () {
       if (rod) filtro.rodada_max = filtro.rodada_max != null ? Math.min(rod, filtro.rodada_max) : rod;
       limpar(destino);
       if (filtro.rodada_min != null && filtro.rodada_max != null && filtro.rodada_max < filtro.rodada_min) {
-        destino.appendChild(el('p', { classe: 'estado-vazio', texto: 'O ' + rc[1] + ' começa na rodada ' + filtro.rodada_min + '. Escolha "Atual" ou uma rodada a partir dela em "Ver tabela".' }));
+        destino.appendChild(el('p', { classe: 'estado-vazio', texto: 'O ' + rc[1] + ' começa na rodada ' + filtro.rodada_min + '. Escolha uma rodada a partir dela em "Rodada".' }));
         return;
       }
       anexar(destino, A.renderTabela(A.tabela(filtro), { vagas: null, variacao: null,
         caption: 'Recorte ' + rc[1] + ' (' + rc[3] + ')' + (rod ? ' — após a rodada ' + rod : '') }));
       destino.appendChild(el('p', { classe: 'xs muted', texto: 'Recortes seguem os mesmos critérios de desempate; o confronto direto considera só os jogos dentro do recorte. As zonas de classificação aparecem apenas na visão Geral.' }));
     }
-    sel.addEventListener('change', desenhar);
     anexar(painel, el('div', { classe: 'cartao' }, [
-      el('div', { classe: 'barra-controles' }, [el('label', { for: 'sel-rodada-tabela', texto: 'Ver tabela:' }), sel,
+      el('div', { classe: 'barra-controles' }, [sel.no,
         el('span', { classe: 'small muted', 'aria-hidden': 'true', texto: 'Recorte:' }), seg]),
       destino
     ]));
@@ -2053,7 +2171,7 @@ var Core = (function () {
   }
   function salvarMini() { try { localStorage.setItem(chaveMini(), JSON.stringify(selMini.ordem)); } catch (e) { /* navegador sem localStorage: a seleção vale só nesta visita */ } }
 
-  /** Jogo encerrado e dentro do filtro de rodadas da tabela (o mesmo "Ver tabela" / recorte). */
+  /** Jogo encerrado e dentro do filtro de rodadas da tabela (o mesmo "Rodada" / recorte). */
   function jogoContaNoFiltro(p, filtro) {
     if (p.status !== 'encerrado' || p.gols_mandante == null) return false;
     var r = p.rodada || 0;

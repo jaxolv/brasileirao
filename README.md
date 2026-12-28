@@ -209,7 +209,7 @@ git push
 
 | Aba | O que mostra | Como usar |
 |---|---|---|
-| **1. Tabela** | Classificação com zonas (Libertadores, Sul-Americana, rebaixamento), últimos 5 jogos e variação de posição. Embaixo, a **Mini-liga** (escolha clubes e veja a tabela só dos jogos entre eles, com o quadro "quem venceu quem"), a **projeção de pontos e chances** (régua histórica × modelo) e as estatísticas: artilheiros, assistências, cartões e posse. | **Ver tabela**: "Atual" ou "Após rodada N" (como a tabela estava ao fim daquela rodada). **Recorte**: Geral, 1º turno, 2º turno, Mandante (só jogos em casa) ou Visitante (só jogos fora). Os recortes podem ser combinados com a rodada. O ⓘ de cada linha explica o critério que decidiu a posição. |
+| **1. Tabela** | Classificação com zonas (Libertadores, Sul-Americana, rebaixamento), últimos 5 jogos e variação de posição. Embaixo, a **Mini-liga** (escolha clubes e veja a tabela só dos jogos entre eles, com o quadro "quem venceu quem"), a **projeção de pontos e chances** (régua histórica × modelo) e as estatísticas: artilheiros, assistências, cartões e posse. | **Rodada**: ‹ e › voltam ou avançam uma rodada; clicar no número abre a lista de todas as rodadas (✓ verde = completa, tracejada = em andamento, cinza = ainda sem jogos e não clicável). A tabela mostra como estava ao fim da rodada escolhida. **Recorte**: Geral, 1º turno, 2º turno, Mandante (só jogos em casa) ou Visitante (só jogos fora). Os recortes podem ser combinados com a rodada. O ⓘ de cada linha explica o critério que decidiu a posição. |
 | **2. Confrontos** | Os 20 clubes em **duas prateleiras de 10** (1º ao 10º e 11º ao 20º), na ordem atual da tabela, com posição, pontos e uma faixa no topo na cor da zona. | Clique num brasão para ver os jogos, os próximos jogos, a forma e os desfalques do clube. Clique num segundo brasão para ver o confronto direto. Os placares contra o clube selecionado aparecem nos brasões (C = em casa, F = fora). No celular, cada prateleira rola para o lado. |
 | **3. Histórico de posição** | Gráfico da posição de cada clube rodada a rodada (ou por data). | À esquerda do gráfico ficam as **posições (1º a 20º)**; à direita, **os 20 clubes na posição atual**. Clique num clube da direita para destacar a linha dele: as outras ficam em cinza. Dá para destacar vários; clique de novo para tirar. "Mostrar todos por igual" volta às 20 linhas coloridas. |
 | **4. Palpites** | Seus palpites rodada a rodada e a tabela projetada com eles. | Os palpites ficam salvos só no seu navegador. Exporte em PNG ou PDF para compartilhar. |
@@ -218,6 +218,10 @@ git push
 Manual completo da Previsão estatística, para quem não é da área de estatística: [docs/manual-previsao-estatistica.md](docs/manual-previsao-estatistica.md).
 
 ## 4. Mudanças recentes
+
+### 28/12/2026: seletor de rodada da tabela
+
+- **"Ver tabela" virou "Rodada: ‹ 32 ›"** (aba 1). As setas vão para a rodada anterior ou a próxima; clicar no número abre uma janela com todas as rodadas. Rodadas completas (todos os jogos encerrados) aparecem em verde com ✓; rodadas com só parte dos jogos aparecem tracejadas, com a contagem (ex.: 9/10); rodadas sem nenhum jogo ficam cinza e não podem ser escolhidas. A última rodada com jogos equivale à antiga opção "Atual".
 
 ### 26/12/2026: fonte oficial passa a ser o banco do FlashScore
 
@@ -248,7 +252,7 @@ Manual completo da Previsão estatística, para quem não é da área de estatí
 - **Mini-liga (aba 1):**
   - escolha 2 ou mais clubes (por exemplo, os de um mesmo estado) e veja a classificação só com os jogos entre eles, com os mesmos critérios de desempate;
   - mostra o melhor e o pior do grupo e o quadro "quem venceu quem" (até 10 clubes);
-  - segue a rodada e o recorte escolhidos em "Ver tabela";
+  - segue a rodada e o recorte escolhidos em "Rodada";
   - a seleção fica salva por temporada neste navegador.
 
 ### 02/12/2026

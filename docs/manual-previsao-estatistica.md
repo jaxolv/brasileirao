@@ -607,7 +607,7 @@ Faça os seus palpites na seção **Palpites** **antes** dos jogos. Depois, em *
 
 ## 10. Bônus: o quadro de projeção na seção Tabela
 
-Abaixo da classificação, na seção **Tabela**, há o quadro recolhível **"Projeção de pontos e chances: régua histórica × modelo"**. Ele junta as duas fontes numa tabela só e acompanha a rodada escolhida em "Ver tabela".
+Abaixo da classificação, na seção **Tabela**, há o quadro recolhível **"Projeção de pontos e chances: régua histórica × modelo"**. Ele junta as duas fontes numa tabela só e acompanha a rodada escolhida em "Rodada".
 
 | Coluna | O que significa |
 |---|---|
