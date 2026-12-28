@@ -3,7 +3,8 @@
  "clubes": {
   "_leia_me": "Correção de nome, sigla e brasão. A chave é o código do FlashScore do clube (veja config/clubes.json ou 'flashscore_id' em data/<ano>/times.json), o id numérico ou o nome exatamente como a fonte manda (ex.: 'Mineiro'). Todos os campos são opcionais. 'escudo' = caminho de uma imagem PNG, JPG ou WebP dentro do projeto (ex.: config/escudos/atletico-mg.png). Vale para todos os anos e é reaplicado a cada atualização. Para ativar o exemplo, tire o '_' do início da chave.",
   "hGLC5Bah": {
-   "nome": "Atlético-MG"
+   "nome": "Atlético-MG",
+   "escudo": "config/escudos/atletico-mg.png"
   },
   "UoAxb1Tq": {
    "nome": "Athletico",
@@ -11,10 +12,12 @@
    "escudo": "config/escudos/athletico.png"
   },
   "KGO4pUqO": {
-   "sigla": "CTB"
+   "sigla": "CTB",
+   "escudo": "config/escudos/coritiba.png"
   },
   "E1EFmhVh": {
-   "sigla": "GRE"
+   "sigla": "GRE",
+   "escudo": "config/escudos/gremio.png"
   },
   "tSCiHj0I": {
    "sigla": "INT"
@@ -61,6 +64,24 @@
   },
   "300000301292551": {
    "escudo": "config/escudos/vila-nova.png"
+  },
+  "UeD7XtzM": {
+   "escudo": "config/escudos/bahia.png"
+  },
+  "0SwtclaU": {
+   "escudo": "config/escudos/cruzeiro.png"
+  },
+  "pQ8ryEe7": {
+   "escudo": "config/escudos/mirassol.png"
+  },
+  "n3QdnjFB": {
+   "escudo": "config/escudos/santos.png"
+  },
+  "8bSbHipn": {
+   "escudo": "config/escudos/vitoria.png"
+  },
+  "jcQV3XP6": {
+   "escudo": "config/escudos/chapecoense.png"
   }
  },
  "partidas": {
