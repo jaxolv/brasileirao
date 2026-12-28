@@ -19,9 +19,9 @@
   {"id": "lib_campeao", "competicao": "libertadores", "posicao": "campeao", "fase": "grupos", "ativa": true,
    "rotulo": "título da Libertadores", "_confirmar": "Vaga extra ao Brasil quando o campeão é brasileiro."},
   {"id": "cdb_campeao", "competicao": "copa_do_brasil", "posicao": "campeao", "fase": "grupos", "ativa": true,
-   "rotulo": "campeão da Copa do Brasil", "rotulo_finalista": "finalista da Copa do Brasil", "_confirmar": "Pendência 1: quantas vagas a Copa do Brasil dá."},
+   "rotulo": "finalista da Copa do Brasil", "rotulo_finalista": "finalista da Copa do Brasil", "_confirmar": "Pendência 1: quantas vagas a Copa do Brasil dá."},
   {"id": "cdb_vice", "competicao": "copa_do_brasil", "posicao": "vice", "fase": "preliminar", "ativa": true,
-   "rotulo": "vice da Copa do Brasil", "rotulo_finalista": "finalista da Copa do Brasil", "herda_grupos_de": "cdb_campeao", "herda_ativo": true,
+   "rotulo": "finalista da Copa do Brasil", "rotulo_finalista": "finalista da Copa do Brasil", "herda_grupos_de": "cdb_campeao", "herda_ativo": true,
    "_regra": "Regra nova: o vice vai à pré-Libertadores, mas herda a vaga direta (fase de grupos) quando o campeão já tem vaga na fase de grupos (G4 da tabela ou outra rota, como o título da Libertadores). A vaga de pré que sobra volta para a tabela."},
   {"id": "sula_campeao", "competicao": "sulamericana", "posicao": "campeao", "fase": "grupos", "ativa": false,
    "rotulo": "título da Sul-Americana", "_confirmar": "Pendência 4: se o campeão da Sul-Americana entra como rota (desligada por padrão)."}
@@ -32,10 +32,10 @@
  },
  "por_temporada": {
   "_leia_me": "Ajustes das regras acima para um ano específico (o resto vale como está). 'rotas' muda campos de uma rota pelo id; outras seções (ex.: 'libertadores') são mescladas campo a campo. Até 2025 só o campeão da Copa do Brasil ia à Libertadores e cada título abria a sua vaga, mesmo do mesmo clube ('acumula_rotas'); a partir de 2026 os dois finalistas da Copa do Brasil vão (se não forem rebaixados) e as classificações não se acumulam.",
-  "2022": {"libertadores": {"acumula_rotas": true}, "rotas": {"cdb_vice": {"ativa": false}}},
-  "2023": {"libertadores": {"acumula_rotas": true}, "rotas": {"cdb_vice": {"ativa": false}}},
-  "2024": {"libertadores": {"acumula_rotas": true}, "rotas": {"cdb_vice": {"ativa": false}}},
-  "2025": {"libertadores": {"acumula_rotas": true}, "rotas": {"cdb_vice": {"ativa": false}}}
+  "2022": {"libertadores": {"acumula_rotas": true}, "rotas": {"cdb_vice": {"ativa": false}, "cdb_campeao": {"rotulo": "campeão da Copa do Brasil"}}},
+  "2023": {"libertadores": {"acumula_rotas": true}, "rotas": {"cdb_vice": {"ativa": false}, "cdb_campeao": {"rotulo": "campeão da Copa do Brasil"}}},
+  "2024": {"libertadores": {"acumula_rotas": true}, "rotas": {"cdb_vice": {"ativa": false}, "cdb_campeao": {"rotulo": "campeão da Copa do Brasil"}}},
+  "2025": {"libertadores": {"acumula_rotas": true}, "rotas": {"cdb_vice": {"ativa": false}, "cdb_campeao": {"rotulo": "campeão da Copa do Brasil"}}}
  },
  "rotulos_zona": {
   "lib_grupos": "Libertadores — fase de grupos",

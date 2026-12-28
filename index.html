@@ -1298,7 +1298,38 @@ var Core = (function () {
     if (!D.cacheTabelas[k]) D.cacheTabelas[k] = Core.classificar(D.partidas, filtro, D.times);
     return D.cacheTabelas[k];
   }
-  function vagasDe(linhas) { return Core.calcularVagas(linhas.map(function (l) { return l.time_id; }), D.vagasCfg, D.donos); }
+  /**
+   * Vagas da tabela após a rodada `rod` (sem rodada: a tabela de hoje).
+   * As vagas extras das copas só entram a partir da data informada em config/overrides.json
+   * ("vale_desde": dia da final da Libertadores, dia em que os finalistas da Copa do Brasil
+   * foram definidos...). Sem data, a copa só conta na tabela final da temporada encerrada.
+   */
+  function hojeISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function referenciaVagas(rod) {
+    if (!rod) return { data: hojeISO(), final: D.statusTemporada === 'encerrada' };
+    var dia = '';
+    D.encerradas.forEach(function (p) { if (p.rodada <= rod && p.dia && p.dia > dia) dia = p.dia; });
+    return { data: dia, final: false };
+  }
+  function copaValeEm(c, ref) {
+    if (!c || !c.status) return false;
+    if (c.vale_desde) return !!ref.data && ref.data >= String(c.vale_desde).slice(0, 10);
+    return ref.final;
+  }
+  function vagasDe(linhas, rod) {
+    var ref = referenciaVagas(rod), comps = D.competicoes || {};
+    var cfg = Object.assign({}, D.vagasCfg, { rotas: (D.vagasCfg.rotas || []).map(function (r) {
+      return Object.assign({}, r, { ativa: !!r.ativa && copaValeEm(comps[r.competicao], ref) });
+    }) });
+    var donos = Core.donosDasCompeticoes(cfg, comps);
+    var vg = Core.calcularVagas(linhas.map(function (l) { return l.time_id; }), cfg, donos);
+    vg.cfg = cfg; vg.donos = donos;
+    vg.copas_pendentes = (D.vagasCfg.rotas || []).filter(function (r, i) { return r.ativa && !cfg.rotas[i].ativa; });
+    return vg;
+  }
 
   function mostrarErroFatal(msg) {
     var p = document.getElementById('corpo-tabela') || document.getElementById('painel-tabela');
@@ -1706,13 +1737,8 @@ var Core = (function () {
       var z = vg ? vg.zonas[l.time_id] : null;
       var cls = [];
       if (z && z.zona) cls.push('zona-' + z.zona);
+      // a origem da vaga (tabela, título ou final de copa) fica só no tooltip ⓘ do fim da linha
       var selos = [];
-      if (z && z.zona && z.zona.indexOf('lib') === 0) {
-        // destaca só quem se classificou fora do Brasileirão (títulos e finais de copas);
-        // a vaga pela tabela fica no tooltip ⓘ do fim da linha
-        var rot = z.rotas && z.rotas.length ? rotuloOrigem(z.origem) : null;
-        if (rot && rot !== 'pela tabela') selos.push(el('span', { classe: 'selo selo--rota', texto: rot }));
-      }
       if (l.sorteio && completa) selos.push(el('span', { classe: 'selo selo--sorteio', texto: 'empate total — sorteio CBF' }));
       var delta = op.variacao ? op.variacao[l.time_id] : null;
       var varCel = delta == null ? el('span', { classe: 'var-igual', texto: '—' }) :
@@ -1765,9 +1791,9 @@ var Core = (function () {
         'Base pela tabela: ' + D.vagasCfg.libertadores.grupos_tabela + ' na fase de grupos + ' + D.vagasCfg.libertadores.preliminar_tabela + ' na preliminar. Cada clube classificado por copa abre uma vaga a mais; ' +
           (D.vagasCfg.libertadores.acumula_rotas ? 'nesta temporada as classificações se acumulam (um clube com duas rotas abre duas vagas)' : 'as classificações não se acumulam (duas rotas do mesmo clube contam uma vez)') +
           (D.vagasCfg.libertadores.max_clubes ? ', até o máximo de ' + D.vagasCfg.libertadores.max_clubes + ' clubes brasileiros' : '') + '.', el('br')];
-      (D.vagasCfg.rotas || []).forEach(function (r) {
+      (vg.cfg.rotas || []).forEach(function (r) {
         if (!r.ativa) return;
-        var dono = D.donos[r.id], txt;
+        var dono = vg.donos[r.id], txt;
         var cc = (D.competicoes || {})[r.competicao];
         if (dono == null) txt = 'indefinida';
         else if (cc && cc.status !== 'definido' && r.rotulo_finalista) txt = (typeof dono === 'string' ? dono.slice(3) : nome(dono)) + ' (final ainda não disputada; vaga garantida com qualquer resultado)';
@@ -1776,9 +1802,13 @@ var Core = (function () {
         else txt = nome(dono);
         out.push('• ' + rotuloOrigem(r.id) + ': ' + txt, el('br'));
       });
-      var viceCdb = (D.vagasCfg.rotas || []).some(function (r) { return r.id === 'cdb_vice' && r.ativa; });
+      var viceCdb = (vg.cfg.rotas || []).some(function (r) { return r.id === 'cdb_vice' && r.ativa; });
+      var cdbConta = (vg.cfg.rotas || []).some(function (r) { return r.competicao === 'copa_do_brasil' && r.ativa; });
       out.push('Total de vagas do Brasil: ' + vg.lib_total + '. A vaga que um clube teria pela tabela passa para o próximo colocado.' +
-        (viceCdb ? ' O vice da Copa do Brasil herda a vaga direta quando o campeão já tem vaga na fase de grupos.' : ' Nesta temporada o vice da Copa do Brasil não ganha vaga.'));
+        (!cdbConta ? '' : viceCdb ? ' Os dois finalistas da Copa do Brasil se classificam; se o campeão já tiver vaga na fase de grupos, o outro finalista herda a vaga direta.' : ' Nesta temporada só o campeão da Copa do Brasil ganha vaga.'));
+      var pend = [];
+      vg.copas_pendentes.forEach(function (r) { var n = ((D.competicoes || {})[r.competicao] || {}).nome || { libertadores: 'Libertadores', copa_do_brasil: 'Copa do Brasil', sulamericana: 'Sul-Americana' }[r.competicao] || r.competicao; if (pend.indexOf(n) < 0) pend.push(n); });
+      if (pend.length) out.push(el('br'), 'Ainda não contam (resultado não informado até esta rodada): ' + pend.join(', ') + '. As vagas extras entram a partir da data informada em config/overrides.json ("vale_desde").');
       return out;
     });
     var extra = [];
@@ -2135,7 +2165,7 @@ var Core = (function () {
       if (rc[0] !== 'geral') { desenharRecorte(rc, rod); return; }
       var linhas = A.tabela(rod ? { rodada_max: rod } : null);
       var ant = A.tabela({ rodada_max: (rod || D.rodadaAtual) - 1 });
-      var vg = A.vagasDe(linhas);
+      var vg = A.vagasDe(linhas, rod);
       limpar(destino);
       anexar(destino, [A.cabecalhoVagas(vg, linhas)].concat(A.renderTabela(linhas, {
         vagas: vg, variacao: A.variacaoEntre(linhas, ant),
