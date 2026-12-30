@@ -1,15 +1,55 @@
 {
- "padrao": 2026,
+ "padrao": 2027,
  "modo": "real",
- "provedor": "football_data",
+ "provedor": "flashscore",
  "anos": [
+  {
+   "ano": 2022,
+   "status": "encerrada",
+   "rodada_atual": 38,
+   "tabela_provisoria": false,
+   "campeao": "Palmeiras",
+   "atualizado_em": "26/12/2026 16:31"
+  },
+  {
+   "ano": 2023,
+   "status": "encerrada",
+   "rodada_atual": 38,
+   "tabela_provisoria": false,
+   "campeao": "Palmeiras",
+   "atualizado_em": "26/12/2026 16:31"
+  },
+  {
+   "ano": 2024,
+   "status": "encerrada",
+   "rodada_atual": 38,
+   "tabela_provisoria": false,
+   "campeao": "Botafogo",
+   "atualizado_em": "26/12/2026 16:31"
+  },
+  {
+   "ano": 2025,
+   "status": "encerrada",
+   "rodada_atual": 38,
+   "tabela_provisoria": false,
+   "campeao": "Flamengo",
+   "atualizado_em": "26/12/2026 16:31"
+  },
   {
    "ano": 2026,
    "status": "encerrada",
    "rodada_atual": 38,
    "tabela_provisoria": false,
    "campeao": "Flamengo",
-   "atualizado_em": "03/12/2026 11:47"
+   "atualizado_em": "26/12/2026 16:31"
+  },
+  {
+   "ano": 2027,
+   "status": "pre_temporada",
+   "rodada_atual": 0,
+   "tabela_provisoria": true,
+   "campeao": null,
+   "atualizado_em": "26/12/2026 15:40"
   }
  ]
 }

@@ -1,13 +1,14 @@
 """Atualiza todos os dados do painel com um único comando.
 
+A fonte é o banco SQLite do coletor FlashScore (FLASHSCORE_DB no .env): nada
+é buscado na internet.
+
 Uso:
-  python rodar_api.py                          # temporada padrão (config/temporadas.json), API-Football
+  python rodar_api.py                          # temporada padrão (config/temporadas.json)
   python rodar_api.py --temporada 2026 2027    # várias temporadas: cada uma vai para data/<ano>/
   python rodar_api.py --temporada 2026 --reconstruir   # previsões rodada a rodada de um ano já jogado
   python rodar_api.py --demo                   # mundo fictício (2026 encerrada + 2027 em pré-temporada)
   python rodar_api.py --demo --demo-rodada 25  # mundo fictício com a temporada pela metade
-  python rodar_api.py --provedor football_data
-  python rodar_api.py --forcar                 # ignora o cache
 
 Cada temporada fica em data/<ano>/; o seletor de ano do site lê data/temporadas.json.
 As temporadas anteriores (base da régua histórica e do prior) ficam em
@@ -23,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 import time
 from datetime import timedelta
@@ -43,10 +45,11 @@ from previsoes import (acrescentar_snapshot, atualizar_previsoes, chave_dados, f
                        novo_snapshot)
 from prob_historica import ALVOS, combinar, p_hist_atual, treinar_com_cache
 from providers import ErroProvedor, LimiteDiarioAtingido, criar_provedor
+from providers.flashscore import id_num
 from simulacao import erro_monte_carlo, jogos_restantes, montar_base_simulacao, simular
 from utils import (STATUS_AGENDADO, STATUS_ENCERRADO, TOTAL_RODADAS, data_path, fmt_br, load_config, local_day,
                    log, normalizar_nome, parse_iso, read_json, root_path, to_utc_iso, write_json)
-from vagas import calcular_vagas, donos_das_competicoes
+from vagas import calcular_vagas, donos_das_competicoes, regras_da_temporada
 
 def temporada_padrao() -> int:
     cfg = read_json(utils.config_path("temporadas.json"), {}) or {}
@@ -57,10 +60,10 @@ def parse_args(argv=None):
     ap = argparse.ArgumentParser(description="Atualiza os dados do Painel do Brasileirão.")
     ap.add_argument("--temporada", type=int, nargs="+", default=None,
                     help="um ou mais anos (padrão: 'padrao' de config/temporadas.json)")
-    ap.add_argument("--provedor", default=os.environ.get("PROVEDOR", "api_football"),
-                    choices=["api_football", "football_data"])
+    ap.add_argument("--provedor", default="flashscore", choices=["flashscore"],
+                    help="fonte de dados (banco local do coletor FlashScore)")
     ap.add_argument("--demo", action="store_true", help="gera uma temporada fictícia (sem chave)")
-    ap.add_argument("--forcar", action="store_true", help="ignora o cache e busca tudo de novo")
+    ap.add_argument("--forcar", action="store_true", help="refaz tudo sem aproveitar os arquivos anteriores")
     ap.add_argument("--reconstruir", action="store_true",
                     help="recalcula previsões e probabilidades das rodadas passadas (rotulado retrospectivo)")
     ap.add_argument("--simulacoes", type=int, default=None, help="número de simulações (padrão: modelo.json)")
@@ -97,14 +100,24 @@ def _correcoes_clubes(overrides: dict) -> list[tuple[str, dict]]:
             if not str(k).startswith("_") and isinstance(v, dict)]
 
 
-def _correcao_do_clube(id_clube, nome_fonte: str, correcoes: list[tuple[str, dict]]) -> dict | None:
-    """Casa pelo id; se não houver, pelo nome da fonte (sem acento/maiúsculas)."""
+def _codigo_e_id(chave: str, id_clube) -> bool:
+    """A chave é o código do FlashScore (ex.: 'UoAxb1Tq') deste clube? (vale também no histórico,
+    que só guarda o id numérico)."""
+    try:
+        return re.fullmatch(r"[A-Za-z0-9]{8}", chave) is not None and id_num(chave) == int(id_clube)
+    except (TypeError, ValueError):
+        return False
+
+
+def _correcao_do_clube(id_clube, nome_fonte: str, correcoes: list[tuple[str, dict]],
+                       codigo_fonte: str | None = None) -> dict | None:
+    """Casa pelo id (numérico ou o código do FlashScore); se não houver, pelo nome da fonte (sem acento/maiúsculas)."""
     for chave, dados in correcoes:
-        if chave == str(id_clube):
+        if chave == str(id_clube) or (codigo_fonte and chave == codigo_fonte) or _codigo_e_id(chave, id_clube):
             return dados
     alvo = normalizar_nome(nome_fonte)
     for chave, dados in correcoes:
-        if not chave.isdigit() and normalizar_nome(chave) == alvo:
+        if not chave.isdigit() and not _codigo_e_id(chave, id_clube) and normalizar_nome(chave) == alvo:
             return dados
     return None
 
@@ -117,7 +130,7 @@ def aplicar_correcoes_clubes(times: list[dict], overrides: dict) -> list[dict]:
         return times
     out = []
     for t in times:
-        c = _correcao_do_clube(t["id"], t.get("nome", ""), correcoes)
+        c = _correcao_do_clube(t["id"], t.get("nome", ""), correcoes, t.get("flashscore_id"))
         t = dict(t)
         if c:
             if c.get("nome"):
@@ -193,7 +206,7 @@ class Pipeline:
         self.ano = ano
         utils.usar_temporada(ano)
         self.cfg_provedor = load_config("provedor.json")
-        self.cfg_vagas = load_config("vagas.json")
+        self.cfg_vagas = regras_da_temporada(load_config("vagas.json"), ano)
         self.cfg_modelo = load_config("modelo.json")
         self.cfg_temporadas = read_json(utils.config_path("temporadas.json"), {}) or {}
         self.overrides = read_json(utils.config_path("overrides.json"), {}) or {}
@@ -224,6 +237,14 @@ class Pipeline:
         log.warning("%s: usando dados anteriores", rotulo)
         return padrao
 
+    def ler_hist_prob(self) -> dict:
+        """Snapshots de probabilidades já gravados, só se forem desta temporada, modo e fonte
+        (outra fonte tem outros ids de clubes: os snapshots antigos não servem)."""
+        hist_prob = self.ler("historico_probabilidades.json", {}) or {}
+        if (hist_prob.get("temporada"), hist_prob.get("modo"), hist_prob.get("provedor")) != (self.ano, self.modo, self.provedor.nome):
+            return {}
+        return hist_prob
+
     # ---- etapas
     def executar(self) -> dict:
         a = self.args
@@ -248,7 +269,7 @@ class Pipeline:
             cfg_ano = (self.cfg_temporadas.get("anos") or {}).get(str(self.ano)) or {}
             partidas = calendario_provisorio(times, self.ano, cfg_ano.get("inicio_previsto"))
             self.provisoria = True
-            self.avisos.append("Tabela de jogos PROVISÓRIA: a CBF/API ainda não publicou o calendário de "
+            self.avisos.append("Tabela de jogos PROVISÓRIA: a base de dados ainda não tem jogos de "
                                f"{self.ano}. As chances usam um turno e returno genérico e mudam um pouco quando a "
                                "tabela oficial sair.")
         aplicar_overrides_partidas(partidas, self.overrides)
@@ -277,7 +298,7 @@ class Pipeline:
         if publicada:
             comps = self.opcional("Competições externas", lambda: self.provedor.competicoes_externas(ids),
                                   self.ler("competicoes_externas.json", {}) if mesma_base else {})
-        comps = aplicar_overrides(comps or {}, self.overrides)
+        comps = aplicar_overrides(comps or {}, self.overrides, self.ano)
         self.gravar("competicoes_externas.json", comps)
 
         historico = self.atualizar_historico()
@@ -473,10 +494,8 @@ class Pipeline:
             h = p_hist.get(tid)
             combinados[tid] = {alvo: round(combinar(c[alvo], h[alvo][0] if h else None, comb_cfg[alvo]), 4) for alvo in ALVOS}
         if gravar_snapshot:
-            hist_prob = self.ler("historico_probabilidades.json", {}) or {}
-            if hist_prob.get("temporada") not in (None, self.ano) or hist_prob.get("modo") not in (None, self.modo):
-                hist_prob = {}
-            hist_prob.update(temporada=self.ano, modo=self.modo)
+            hist_prob = self.ler_hist_prob()
+            hist_prob.update(temporada=self.ano, modo=self.modo, provedor=self.provedor.nome)
             snap = novo_snapshot(rodada, agora, modelo.versao, sim, p_hist, combinados, tabela,
                                  chave_dados(partidas, modelo.versao), reconstruido, self.modo)
             if acrescentar_snapshot(hist_prob, snap):
@@ -502,8 +521,8 @@ class Pipeline:
         (os resultados fictícios só são 'revelados' depois de cada previsão).
         Com dados reais, tudo fica rotulado como reconstruído (retrospectivo)."""
         rotulo = self.modo != "demo"
-        hist_prob = self.ler("historico_probabilidades.json", {}) or {}
-        ja_tem = {s["rodada"] for s in hist_prob.get("snapshots", []) if hist_prob.get("modo") == self.modo}
+        hist_prob = self.ler_hist_prob()
+        ja_tem = {s["rodada"] for s in hist_prob.get("snapshots", [])}
         n = self.cfg_modelo["simulacao"]["n_reconstrucao"]
         if self.args.simulacoes:
             n = min(n, self.args.simulacoes)
@@ -635,7 +654,7 @@ def main(argv=None) -> int:
         try:
             metas.append(Pipeline(args, ano).executar())
         except LimiteDiarioAtingido as exc:
-            log.error("Temporada %s: cota da API esgotada: %s. Os dados anteriores foram mantidos.", ano, exc)
+            log.error("Temporada %s: limite da fonte atingido: %s. Os dados anteriores foram mantidos.", ano, exc)
             codigo = 2
         except ErroProvedor as exc:
             log.error("Temporada %s: %s", ano, exc)

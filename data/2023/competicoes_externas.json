@@ -1,0 +1,47 @@
+{
+ "libertadores": {
+  "nome": "Libertadores",
+  "final_jogo_unico": true,
+  "participantes": [],
+  "chaveamento": null,
+  "situacao": {},
+  "status": "definido",
+  "fase": "Final",
+  "campeao": 51071968182232,
+  "vice": "EXT",
+  "campeao_nome": "Fluminense",
+  "vice_nome": "Boca Juniors (ARG)",
+  "temporada": 2023,
+  "fonte": "manual (overrides.json)"
+ },
+ "copa_do_brasil": {
+  "nome": "Copa do Brasil",
+  "final_jogo_unico": false,
+  "participantes": [],
+  "chaveamento": null,
+  "situacao": {},
+  "status": "definido",
+  "fase": "Final",
+  "campeao": 93970504933453,
+  "vice": 115302232746935,
+  "campeao_nome": "São Paulo",
+  "vice_nome": "Flamengo",
+  "temporada": 2023,
+  "fonte": "manual (overrides.json)"
+ },
+ "sulamericana": {
+  "nome": "Sul-Americana",
+  "final_jogo_unico": true,
+  "participantes": [],
+  "chaveamento": null,
+  "situacao": {},
+  "status": "definido",
+  "fase": "Final",
+  "campeao": "EXT",
+  "vice": 14214353643654,
+  "campeao_nome": "LDU (EQU)",
+  "vice_nome": "Fortaleza",
+  "temporada": 2023,
+  "fonte": "manual (overrides.json)"
+ }
+}

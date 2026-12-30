@@ -1,0 +1,185 @@
+{
+ "jogadores": [
+  {
+   "jogador_id": 147267431187153,
+   "nome": "De Arrascaeta",
+   "time_id": 115302232746935,
+   "assistencias": 14
+  },
+  {
+   "jogador_id": 159588939681540,
+   "nome": "Kaio Jorge",
+   "time_id": 1644364238482,
+   "assistencias": 8
+  },
+  {
+   "jogador_id": 1065482165633,
+   "nome": "Paulo Henrique",
+   "time_id": 8586170774291,
+   "assistencias": 8
+  },
+  {
+   "jogador_id": 49626917840340,
+   "nome": "Alan Patrick",
+   "time_id": 195290857915134,
+   "assistencias": 7
+  },
+  {
+   "jogador_id": 87690995593686,
+   "nome": "Guilherme",
+   "time_id": 172753923993673,
+   "assistencias": 7
+  },
+  {
+   "jogador_id": 99113252183381,
+   "nome": "Jhon Jhon",
+   "time_id": 161786240783904,
+   "assistencias": 7
+  },
+  {
+   "jogador_id": 2608635009034,
+   "nome": "Lucas Piton",
+   "time_id": 8586170774291,
+   "assistencias": 7
+  },
+  {
+   "jogador_id": 37417334141603,
+   "nome": "Matheus Pereira",
+   "time_id": 1644364238482,
+   "assistencias": 7
+  },
+  {
+   "jogador_id": 71010565515604,
+   "nome": "Maurício",
+   "time_id": 152724060434291,
+   "assistencias": 7
+  },
+  {
+   "jogador_id": 1292836858220,
+   "nome": "Pavón",
+   "time_id": 49372463834185,
+   "assistencias": 7
+  },
+  {
+   "jogador_id": 51368674768505,
+   "nome": "Ademir",
+   "time_id": 107932468850816,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 166662247494928,
+   "nome": "Hulk",
+   "time_id": 152357649177991,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 59140759822181,
+   "nome": "Lucas Lima",
+   "time_id": 71465368731906,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 21791680315894,
+   "nome": "Lucas Mugni",
+   "time_id": 179620539162511,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 87321155976993,
+   "nome": "Pedro",
+   "time_id": 115302232746935,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 154447943787340,
+   "nome": "Reinaldo",
+   "time_id": 181087277606239,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 194188663138660,
+   "nome": "William",
+   "time_id": 1644364238482,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 159217785197463,
+   "nome": "Willian José",
+   "time_id": 107932468850816,
+   "assistencias": 6
+  },
+  {
+   "jogador_id": 50175914671731,
+   "nome": "Alesson",
+   "time_id": 181087277606239,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 120027473690025,
+   "nome": "Carlos Eduardo",
+   "time_id": 181087277606239,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 160982476423304,
+   "nome": "Carrascal J.",
+   "time_id": 115302232746935,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 108873453098526,
+   "nome": "Enzo Diaz",
+   "time_id": 93970504933453,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 167234443245291,
+   "nome": "Erick",
+   "time_id": 30300728233923,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 113262796026638,
+   "nome": "Gomez A.",
+   "time_id": 8586170774291,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 167965202035259,
+   "nome": "Kaiki",
+   "time_id": 1644364238482,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 147705596507383,
+   "nome": "Marcelo Hermes",
+   "time_id": 57939082126759,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 50272480447215,
+   "nome": "Moreira N.",
+   "time_id": 8586170774291,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 17239814696021,
+   "nome": "Rony",
+   "time_id": 152357649177991,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 202402768982605,
+   "nome": "Samuel Lino",
+   "time_id": 115302232746935,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 22469701890094,
+   "nome": "Santiago Rodríguez",
+   "time_id": 160403434040781,
+   "assistencias": 5
+  }
+ ],
+ "fonte": "calculado a partir dos eventos"
+}

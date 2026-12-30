@@ -1,142 +1,203 @@
 {
- "1777": {
+ "108498491921414": {
   "lesionados": [],
-  "suspensos": [],
+  "suspensos": [
+   {
+    "jogador_id": 159606924654261,
+    "nome": "Jadson",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 106299236743386
+   }
+  ],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 11
  },
- "1770": {
+ "152357649177991": {
   "lesionados": [],
-  "suspensos": [],
+  "suspensos": [
+   {
+    "jogador_id": 139190390658618,
+    "nome": "Ruan Tressoldi",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 211156253814682
+   },
+   {
+    "jogador_id": 122925685250452,
+    "nome": "Alan Franco",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 211156253814682
+   }
+  ],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 9
  },
- "4286": {
+ "107932468850816": {
   "lesionados": [],
-  "suspensos": [],
+  "suspensos": [
+   {
+    "jogador_id": 37612509960280,
+    "nome": "Caio Alexandre",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 211156253814682
+   }
+  ],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 10
  },
- "1772": {
+ "160403434040781": {
   "lesionados": [],
   "suspensos": [],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 12
  },
- "4287": {
+ "160655344594992": {
   "lesionados": [],
   "suspensos": [],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 6
  },
- "1779": {
+ "92202052648452": {
   "lesionados": [],
   "suspensos": [],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 12
  },
- "4241": {
+ "71363154460112": {
   "lesionados": [],
   "suspensos": [],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 8
  },
- "1771": {
+ "1644364238482": {
   "lesionados": [],
   "suspensos": [],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 6
  },
- "1783": {
+ "115302232746935": {
   "lesionados": [],
   "suspensos": [],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 8
  },
- "1765": {
+ "51071968182232": {
   "lesionados": [],
   "suspensos": [],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 10
  },
- "1767": {
+ "49372463834185": {
   "lesionados": [],
   "suspensos": [],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 4
  },
- "6684": {
+ "195290857915134": {
   "lesionados": [],
-  "suspensos": [],
+  "suspensos": [
+   {
+    "jogador_id": 3512398767854,
+    "nome": "Vitor Naum",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 56584135719801
+   }
+  ],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 8
  },
- "1766": {
+ "181087277606239": {
   "lesionados": [],
-  "suspensos": [],
+  "suspensos": [
+   {
+    "jogador_id": 14822692672695,
+    "nome": "Carlos Eduardo",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 175289135116224
+   }
+  ],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 11
  },
- "4364": {
+ "152724060434291": {
   "lesionados": [],
   "suspensos": [],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 11
  },
- "1769": {
+ "161786240783904": {
   "lesionados": [],
   "suspensos": [],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 10
  },
- "1768": {
+ "9542603685835": {
   "lesionados": [],
-  "suspensos": [],
+  "suspensos": [
+   {
+    "jogador_id": 58067052676445,
+    "nome": "Zé Ricardo",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 116180231120706
+   }
+  ],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 5
  },
- "6685": {
+ "172753923993673": {
   "lesionados": [],
   "suspensos": [],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 13
  },
- "1776": {
+ "93970504933453": {
   "lesionados": [],
-  "suspensos": [],
+  "suspensos": [
+   {
+    "jogador_id": 115958413822071,
+    "nome": "Djhordney",
+    "motivo": "3º cartão amarelo",
+    "partida_origem": 106299236743386
+   },
+   {
+    "jogador_id": 153302134777109,
+    "nome": "Dorival Junior",
+    "motivo": "cartão vermelho",
+    "partida_origem": 106299236743386
+   }
+  ],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 12
  },
- "1780": {
+ "8586170774291": {
   "lesionados": [],
   "suspensos": [],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 7
  },
- "1782": {
+ "30300728233923": {
   "lesionados": [],
   "suspensos": [],
   "vendidos": [],
   "manuais": [],
-  "pendurados": 0
+  "pendurados": 9
  }
 }

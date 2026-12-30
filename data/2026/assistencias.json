@@ -1,275 +1,185 @@
 {
  "jogadores": [
   {
-   "jogador_id": 178710,
+   "jogador_id": 59130052773664,
+   "nome": "Josue",
+   "time_id": 71363154460112,
+   "assistencias": 13
+  },
+  {
+   "jogador_id": 195318841888516,
+   "nome": "Andreas Pereira",
+   "time_id": 152724060434291,
+   "assistencias": 10
+  },
+  {
+   "jogador_id": 160982476423304,
+   "nome": "Carrascal J.",
+   "time_id": 115302232746935,
+   "assistencias": 9
+  },
+  {
+   "jogador_id": 202402768982605,
    "nome": "Samuel Lino",
-   "time_id": 1783,
-   "jogos": 37,
-   "gols": 14,
-   "assistencias": 9,
-   "penaltis": 0
+   "time_id": 115302232746935,
+   "assistencias": 9
   },
   {
-   "jogador_id": 29012,
-   "nome": "Jorge Carrascal",
-   "time_id": 1783,
-   "jogos": 31,
-   "gols": 8,
-   "assistencias": 9,
-   "penaltis": 1
+   "jogador_id": 172979257774951,
+   "nome": "Giovanni Augusto",
+   "time_id": 160655344594992,
+   "assistencias": 8
   },
   {
-   "jogador_id": 1077,
-   "nome": "Pedro",
-   "time_id": 1783,
-   "jogos": 38,
-   "gols": 21,
-   "assistencias": 7,
-   "penaltis": 1
+   "jogador_id": 179745877293169,
+   "nome": "Rodrigo Garro",
+   "time_id": 92202052648452,
+   "assistencias": 8
   },
   {
-   "jogador_id": 45490,
+   "jogador_id": 209378631232059,
+   "nome": "Arroyo K.",
+   "time_id": 1644364238482,
+   "assistencias": 7
+  },
+  {
+   "jogador_id": 167234443245291,
+   "nome": "Erick",
+   "time_id": 30300728233923,
+   "assistencias": 7
+  },
+  {
+   "jogador_id": 87910228107038,
+   "nome": "Joao Cruz",
+   "time_id": 108498491921414,
+   "assistencias": 7
+  },
+  {
+   "jogador_id": 30288947443325,
+   "nome": "López J.",
+   "time_id": 152724060434291,
+   "assistencias": 7
+  },
+  {
+   "jogador_id": 37417334141603,
    "nome": "Matheus Pereira",
-   "time_id": 1771,
-   "jogos": 34,
-   "gols": 11,
-   "assistencias": 7,
-   "penaltis": 0
+   "time_id": 1644364238482,
+   "assistencias": 7
   },
   {
-   "jogador_id": 170698,
-   "nome": "José Manuel López",
-   "time_id": 1769,
-   "jogos": 33,
-   "gols": 10,
-   "assistencias": 7,
-   "penaltis": 0
+   "jogador_id": 137823291106863,
+   "nome": "Varela",
+   "time_id": 115302232746935,
+   "assistencias": 7
   },
   {
-   "jogador_id": 21689,
-   "nome": "Hulk",
-   "time_id": 1765,
-   "jogos": 30,
-   "gols": 7,
-   "assistencias": 7,
-   "penaltis": 1
+   "jogador_id": 123190401162668,
+   "nome": "Igor Formiga",
+   "time_id": 181087277606239,
+   "assistencias": 6
   },
   {
-   "jogador_id": 1327,
-   "nome": "Gabriel Barbosa",
-   "time_id": 6685,
-   "jogos": 31,
-   "gols": 16,
-   "assistencias": 5,
-   "penaltis": 2
+   "jogador_id": 87321155976993,
+   "nome": "Pedro",
+   "time_id": 115302232746935,
+   "assistencias": 6
   },
   {
-   "jogador_id": 76910,
-   "nome": "Luciano Acosta",
-   "time_id": 1765,
-   "jogos": 32,
-   "gols": 6,
-   "assistencias": 5,
-   "penaltis": 0
+   "jogador_id": 45212593519776,
+   "nome": "Rodriguez J.",
+   "time_id": 8586170774291,
+   "assistencias": 6
   },
   {
-   "jogador_id": 1129,
+   "jogador_id": 106623716013677,
+   "nome": "Acosta L.",
+   "time_id": 51071968182232,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 30153275422067,
    "nome": "Alerrandro",
-   "time_id": 6684,
-   "jogos": 36,
-   "gols": 6,
-   "assistencias": 5,
-   "penaltis": 1
+   "time_id": 195290857915134,
+   "assistencias": 5
   },
   {
-   "jogador_id": 8491,
-   "nome": "Neymar",
-   "time_id": 6685,
-   "jogos": 19,
-   "gols": 10,
-   "assistencias": 4,
-   "penaltis": 5
+   "jogador_id": 50175914671731,
+   "nome": "Alesson",
+   "time_id": 181087277606239,
+   "assistencias": 5
   },
   {
-   "jogador_id": 22061,
-   "nome": "Johan Carbonero",
-   "time_id": 6684,
-   "jogos": 37,
-   "gols": 8,
-   "assistencias": 4,
-   "penaltis": 0
+   "jogador_id": 133305148603108,
+   "nome": "Benavidez G.",
+   "time_id": 108498491921414,
+   "assistencias": 5
   },
   {
-   "jogador_id": 203646,
-   "nome": "Matheuzinho",
-   "time_id": 1782,
-   "jogos": 36,
-   "gols": 6,
-   "assistencias": 4,
-   "penaltis": 2
+   "jogador_id": 93024113703777,
+   "nome": "Esquivel L.",
+   "time_id": 108498491921414,
+   "assistencias": 5
   },
   {
-   "jogador_id": 28614,
+   "jogador_id": 496750756431,
+   "nome": "Gabriel",
+   "time_id": 172753923993673,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 57872293972382,
+   "nome": "Montoro A.",
+   "time_id": 160403434040781,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 216170234848246,
+   "nome": "Mosquera H.",
+   "time_id": 161786240783904,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 16998082344689,
+   "nome": "Rodrigo Nestor",
+   "time_id": 107932468850816,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 80005041917591,
+   "nome": "Vitinho",
+   "time_id": 92202052648452,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 107535898945310,
+   "nome": "Éverton Ribeiro",
+   "time_id": 107932468850816,
+   "assistencias": 5
+  },
+  {
+   "jogador_id": 187534712779708,
    "nome": "Agustín Canobbio",
-   "time_id": 1765,
-   "jogos": 30,
-   "gols": 6,
-   "assistencias": 4,
-   "penaltis": 0
+   "time_id": 51071968182232,
+   "assistencias": 4
   },
   {
-   "jogador_id": 192070,
-   "nome": "Kevin Viveros",
-   "time_id": 1768,
-   "jogos": 32,
-   "gols": 21,
-   "assistencias": 3,
-   "penaltis": 4
+   "jogador_id": 56372556272644,
+   "nome": "Alex Telles",
+   "time_id": 160403434040781,
+   "assistencias": 4
   },
   {
-   "jogador_id": 91310,
-   "nome": "Kaio Jorge",
-   "time_id": 1771,
-   "jogos": 31,
-   "gols": 16,
-   "assistencias": 3,
-   "penaltis": 4
+   "jogador_id": 15944373064644,
+   "nome": "Amuzu F.",
+   "time_id": 49372463834185,
+   "assistencias": 4
   },
   {
-   "jogador_id": 276795,
-   "nome": "Carlos Renê",
-   "time_id": 1782,
-   "jogos": 29,
-   "gols": 12,
-   "assistencias": 3,
-   "penaltis": 0
-  },
-  {
-   "jogador_id": 192626,
-   "nome": "Kaio César",
-   "time_id": 1779,
-   "jogos": 27,
-   "gols": 9,
-   "assistencias": 3,
-   "penaltis": 0
-  },
-  {
-   "jogador_id": 169236,
-   "nome": "Lucas Barbosa",
-   "time_id": 4286,
-   "jogos": 35,
-   "gols": 8,
-   "assistencias": 3,
-   "penaltis": 0
-  },
-  {
-   "jogador_id": 22306,
-   "nome": "Jhon Arias",
-   "time_id": 1769,
-   "jogos": 30,
-   "gols": 7,
-   "assistencias": 3,
-   "penaltis": 0
-  },
-  {
-   "jogador_id": 12837,
-   "nome": "Renato Kayzer",
-   "time_id": 1782,
-   "jogos": 32,
-   "gols": 6,
-   "assistencias": 3,
-   "penaltis": 1
-  },
-  {
-   "jogador_id": 16481,
-   "nome": "Alan Patrick",
-   "time_id": 6684,
-   "jogos": 35,
-   "gols": 6,
-   "assistencias": 3,
-   "penaltis": 1
-  },
-  {
-   "jogador_id": 1325,
-   "nome": "Yuri Alberto",
-   "time_id": 1779,
-   "jogos": 25,
-   "gols": 6,
-   "assistencias": 3,
-   "penaltis": 1
-  },
-  {
-   "jogador_id": 90803,
-   "nome": "Alef Manga",
-   "time_id": 4287,
-   "jogos": 27,
-   "gols": 5,
-   "assistencias": 3,
-   "penaltis": 0
-  },
-  {
-   "jogador_id": 3137,
-   "nome": "Jonathan Calleri",
-   "time_id": 1776,
-   "jogos": 33,
-   "gols": 12,
-   "assistencias": 2,
-   "penaltis": 2
-  },
-  {
-   "jogador_id": 37833,
-   "nome": "Carlos Vinícius",
-   "time_id": 1767,
-   "jogos": 36,
-   "gols": 11,
-   "assistencias": 2,
-   "penaltis": 2
-  },
-  {
-   "jogador_id": 140873,
-   "nome": "Luciano Juba",
-   "time_id": 1777,
-   "jogos": 35,
-   "gols": 11,
-   "assistencias": 2,
-   "penaltis": 5
-  },
-  {
-   "jogador_id": 149704,
-   "nome": "Danilo dos Santos de Oliveira",
-   "time_id": 1770,
-   "jogos": 27,
-   "gols": 10,
-   "assistencias": 2,
-   "penaltis": 0
-  },
-  {
-   "jogador_id": 169022,
-   "nome": "Breno Lopes",
-   "time_id": 4241,
-   "jogos": 34,
-   "gols": 10,
-   "assistencias": 2,
-   "penaltis": 0
-  },
-  {
-   "jogador_id": 42901,
-   "nome": "Luciano",
-   "time_id": 1776,
-   "jogos": 30,
-   "gols": 9,
-   "assistencias": 2,
-   "penaltis": 2
-  },
-  {
-   "jogador_id": 77159,
-   "nome": "Jefferson Savarino",
-   "time_id": 1765,
-   "jogos": 32,
-   "gols": 7,
-   "assistencias": 2,
-   "penaltis": 1
+   "jogador_id": 21897245235389,
+   "nome": "Bobadilla",
+   "time_id": 93970504933453,
+   "assistencias": 4
   }
  ],
- "fonte": "provedor"
+ "fonte": "calculado a partir dos eventos"
 }

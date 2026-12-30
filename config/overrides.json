@@ -1,30 +1,87 @@
 {
  "_leia_me": "Ajustes manuais. Chaves que começam com '_' são comentários e são ignoradas. Os ids de partida e de clube estão em data/partidas.json e data/times.json.",
  "clubes": {
-  "_leia_me": "Correção de nome, sigla e brasão. A chave é o id do clube (veja data/<ano>/times.json) ou o nome exatamente como a fonte manda (ex.: 'Mineiro'). Todos os campos são opcionais. 'escudo' = caminho de uma imagem PNG, JPG ou WebP dentro do projeto (ex.: config/escudos/atletico-mg.png). Vale para todos os anos e é reaplicado a cada atualização. Para ativar o exemplo, tire o '_' do início da chave.",
-  "1766": {
-   "nome": "Atlético-MG"
-  },
-  "1768": {
-   "nome": "Athletico",
-   "sigla": "CAP",
+  "_leia_me": "Correção de nome, sigla e brasão. A chave é o código do FlashScore do clube (veja config/clubes.json ou 'flashscore_id' em data/<ano>/times.json), o id numérico ou o nome exatamente como a fonte manda (ex.: 'Mineiro'). Todos os campos são opcionais. 'escudo' = caminho de uma imagem PNG, JPG ou WebP dentro do projeto (ex.: config/escudos/atletico-mg.png). Vale para todos os anos e é reaplicado a cada atualização. Para ativar o exemplo, tire o '_' do início da chave.",
+  "hGLC5Bah": {
+   "nome": "Atlético-MG",
    "escudo": "config/escudos/atletico-mg.png"
   },
-  "4241": {
-   "sigla": "CTB"
+  "UoAxb1Tq": {
+   "nome": "Athletico",
+   "sigla": "CAP",
+   "escudo": "config/escudos/athletico.png"
   },
-  "1767": {
-   "sigla": "GRE"
+  "KGO4pUqO": {
+   "sigla": "CTB",
+   "escudo": "config/escudos/coritiba.png"
   },
-  "6684": {
+  "E1EFmhVh": {
+   "sigla": "GRE",
+   "escudo": "config/escudos/gremio.png"
+  },
+  "tSCiHj0I": {
    "sigla": "INT"
   },
-  "1776": {
+  "QgP0oAUH": {
    "sigla": "SPO"
   },
-  "4287": {
+  "2i0B6Zul": {
    "nome": "Remo",
    "sigla": "REM"
+  },
+  "42FbPIs2": {
+   "escudo": "config/escudos/fortaleza.png"
+  },
+  "p0JrJCV5": {
+   "escudo": "config/escudos/ceara.png"
+  },
+  "GS36K259": {
+   "escudo": "config/escudos/juventude.png"
+  },
+  "KIBeGAFO": {
+   "escudo": "config/escudos/sport.png"
+  },
+  "48b7cubd": {
+   "escudo": "config/escudos/criciuma.png"
+  },
+  "8M0mP8nt": {
+   "escudo": "config/escudos/atletico-go.png"
+  },
+  "zVvjqDOo": {
+   "escudo": "config/escudos/cuiaba.png"
+  },
+  "hfAZyE0t": {
+   "escudo": "config/escudos/goias.png"
+  },
+  "xUT0Bp8o": {
+   "escudo": "config/escudos/america-mg.png"
+  },
+  "rPzY7fWt": {
+   "escudo": "config/escudos/avai.png"
+  },
+  "300002495476441": {
+   "escudo": "config/escudos/novorizontino.png"
+  },
+  "300000301292551": {
+   "escudo": "config/escudos/vila-nova.png"
+  },
+  "UeD7XtzM": {
+   "escudo": "config/escudos/bahia.png"
+  },
+  "0SwtclaU": {
+   "escudo": "config/escudos/cruzeiro.png"
+  },
+  "pQ8ryEe7": {
+   "escudo": "config/escudos/mirassol.png"
+  },
+  "n3QdnjFB": {
+   "escudo": "config/escudos/santos.png"
+  },
+  "8bSbHipn": {
+   "escudo": "config/escudos/vitoria.png"
+  },
+  "jcQV3XP6": {
+   "escudo": "config/escudos/chapecoense.png"
   }
  },
  "partidas": {
@@ -48,6 +105,136 @@
   }
  ],
  "competicoes_externas": {
-  "_leia_me": "Use quando a API não trouxer o chaveamento. Exemplo de Copa do Brasil definida: {\"status\": \"definido\", \"campeao\": 127, \"vice\": \"BR:Clube da Série B\"}. Exemplo indefinido: {\"status\": \"indefinido\", \"participantes\": [{\"id\": 127, \"nome\": \"Clube\", \"tipo\": \"serie_a\"}, {\"id\": 9001, \"nome\": \"Rival\", \"tipo\": \"ext\", \"elo\": 1650}], \"chaveamento\": [[127, 9001]], \"ida_e_volta\": true, \"final_jogo_unico\": true}"
+  "_leia_me": "Resultado das copas que mexem nas vagas, um bloco por temporada (a fonte de dados só tem a Série A). Campeão/vice da Série A = id do clube (data/<ano>/times.json); clube estrangeiro = \"EXT\"; brasileiro fora da Série A = \"BR:Nome\". Copa definida: {\"status\": \"definido\", \"campeao\": id, \"vice\": id}. Final marcada e não disputada: {\"status\": \"final\", \"finalistas\": [id1, id2]}. Indefinida: {\"status\": \"indefinido\", \"participantes\": [{\"id\": id, \"nome\": \"Clube\", \"tipo\": \"serie_a\"}, {\"id\": 9001, \"nome\": \"Rival\", \"tipo\": \"ext\", \"elo\": 1650}], \"chaveamento\": [[id, 9001]], \"ida_e_volta\": true, \"final_jogo_unico\": true}. O bloco do ano substitui o que a fonte trouxer. As regras de vagas de cada ano ficam em config/vagas.json -> por_temporada. Data da vaga: \"vale_desde\": \"AAAA-MM-DD\" diz a partir de quando a copa mexe nas vagas da tabela (Libertadores = dia da final; Copa do Brasil = dia em que os finalistas foram definidos, ex.: {\"status\": \"final\", \"finalistas\": [id1, id2], \"vale_desde\": \"2027-10-20\"}). A tabela de cada rodada só conta a copa se a data já tiver passado até o último jogo daquela rodada; sem \"vale_desde\", a copa só conta na tabela final da temporada encerrada.",
+  "2022": {
+   "libertadores": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 115302232746935,
+    "vice": 108498491921414,
+    "campeao_nome": "Flamengo",
+    "vice_nome": "Athletico"
+   },
+   "copa_do_brasil": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 115302232746935,
+    "vice": 92202052648452,
+    "campeao_nome": "Flamengo",
+    "vice_nome": "Corinthians"
+   },
+   "sulamericana": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": "EXT",
+    "vice": 93970504933453,
+    "campeao_nome": "Independiente del Valle (EQU)",
+    "vice_nome": "São Paulo"
+   }
+  },
+  "2023": {
+   "libertadores": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 51071968182232,
+    "vice": "EXT",
+    "campeao_nome": "Fluminense",
+    "vice_nome": "Boca Juniors (ARG)"
+   },
+   "copa_do_brasil": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 93970504933453,
+    "vice": 115302232746935,
+    "campeao_nome": "São Paulo",
+    "vice_nome": "Flamengo"
+   },
+   "sulamericana": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": "EXT",
+    "vice": 14214353643654,
+    "campeao_nome": "LDU (EQU)",
+    "vice_nome": "Fortaleza"
+   }
+  },
+  "2024": {
+   "libertadores": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 160403434040781,
+    "vice": 152357649177991,
+    "campeao_nome": "Botafogo",
+    "vice_nome": "Atlético-MG"
+   },
+   "copa_do_brasil": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 115302232746935,
+    "vice": 152357649177991,
+    "campeao_nome": "Flamengo",
+    "vice_nome": "Atlético-MG"
+   },
+   "sulamericana": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": "EXT",
+    "vice": 1644364238482,
+    "campeao_nome": "Racing (ARG)",
+    "vice_nome": "Cruzeiro"
+   }
+  },
+  "2025": {
+   "libertadores": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 115302232746935,
+    "vice": 152724060434291,
+    "campeao_nome": "Flamengo",
+    "vice_nome": "Palmeiras"
+   },
+   "copa_do_brasil": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 92202052648452,
+    "vice": 8586170774291,
+    "campeao_nome": "Corinthians",
+    "vice_nome": "Vasco"
+   },
+   "sulamericana": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": "EXT",
+    "vice": 152357649177991,
+    "campeao_nome": "Lanús (ARG)",
+    "vice_nome": "Atlético-MG"
+   }
+  },
+  "2026": {
+   "libertadores": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 152724060434291,
+    "vice": "EXT",
+    "campeao_nome": "Palmeiras",
+    "vice_nome": "Estudiantes (ARG)"
+   },
+   "copa_do_brasil": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": 152724060434291,
+    "vice": 49372463834185,
+    "campeao_nome": "Palmeiras",
+    "vice_nome": "Grêmio"
+   },
+   "sulamericana": {
+    "status": "definido",
+    "fase": "Final",
+    "campeao": "EXT",
+    "vice": 152357649177991,
+    "campeao_nome": "Boca Juniors (ARG)",
+    "vice_nome": "Atlético-MG"
+   }
+  }
  }
 }

@@ -2,7 +2,8 @@ import math
 from datetime import datetime, timezone
 
 from conftest import jogo, times_ficticios
-from modelo import Insumos, Modelo, ajustar_poisson, matriz_placar, resumo_placar, versao_modelo
+from modelo import (Insumos, Modelo, ajustar_poisson, matriz_placar, multiplicadores, percentuais_de, pesos_do_cfg,
+                    resumo_placar, versao_modelo)
 from utils import load_config
 
 
@@ -55,5 +56,37 @@ def test_versao_muda_com_pesos_e_nao_com_textos():
     v1 = versao_modelo(cfg)
     cfg["fatores"]["fator_casa"]["descricao"] = "outro texto"
     assert versao_modelo(cfg) == v1
-    cfg["fatores"]["fator_casa"]["peso"] = 0.7
+    cfg["fatores"]["fator_casa"]["percentual"] = 30
     assert versao_modelo(cfg) != v1
+
+
+def test_percentual_e_a_fatia_do_efeito_total():
+    influencia = {"a": 0.2, "b": 0.05, "c": 0.01}
+    m = multiplicadores({"a": 50, "b": 30, "c": 20}, {}, influencia, 0.5)
+    efeito = {f: m[f] * influencia[f] for f in m}
+    total = sum(efeito.values())
+    assert abs(total - 0.5) < 0.01  # a escala total é preservada
+    assert abs(efeito["a"] / total - 0.50) < 0.01 and abs(efeito["c"] / total - 0.20) < 0.01
+
+
+def test_percentuais_normalizados_e_desligado_redistribui():
+    influencia = {"a": 0.2, "b": 0.1}
+    assert multiplicadores({"a": 2, "b": 2}, {}, influencia, 0.3) == multiplicadores({"a": 50, "b": 50}, {}, influencia, 0.3)
+    m = multiplicadores({"a": 50, "b": 50}, {"b": False}, influencia, 0.3)
+    assert m["b"] == 0.0 and m["a"] == 1.5  # 100% do efeito vai para o fator ligado
+
+
+def test_percentuais_de_e_o_inverso():
+    influencia = {"a": 0.22, "b": 0.34, "c": 0.006}
+    mult = {"a": 1.0, "b": 0.8, "c": 0.5}
+    pct, escala = percentuais_de(mult, influencia)
+    assert abs(sum(pct.values()) - 100) < 0.05
+    assert multiplicadores(pct, {}, influencia, escala) == mult
+
+
+def test_config_em_percentuais_reproduz_os_multiplicadores():
+    cfg = load_config("modelo.json")
+    assert abs(sum(v["percentual"] for v in cfg["fatores"].values() if v["ativo"]) - 100) < 0.05
+    antigo = {"fatores": {f: {"ativo": v["ativo"], "peso": pesos_do_cfg(cfg)[f]} for f, v in cfg["fatores"].items()},
+              "parametros": cfg["parametros"], "combinacao": cfg["combinacao"]}
+    assert versao_modelo(antigo) == versao_modelo(cfg)  # formato antigo com os mesmos multiplicadores = mesma versão

@@ -1,20 +1,24 @@
 {
- "_leia_me": "Pesos e parâmetros do modelo de previsão. 'peso' multiplica a contribuição calibrada de cada fator (1.0 = como calibrado; 0 = sem efeito). Mudar qualquer valor de 'fatores', 'parametros' ou 'combinacao' cria uma nova versão no histórico de previsões.",
- "versao_nome": "v1",
+ "_leia_me": "Pesos e parâmetros do modelo de previsão. Em 'fatores', 'percentual' é a fatia do efeito total do modelo que cabe a cada fator: os fatores ligados somam 100% (se não somarem, são normalizados). Ex.: 50 = o fator responde, em média, por metade do quanto a previsão se afasta de um jogo entre times iguais em campo neutro. Mudar qualquer valor de 'fatores', 'percentuais', 'parametros' ou 'combinacao' cria uma nova versão no histórico de previsões.",
+ "versao_nome": "v2",
+ "percentuais": {
+  "_leia_me": "Como o percentual vira multiplicador: multiplicador = (percentual / soma dos ligados) × escala / influencia_ref. 'influencia_ref' (em cada fator) é o efeito médio do fator com multiplicador 1 numa temporada inteira: média de |contribuição do mandante − do visitante| em escala log de gols. 'escala' é o efeito total distribuído entre os fatores: aumente para previsões mais confiantes, diminua para mais cautelosas. Medidos pelo backtest.py em 2024–2026; outras_competicoes e desfalques são estimativas (sem dados históricos). O backtest.py atualiza esses valores.",
+  "escala": 0.6603
+ },
  "fatores": {
-  "desempenho_temporada": {"ativo": true, "peso": 1.0, "rotulo": "Desempenho no ano e forma recente",
+  "desempenho_temporada": {"ativo": true, "percentual": 32, "influencia_ref": 0.2223, "rotulo": "Desempenho no ano e forma recente",
    "descricao": "Força de ataque e defesa no campeonato (Dixon-Coles com decaimento no tempo), rating Elo, forma nos últimos jogos e chutes no gol como aproximação de xG."},
-  "outras_competicoes": {"ativo": true, "peso": 1.0, "rotulo": "Outras competições e cansaço",
+  "outras_competicoes": {"ativo": true, "percentual": 2, "influencia_ref": 0.012, "influencia_ref_estimada": true, "rotulo": "Outras competições e cansaço",
    "descricao": "Resultados recentes em Copa do Brasil, Libertadores, Sul-Americana e estaduais, dias de descanso, jogos nos últimos 14 dias e viagens."},
-  "fator_casa": {"ativo": true, "peso": 1.0, "rotulo": "Fator casa",
+  "fator_casa": {"ativo": true, "percentual": 48, "influencia_ref": 0.3364, "rotulo": "Fator casa",
    "descricao": "Vantagem de mando estimada dos dados do próprio campeonato, ajuste por clube e modificador de torcida (overrides.json)."},
-  "desfalques": {"ativo": true, "peso": 1.0, "rotulo": "Desfalques",
+  "desfalques": {"ativo": true, "percentual": 4, "influencia_ref": 0.03, "influencia_ref_estimada": true, "rotulo": "Desfalques",
    "descricao": "Lesionados, suspensos (calculados pelos cartões) e vendidos, ponderados pela importância de cada jogador; goleiro titular tem peso próprio."},
-  "adversario_recente": {"ativo": true, "peso": 1.0, "rotulo": "Momento do adversário",
+  "adversario_recente": {"ativo": true, "percentual": 1, "influencia_ref": 0.0092, "rotulo": "Momento do adversário",
    "descricao": "Desempenho do adversário nos últimos 7 jogos em todas as competições."},
-  "anos_anteriores": {"ativo": true, "peso": 1.0, "rotulo": "Últimos anos (prior)",
+  "anos_anteriores": {"ativo": true, "percentual": 12, "influencia_ref": 0.0473, "rotulo": "Últimos anos (prior)",
    "descricao": "Força dos clubes nas 3 temporadas anteriores, com peso decrescente; domina no início do campeonato e perde peso a cada jogo."},
-  "retrospecto": {"ativo": true, "peso": 0.5, "rotulo": "Retrospecto do confronto",
+  "retrospecto": {"ativo": true, "percentual": 1, "influencia_ref": 0.0063, "rotulo": "Retrospecto do confronto",
    "descricao": "Últimos 10 jogos entre os dois clubes. Fator fraco, com encolhimento forte."}
  },
  "parametros": {

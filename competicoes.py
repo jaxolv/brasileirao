@@ -125,12 +125,29 @@ def _codigo_dono(p: dict):
     return "EXT"
 
 
-def aplicar_overrides(competicoes: dict, overrides: dict) -> dict:
-    """Cenários manuais de config/overrides.json têm prioridade sobre a API."""
-    for chave, manual in (overrides.get("competicoes_externas") or {}).items():
-        if chave.startswith("_") or not isinstance(manual, dict):
+def aplicar_overrides(competicoes: dict, overrides: dict, ano: int | None = None) -> dict:
+    """Cenários manuais de config/overrides.json têm prioridade sobre a API.
+
+    Dois formatos:
+    - por ano (preferido): {"2024": {"libertadores": {...}, "copa_do_brasil": {...}}}.
+      O cenário do ano substitui por inteiro o que a fonte (ou um arquivo antigo) trouxe.
+    - avulso: {"copa_do_brasil": {..., "temporada": 2026}}; sem "temporada" vale
+      para todos os anos e é mesclado ao que veio da fonte."""
+    blocos = overrides.get("competicoes_externas") or {}
+    for chave, manual in blocos.items():
+        if chave.startswith("_") or chave.isdigit() or not isinstance(manual, dict):
+            continue
+        if ano is not None and manual.get("temporada") not in (None, ano):
             continue
         atual = competicoes.setdefault(chave, {"nome": NOMES.get(chave, chave)})
         atual.update({k: v for k, v in manual.items() if not k.startswith("_")})
         atual["fonte"] = "manual (overrides.json)"
+    do_ano = blocos.get(str(ano)) if ano is not None else None
+    for chave, manual in (do_ano or {}).items() if isinstance(do_ano, dict) else []:
+        if chave.startswith("_") or not isinstance(manual, dict):
+            continue
+        competicoes[chave] = {"nome": NOMES.get(chave, chave), "final_jogo_unico": FINAL_UNICA.get(chave, True),
+                              "participantes": [], "chaveamento": None, "situacao": {},
+                              **{k: v for k, v in manual.items() if not k.startswith("_")},
+                              "temporada": ano, "fonte": "manual (overrides.json)"}
     return competicoes

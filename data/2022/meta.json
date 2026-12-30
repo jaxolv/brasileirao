@@ -1,0 +1,40 @@
+{
+ "temporada": 2022,
+ "provedor": "flashscore",
+ "modo": "real",
+ "status_temporada": "encerrada",
+ "tabela_provisoria": false,
+ "inicio_previsto": null,
+ "atualizado_em": "26/12/2026 16:31",
+ "atualizado_em_iso": "2026-12-26T19:31:10Z",
+ "agora_referencia": "2026-12-26T19:31:06Z",
+ "agora_referencia_br": "26/12/2026 16:31",
+ "rodada_atual": 38,
+ "proxima_rodada": null,
+ "total_rodadas": 38,
+ "requisicoes_usadas": 0,
+ "requisicoes_por_endpoint": {},
+ "plano": "FlashScore (banco local)",
+ "uso_api_hoje": null,
+ "limite_api_dia": null,
+ "capacidades": {
+  "estatisticas": true,
+  "eventos": true,
+  "escalacoes": true,
+  "cartoes": true,
+  "forma_externa": false,
+  "desfalques": true,
+  "transferencias": false,
+  "competicoes_externas": false,
+  "historico": true,
+  "confronto_direto": false
+ },
+ "avisos": [
+  "Fonte FlashScore (banco local): sem forma em outras competições, copas e transferências. Libertadores, Sul-Americana e Copa do Brasil podem ser informadas em config/overrides.json."
+ ],
+ "validacao_classificacao": {
+  "status": "sem tabela oficial para comparar"
+ },
+ "versao_modelo": "e56c4b101e36",
+ "duracao_seg": 4.4
+}

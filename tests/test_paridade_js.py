@@ -12,7 +12,7 @@ import pytest
 
 from classificacao import classificar
 from conftest import ROOT, jogo, times_ficticios
-from vagas import calcular_vagas
+from vagas import calcular_vagas, donos_das_competicoes
 
 NODE = shutil.which("node")
 pytestmark = pytest.mark.skipif(NODE is None, reason="Node.js não instalado")
@@ -32,7 +32,8 @@ def rodar_js(payload: dict) -> dict:
     script = core_js_source() + """
 const entrada = JSON.parse(require('fs').readFileSync(0, 'utf8'));
 const saida = {tabelas: entrada.tabelas.map(t => Core.classificar(entrada.partidas[t.p], t.filtro, entrada.times)),
-               vagas: entrada.vagas.map(v => Core.calcularVagas(v.ordem, v.cfg, v.donos))};
+               vagas: entrada.vagas.map(v => Core.calcularVagas(v.ordem, v.cfg, v.donos)),
+               donos: (entrada.donos || []).map(d => Core.donosDasCompeticoes(d.cfg, d.comps))};
 process.stdout.write(JSON.stringify(saida));
 """
     res = subprocess.run([NODE, "-e", script], input=json.dumps(payload), capture_output=True, text=True, timeout=60)
@@ -82,3 +83,61 @@ def test_vagas_iguais_em_python_e_js(cfg_vagas):
         assert zonas_py == res_js["zonas"], caso
         for chave in ("lib_total", "g_tabela", "via_copas", "cortes", "rotas_indefinidas", "fora_da_tabela"):
             assert res_py[chave] == res_js[chave], (chave, caso)
+
+
+def test_donos_das_competicoes_iguais_em_python_e_js(cfg_vagas):
+    """Inclui finalistas conhecidos de copa ainda não decidida."""
+    rnd = random.Random(11)
+    casos = []
+    for _ in range(200):
+        cfg = json.loads(json.dumps(cfg_vagas))
+        for r in cfg["rotas"]:
+            r["ativa"] = rnd.random() < 0.7
+            if r["id"] == "cdb_vice" and rnd.random() < 0.3:
+                r["fase"] = "preliminar"
+        comps = {}
+        for chave in ("libertadores", "copa_do_brasil", "sulamericana"):
+            st = rnd.choice(["definido", "indefinido", "final", None])
+            if st is None:
+                continue
+            c = {"status": st}
+            if st == "definido":
+                c.update(campeao=rnd.choice([1, 2, "EXT", "BR:Clube B"]), vice=rnd.choice([3, 4, "EXT"]))
+            if rnd.random() < 0.6:
+                c["finalistas"] = rnd.sample([1, 2, 3, "BR:Clube B", "EXT"], rnd.choice([1, 2, 2, 2]))
+            comps[chave] = c
+        casos.append({"cfg": cfg, "comps": comps})
+    js = rodar_js({"partidas": [], "times": [], "tabelas": [], "vagas": [], "donos": casos})
+    for caso, res_js in zip(casos, js["donos"]):
+        assert donos_das_competicoes(caso["cfg"], caso["comps"]) == res_js
+
+
+def test_regras_da_temporada_iguais_em_python_e_js():
+    from vagas import regras_da_temporada
+    cfg = json.loads((ROOT / "config" / "vagas.json").read_text(encoding="utf-8"))
+    cfg["por_temporada"]["2030"] = {"libertadores": {"max_clubes": 9, "_x": 1}, "rotas": {"sula_campeao": {"ativa": True}}}
+    anos = [2022, 2025, 2026, 2027, 2030, None]
+    script = core_js_source() + """
+const e = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+process.stdout.write(JSON.stringify(e.anos.map(a => Core.regrasDaTemporada(e.cfg, a))));
+"""
+    res = subprocess.run([NODE, "-e", script], input=json.dumps({"cfg": cfg, "anos": anos}), capture_output=True, text=True, encoding="utf-8", timeout=60)
+    assert res.returncode == 0, res.stderr
+    for ano, js in zip(anos, json.loads(res.stdout)):
+        assert regras_da_temporada(cfg, ano) == js, ano
+
+
+def test_vagas_com_rotas_acumuladas_iguais_em_python_e_js():
+    cfg = json.loads((ROOT / "config" / "vagas.json").read_text(encoding="utf-8"))
+    cfg["libertadores"]["acumula_rotas"] = True
+    ordem = list(range(1, 21))
+    rnd = random.Random(3)
+    casos = []
+    for _ in range(80):
+        donos = {r["id"]: rnd.choice([None, "EXT", "BR:Clube", *rnd.sample(ordem, 3)]) for r in cfg["rotas"] if r["ativa"]}
+        rnd.shuffle(ordem)
+        casos.append({"ordem": list(ordem), "cfg": cfg, "donos": donos})
+    js = rodar_js({"partidas": [], "times": [], "tabelas": [], "vagas": casos})
+    for caso, res_js in zip(casos, js["vagas"]):
+        py = json.loads(json.dumps(calcular_vagas(caso["ordem"], caso["cfg"], caso["donos"])))
+        assert py == res_js

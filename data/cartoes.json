@@ -1,0 +1,570 @@
+{
+ "jogadores": {
+  "amarelos": [
+   {
+    "jogador_id": 10903,
+    "nome": "Thiago Lacerda",
+    "time_id": 109,
+    "total": 10,
+    "amarelos": 10
+   },
+   {
+    "jogador_id": 12503,
+    "nome": "Danilo Coutinho",
+    "time_id": 125,
+    "total": 9,
+    "amarelos": 9
+   },
+   {
+    "jogador_id": 10204,
+    "nome": "Danilo Teixeira",
+    "time_id": 102,
+    "total": 9,
+    "amarelos": 9
+   },
+   {
+    "jogador_id": 11513,
+    "nome": "Davi Moreira",
+    "time_id": 115,
+    "total": 9,
+    "amarelos": 9
+   },
+   {
+    "jogador_id": 10804,
+    "nome": "Tiago Farias",
+    "time_id": 108,
+    "total": 9,
+    "amarelos": 9
+   },
+   {
+    "jogador_id": 10306,
+    "nome": "Danilo Barbosa",
+    "time_id": 103,
+    "total": 8,
+    "amarelos": 8
+   },
+   {
+    "jogador_id": 12214,
+    "nome": "Everton Xavier",
+    "time_id": 122,
+    "total": 8,
+    "amarelos": 8
+   },
+   {
+    "jogador_id": 12203,
+    "nome": "Luan Nogueira",
+    "time_id": 122,
+    "total": 8,
+    "amarelos": 8
+   },
+   {
+    "jogador_id": 10208,
+    "nome": "Otávio Bittencourt",
+    "time_id": 102,
+    "total": 8,
+    "amarelos": 8
+   },
+   {
+    "jogador_id": 11506,
+    "nome": "Otávio Valadares",
+    "time_id": 115,
+    "total": 8,
+    "amarelos": 8
+   },
+   {
+    "jogador_id": 12304,
+    "nome": "Thiago Henriques",
+    "time_id": 123,
+    "total": 8,
+    "amarelos": 8
+   },
+   {
+    "jogador_id": 10404,
+    "nome": "Wesley Fontes",
+    "time_id": 104,
+    "total": 8,
+    "amarelos": 8
+   },
+   {
+    "jogador_id": 12908,
+    "nome": "Yago Xavier",
+    "time_id": 129,
+    "total": 8,
+    "amarelos": 8
+   },
+   {
+    "jogador_id": 10408,
+    "nome": "Breno Fontes",
+    "time_id": 104,
+    "total": 7,
+    "amarelos": 7
+   },
+   {
+    "jogador_id": 13003,
+    "nome": "Cauã Esteves",
+    "time_id": 130,
+    "total": 7,
+    "amarelos": 7
+   },
+   {
+    "jogador_id": 12012,
+    "nome": "Enzo Cardoso",
+    "time_id": 120,
+    "total": 7,
+    "amarelos": 7
+   },
+   {
+    "jogador_id": 12916,
+    "nome": "Felipe Coutinho",
+    "time_id": 129,
+    "total": 7,
+    "amarelos": 7
+   },
+   {
+    "jogador_id": 12004,
+    "nome": "Lucas Moreira",
+    "time_id": 120,
+    "total": 7,
+    "amarelos": 7
+   },
+   {
+    "jogador_id": 13205,
+    "nome": "Murilo Fontes",
+    "time_id": 132,
+    "total": 7,
+    "amarelos": 7
+   },
+   {
+    "jogador_id": 10304,
+    "nome": "Pedro Gomes",
+    "time_id": 103,
+    "total": 7,
+    "amarelos": 7
+   },
+   {
+    "jogador_id": 12109,
+    "nome": "Rafael Cardoso",
+    "time_id": 121,
+    "total": 7,
+    "amarelos": 7
+   },
+   {
+    "jogador_id": 10812,
+    "nome": "Thiago Sampaio",
+    "time_id": 108,
+    "total": 7,
+    "amarelos": 7
+   },
+   {
+    "jogador_id": 12711,
+    "nome": "Wesley Teixeira",
+    "time_id": 127,
+    "total": 7,
+    "amarelos": 7
+   },
+   {
+    "jogador_id": 12712,
+    "nome": "Yago Bittencourt",
+    "time_id": 127,
+    "total": 7,
+    "amarelos": 7
+   },
+   {
+    "jogador_id": 13215,
+    "nome": "André Nogueira",
+    "time_id": 132,
+    "total": 6,
+    "amarelos": 6
+   },
+   {
+    "jogador_id": 11306,
+    "nome": "Breno Xavier",
+    "time_id": 113,
+    "total": 6,
+    "amarelos": 6
+   },
+   {
+    "jogador_id": 10316,
+    "nome": "Bruno Fontes",
+    "time_id": 103,
+    "total": 6,
+    "amarelos": 6
+   },
+   {
+    "jogador_id": 13207,
+    "nome": "Bruno Fontes",
+    "time_id": 132,
+    "total": 6,
+    "amarelos": 6
+   },
+   {
+    "jogador_id": 13004,
+    "nome": "Caio Henriques",
+    "time_id": 130,
+    "total": 6,
+    "amarelos": 6
+   },
+   {
+    "jogador_id": 12314,
+    "nome": "Caio Teixeira",
+    "time_id": 123,
+    "total": 6,
+    "amarelos": 6
+   }
+  ],
+  "vermelhos": [
+   {
+    "jogador_id": 10420,
+    "nome": "André Lacerda",
+    "time_id": 104,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 12014,
+    "nome": "André Macedo",
+    "time_id": 120,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 11213,
+    "nome": "Breno Nogueira",
+    "time_id": 112,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 12604,
+    "nome": "Bruno Cardoso",
+    "time_id": 126,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 12509,
+    "nome": "Caio Duarte",
+    "time_id": 125,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 10620,
+    "nome": "Caio Valadares",
+    "time_id": 106,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 12515,
+    "nome": "Cauã Almeida",
+    "time_id": 125,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 13003,
+    "nome": "Cauã Esteves",
+    "time_id": 130,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 12513,
+    "nome": "Cauã Pacheco",
+    "time_id": 125,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 10803,
+    "nome": "Cauã Siqueira",
+    "time_id": 108,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 12706,
+    "nome": "Diego Fontes",
+    "time_id": 127,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 10222,
+    "nome": "Diego Henriques",
+    "time_id": 102,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 12220,
+    "nome": "Enzo Cardoso",
+    "time_id": 122,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 12012,
+    "nome": "Enzo Cardoso",
+    "time_id": 120,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 12603,
+    "nome": "Felipe Coutinho",
+    "time_id": 126,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 12623,
+    "nome": "Gabriel Nogueira",
+    "time_id": 126,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 12106,
+    "nome": "Heitor Xavier",
+    "time_id": 121,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 12319,
+    "nome": "Igor Coutinho",
+    "time_id": 123,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 12705,
+    "nome": "Igor Duarte",
+    "time_id": 127,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 12506,
+    "nome": "Igor Henriques",
+    "time_id": 125,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 11309,
+    "nome": "Jonas Bittencourt",
+    "time_id": 113,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 11310,
+    "nome": "Jonas Farias",
+    "time_id": 113,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 13211,
+    "nome": "Jonas Guedes",
+    "time_id": 132,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 10908,
+    "nome": "Jonas Guedes",
+    "time_id": 109,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 12107,
+    "nome": "Jonas Macedo",
+    "time_id": 121,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 11313,
+    "nome": "Luan Farias",
+    "time_id": 113,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 10423,
+    "nome": "Luan Guedes",
+    "time_id": 104,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 12203,
+    "nome": "Luan Nogueira",
+    "time_id": 122,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 11522,
+    "nome": "Luan Rezende",
+    "time_id": 115,
+    "total": 1,
+    "vermelhos": 1
+   },
+   {
+    "jogador_id": 12217,
+    "nome": "Lucas Queiroga",
+    "time_id": 122,
+    "total": 1,
+    "vermelhos": 1
+   }
+  ]
+ },
+ "times": [
+  {
+   "time_id": 104,
+   "amarelos": 61,
+   "vermelhos": 5,
+   "jogos": 25,
+   "posse_media": 50.2
+  },
+  {
+   "time_id": 108,
+   "amarelos": 61,
+   "vermelhos": 3,
+   "jogos": 25,
+   "posse_media": 49.0
+  },
+  {
+   "time_id": 129,
+   "amarelos": 60,
+   "vermelhos": 0,
+   "jogos": 24,
+   "posse_media": 53.8
+  },
+  {
+   "time_id": 103,
+   "amarelos": 58,
+   "vermelhos": 2,
+   "jogos": 25,
+   "posse_media": 50.8
+  },
+  {
+   "time_id": 106,
+   "amarelos": 57,
+   "vermelhos": 1,
+   "jogos": 24,
+   "posse_media": 58.2
+  },
+  {
+   "time_id": 113,
+   "amarelos": 53,
+   "vermelhos": 3,
+   "jogos": 24,
+   "posse_media": 50.1
+  },
+  {
+   "time_id": 109,
+   "amarelos": 53,
+   "vermelhos": 3,
+   "jogos": 24,
+   "posse_media": 47.6
+  },
+  {
+   "time_id": 127,
+   "amarelos": 52,
+   "vermelhos": 3,
+   "jogos": 25,
+   "posse_media": 47.7
+  },
+  {
+   "time_id": 130,
+   "amarelos": 52,
+   "vermelhos": 2,
+   "jogos": 25,
+   "posse_media": 49.6
+  },
+  {
+   "time_id": 112,
+   "amarelos": 52,
+   "vermelhos": 1,
+   "jogos": 25,
+   "posse_media": 51.5
+  },
+  {
+   "time_id": 132,
+   "amarelos": 52,
+   "vermelhos": 1,
+   "jogos": 24,
+   "posse_media": 51.1
+  },
+  {
+   "time_id": 123,
+   "amarelos": 50,
+   "vermelhos": 1,
+   "jogos": 24,
+   "posse_media": 51.0
+  },
+  {
+   "time_id": 102,
+   "amarelos": 47,
+   "vermelhos": 3,
+   "jogos": 24,
+   "posse_media": 51.9
+  },
+  {
+   "time_id": 125,
+   "amarelos": 46,
+   "vermelhos": 4,
+   "jogos": 25,
+   "posse_media": 47.7
+  },
+  {
+   "time_id": 120,
+   "amarelos": 46,
+   "vermelhos": 2,
+   "jogos": 24,
+   "posse_media": 55.5
+  },
+  {
+   "time_id": 122,
+   "amarelos": 45,
+   "vermelhos": 3,
+   "jogos": 25,
+   "posse_media": 46.3
+  },
+  {
+   "time_id": 126,
+   "amarelos": 43,
+   "vermelhos": 3,
+   "jogos": 23,
+   "posse_media": 46.6
+  },
+  {
+   "time_id": 115,
+   "amarelos": 42,
+   "vermelhos": 2,
+   "jogos": 25,
+   "posse_media": 51.0
+  },
+  {
+   "time_id": 121,
+   "amarelos": 41,
+   "vermelhos": 2,
+   "jogos": 24,
+   "posse_media": 48.6
+  },
+  {
+   "time_id": 124,
+   "amarelos": 34,
+   "vermelhos": 3,
+   "jogos": 24,
+   "posse_media": 41.9
+  }
+ ]
+}

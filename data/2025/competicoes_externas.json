@@ -1,0 +1,47 @@
+{
+ "libertadores": {
+  "nome": "Libertadores",
+  "final_jogo_unico": true,
+  "participantes": [],
+  "chaveamento": null,
+  "situacao": {},
+  "status": "definido",
+  "fase": "Final",
+  "campeao": 115302232746935,
+  "vice": 152724060434291,
+  "campeao_nome": "Flamengo",
+  "vice_nome": "Palmeiras",
+  "temporada": 2025,
+  "fonte": "manual (overrides.json)"
+ },
+ "copa_do_brasil": {
+  "nome": "Copa do Brasil",
+  "final_jogo_unico": false,
+  "participantes": [],
+  "chaveamento": null,
+  "situacao": {},
+  "status": "definido",
+  "fase": "Final",
+  "campeao": 92202052648452,
+  "vice": 8586170774291,
+  "campeao_nome": "Corinthians",
+  "vice_nome": "Vasco",
+  "temporada": 2025,
+  "fonte": "manual (overrides.json)"
+ },
+ "sulamericana": {
+  "nome": "Sul-Americana",
+  "final_jogo_unico": true,
+  "participantes": [],
+  "chaveamento": null,
+  "situacao": {},
+  "status": "definido",
+  "fase": "Final",
+  "campeao": "EXT",
+  "vice": 152357649177991,
+  "campeao_nome": "Lanús (ARG)",
+  "vice_nome": "Atlético-MG",
+  "temporada": 2025,
+  "fonte": "manual (overrides.json)"
+ }
+}

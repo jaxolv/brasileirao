@@ -1,0 +1,297 @@
+{
+ "_leia_me": "Cadastro dos clubes pelo código do FlashScore (o mesmo do endereço /equipe/<nome>/<código>/). O nome vem do FlashScore; para trocá-lo use config/overrides.json -> clubes. Aqui ficam sigla, estádio, cidade (UF) e cores. 'fora_do_banco' lista clubes que ainda não jogaram a Série A no banco (ex.: promovidos da Série B): preencha 'flashscore_id' quando souber o código, para o id não mudar quando o clube estrear.",
+ "clubes": {
+  "xUT0Bp8o": {
+   "nome_fonte": "América-MG",
+   "sigla": "AME",
+   "estadio": null,
+   "cidade": null,
+   "cores": null
+  },
+  "UoAxb1Tq": {
+   "nome_fonte": "Athletico-PR",
+   "sigla": "CAP",
+   "estadio": "Estádio Joaquim Américo Guimarães",
+   "cidade": "PR",
+   "cores": [
+    "Black",
+    "White",
+    "Red"
+   ]
+  },
+  "8M0mP8nt": {
+   "nome_fonte": "Atlético-GO",
+   "sigla": "ACG",
+   "estadio": null,
+   "cidade": null,
+   "cores": null
+  },
+  "hGLC5Bah": {
+   "nome_fonte": "Atlético-MG",
+   "sigla": "CAM",
+   "estadio": "Estádio Raimundo Sampaio",
+   "cidade": "MG",
+   "cores": [
+    "Black",
+    "White"
+   ]
+  },
+  "rPzY7fWt": {
+   "nome_fonte": "Avaí",
+   "sigla": "AVA",
+   "estadio": null,
+   "cidade": null,
+   "cores": null
+  },
+  "UeD7XtzM": {
+   "nome_fonte": "Bahia",
+   "sigla": "BAH",
+   "estadio": "Estádio Governador Roberto Santos",
+   "cidade": "BA",
+   "cores": [
+    "Blue",
+    "White",
+    "Red"
+   ]
+  },
+  "jXzWoWa5": {
+   "nome_fonte": "Botafogo",
+   "sigla": "BOT",
+   "estadio": "Estádio Nilton Santos",
+   "cidade": "RJ",
+   "cores": [
+    "Black",
+    "White"
+   ]
+  },
+  "p0JrJCV5": {
+   "nome_fonte": "Ceará",
+   "sigla": "CEA",
+   "estadio": null,
+   "cidade": null,
+   "cores": null
+  },
+  "jcQV3XP6": {
+   "nome_fonte": "Chapecoense",
+   "sigla": "CHA",
+   "estadio": "Arena Condá",
+   "cidade": "SC",
+   "cores": [
+    "Green",
+    "White"
+   ]
+  },
+  "QBGfQbSe": {
+   "nome_fonte": "Corinthians",
+   "sigla": "COR",
+   "estadio": "Neo Química Arena",
+   "cidade": "SP",
+   "cores": [
+    "Black",
+    "White"
+   ]
+  },
+  "KGO4pUqO": {
+   "nome_fonte": "Coritiba",
+   "sigla": "CTB",
+   "estadio": "Estádio Major Antônio Couto Pereira",
+   "cidade": "PR",
+   "cores": [
+    "Green",
+    "White"
+   ]
+  },
+  "48b7cubd": {
+   "nome_fonte": "Criciúma",
+   "sigla": "CRI",
+   "estadio": null,
+   "cidade": null,
+   "cores": null
+  },
+  "0SwtclaU": {
+   "nome_fonte": "Cruzeiro",
+   "sigla": "CRU",
+   "estadio": "Estádio Governador Magalhães Pinto",
+   "cidade": "MG",
+   "cores": [
+    "Blue",
+    "White"
+   ]
+  },
+  "zVvjqDOo": {
+   "nome_fonte": "Cuiabá",
+   "sigla": "CUI",
+   "estadio": null,
+   "cidade": null,
+   "cores": null
+  },
+  "WjxY29qB": {
+   "nome_fonte": "Flamengo",
+   "sigla": "FLA",
+   "estadio": "Estadio Jornalista Mário Filho",
+   "cidade": "RJ",
+   "cores": [
+    "Red",
+    "Black",
+    "White"
+   ]
+  },
+  "EV9L3kU4": {
+   "nome_fonte": "Fluminense",
+   "sigla": "FLU",
+   "estadio": "Estadio Jornalista Mário Filho",
+   "cidade": "RJ",
+   "cores": [
+    "Maroon",
+    "Green",
+    "White"
+   ]
+  },
+  "42FbPIs2": {
+   "nome_fonte": "Fortaleza",
+   "sigla": "FOR",
+   "estadio": null,
+   "cidade": null,
+   "cores": null
+  },
+  "hfAZyE0t": {
+   "nome_fonte": "Goiás",
+   "sigla": "GOI",
+   "estadio": null,
+   "cidade": null,
+   "cores": null
+  },
+  "E1EFmhVh": {
+   "nome_fonte": "Grêmio",
+   "sigla": "GRE",
+   "estadio": "Arena do Grêmio",
+   "cidade": "RS",
+   "cores": [
+    "Blue",
+    "Black",
+    "White"
+   ]
+  },
+  "tSCiHj0I": {
+   "nome_fonte": "Internacional",
+   "sigla": "INT",
+   "estadio": "Estádio José Pinheiro Borba",
+   "cidade": "RS",
+   "cores": [
+    "Red",
+    "White"
+   ]
+  },
+  "GS36K259": {
+   "nome_fonte": "Juventude",
+   "sigla": "JUV",
+   "estadio": null,
+   "cidade": null,
+   "cores": null
+  },
+  "pQ8ryEe7": {
+   "nome_fonte": "Mirassol",
+   "sigla": "MIR",
+   "estadio": "Estádio José Maria de Campos Maia",
+   "cidade": "SP",
+   "cores": [
+    "Green",
+    "Yellow"
+   ]
+  },
+  "hMn9FTbH": {
+   "nome_fonte": "Palmeiras",
+   "sigla": "PAL",
+   "estadio": "Allianz Parque",
+   "cidade": "SP",
+   "cores": [
+    "Green",
+    "White"
+   ]
+  },
+  "jwKvKhGa": {
+   "nome_fonte": "Red Bull Bragantino",
+   "sigla": "RBB",
+   "estadio": "Estádio Nabi Abi Chedid",
+   "cidade": "SP",
+   "cores": [
+    "White",
+    "Black"
+   ]
+  },
+  "2i0B6Zul": {
+   "nome_fonte": "Remo",
+   "sigla": "REM",
+   "estadio": "Estádio Estadual Jornalista Edgar Augusto Proença",
+   "cidade": "PA",
+   "cores": [
+    "Navy Blue",
+    "White"
+   ]
+  },
+  "n3QdnjFB": {
+   "nome_fonte": "Santos",
+   "sigla": "SAN",
+   "estadio": "Estádio Urbano Caldeira",
+   "cidade": "SP",
+   "cores": [
+    "Black",
+    "White"
+   ]
+  },
+  "QgP0oAUH": {
+   "nome_fonte": "São Paulo",
+   "sigla": "SPO",
+   "estadio": "Estádio do Morumbi",
+   "cidade": "SP",
+   "cores": [
+    "White",
+    "Red",
+    "Black"
+   ]
+  },
+  "KIBeGAFO": {
+   "nome_fonte": "Sport",
+   "sigla": "SPT",
+   "estadio": null,
+   "cidade": null,
+   "cores": null
+  },
+  "2RABlYFn": {
+   "nome_fonte": "Vasco",
+   "sigla": "VAS",
+   "estadio": "Estádio Club de Regatas Vasco da Gama",
+   "cidade": "RJ",
+   "cores": [
+    "Black",
+    "White"
+   ]
+  },
+  "8bSbHipn": {
+   "nome_fonte": "Vitória",
+   "sigla": "VIT",
+   "estadio": "Estádio Manoel Barradas",
+   "cidade": "BA",
+   "cores": [
+    "Red",
+    "Black"
+   ]
+  }
+ },
+ "fora_do_banco": [
+  {
+   "nome": "Novorizontino",
+   "sigla": "NOV",
+   "flashscore_id": null,
+   "estadio": "Estádio Jorge Ismael de Biasi",
+   "cidade": "SP"
+  },
+  {
+   "nome": "Vila Nova",
+   "sigla": "VIL",
+   "flashscore_id": null,
+   "estadio": "Estádio Onésio Brasileiro Alvarenga",
+   "cidade": "GO"
+  }
+ ]
+}
