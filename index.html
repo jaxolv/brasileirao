@@ -88,11 +88,8 @@ h3 { font-size: var(--fs-md); margin: var(--space-4) 0 var(--space-2); }
 @media (prefers-color-scheme: dark) { .selo-demo { background: #3a2e0a; color: #f8d77a; border-color: #7a5d12; } }
 .topo__ano { display: inline-flex; min-width: 0; max-width: 100%; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--text-2); font-weight: 600; }
 .topo__ano[hidden] { display: none; }
-.topo__ano select { font-weight: 700; color: var(--text); min-height: 36px; padding: 4px 8px; min-width: 0; }
-.topo__ano .btn { min-height: 36px; padding: 4px 12px; color: var(--text); }
+.topo__ano select { font-weight: 700; font-size: var(--fs-md); color: var(--text); min-height: 40px; padding: 4px 8px; border: 0; border-left: 1px solid var(--border); border-right: 1px solid var(--border); border-radius: 0; }
 [data-tema="escuro"] .selo-demo { background: #3a2e0a; color: #f8d77a; border-color: #7a5d12; }
-.topo__ano { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--text-2); font-weight: 600; }
-.topo__ano select { font-weight: 700; color: var(--text); min-height: 36px; padding: 4px 8px; }
 .selo-status { border-radius: 99px; padding: 1px 10px; font-size: var(--fs-xs); font-weight: 600; background: var(--accent-soft); color: var(--accent); }
 .selo-status--pre { background: var(--surface-2); color: var(--text-2); border: 1px dashed var(--border); }
 .selo-status--fim { background: var(--win-bg); color: var(--win); }
@@ -445,7 +442,7 @@ table.tab { border-collapse: separate; border-spacing: 0; width: 100%; font-size
   .bola, .pill, .selo { border: 1px solid CanvasText; }
 }
 @media print {
-  .abas, .barra-controles, .avisos, .guia { display: none; }
+  .abas, .barra-controles, .topo__ano .rodada-nav__seta, .avisos, .guia { display: none; }
   .app { display: block; }
   body { background: #fff; }
 }
@@ -459,8 +456,11 @@ table.tab { border-collapse: separate; border-spacing: 0; width: 100%; font-size
       <img class="topo__logo" src="icone.png" alt="" width="36" height="36">
       <h1 id="titulo">Painel do Brasileirão Série A</h1>
     </div>
-    <label class="topo__ano" id="rotulo-ano" hidden><span>Temporada</span>
-      <select id="sel-ano" aria-label="Escolher a temporada"></select></label>
+    <div class="topo__ano" id="rotulo-ano" role="group" aria-label="Temporada" hidden><label for="sel-ano">Temporada:</label>
+      <div class="rodada-nav__caixa">
+        <button type="button" class="rodada-nav__seta" id="ano-anterior" aria-label="Temporada anterior">‹</button>
+        <select id="sel-ano" aria-label="Escolher a temporada"></select>
+        <button type="button" class="rodada-nav__seta" id="ano-proximo" aria-label="Próxima temporada">›</button></div></div>
     <span class="selo-status" id="selo-status" hidden></span>
     <span class="topo__info" id="info-atualizacao">Carregando dados…</span>
     <span class="selo-demo" id="selo-demo" hidden>DADOS FICTÍCIOS (modo demo)</span>
@@ -1124,14 +1124,11 @@ var Core = (function () {
     if (salvo && anos.indexOf(salvo) >= 0) return Number(salvo);
     return Number(indice.padrao || anos[anos.length - 1]);
   }
-  var STATUS_TEMPORADA = { encerrada: 'encerrada', em_andamento: 'em andamento', pre_temporada: 'pré-temporada' };
   function seletorAno(indice, ano) {
     var sel = document.getElementById('sel-ano');
     limpar(sel);
     (indice.anos || []).slice().reverse().forEach(function (a) {
-      var txt = a.ano + ' — ' + (STATUS_TEMPORADA[a.status] || a.status) + (a.campeao ? ' (campeão: ' + a.campeao + ')' : '') +
-        (a.status === 'em_andamento' ? ' (rodada ' + a.rodada_atual + ')' : '');
-      sel.appendChild(el('option', { value: a.ano, texto: txt }));
+      sel.appendChild(el('option', { value: a.ano, texto: a.ano }));
     });
     sel.value = ano;
     document.getElementById('rotulo-ano').hidden = (indice.anos || []).length < 1;
@@ -1141,7 +1138,7 @@ var Core = (function () {
       location.href = location.pathname + '?ano=' + novo + location.hash;
     }
     sel.addEventListener('change', function () { abrir(sel.value); });
-    // setas ◀ ▶, como na troca de rodada dos Palpites; nas pontas da lista ficam desativadas
+    // setas ‹ ›, como na troca de rodada da aba Tabela; nas pontas da lista ficam desativadas
     var anos = (indice.anos || []).map(function (a) { return Number(a.ano); }).sort(function (a, b) { return a - b; });
     [['ano-anterior', -1], ['ano-proximo', 1]].forEach(function (par) {
       var b = document.getElementById(par[0]), destino = anos[anos.indexOf(Number(ano)) + par[1]];
