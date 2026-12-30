@@ -41,6 +41,25 @@ process.stdout.write(JSON.stringify(saida));
     return json.loads(res.stdout)
 
 
+def test_percentuais_exibidos_somam_100():
+    rnd = random.Random(11)
+    trios = [[0.5363, 0.2469, 0.2168], [1 / 3, 1 / 3, 1 / 3], [1, 0, 0]]
+    for _ in range(2000):
+        x = [rnd.random() for _ in range(3)]
+        trios.append([v / sum(x) for v in x])
+    script = core_js_source() + """
+const trios = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+process.stdout.write(JSON.stringify(trios.map(t => Core.percentuais100(t, 1))));
+"""
+    res = subprocess.run([NODE, "-e", script], input=json.dumps(trios), capture_output=True, text=True, timeout=60)
+    assert res.returncode == 0, res.stderr
+    saida = json.loads(res.stdout)
+    assert saida[0] == [53.6, 24.7, 21.7]
+    for t, s in zip(trios, saida):
+        assert sum(round(10 * v) for v in s) == 1000
+        assert all(abs(v - 100 * p) < 0.1 + 1e-6 for v, p in zip(s, t))
+
+
 def temporada_aleatoria(rnd, times, n):
     partidas = []
     for pid in range(1, n + 1):

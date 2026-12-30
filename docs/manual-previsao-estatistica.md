@@ -253,7 +253,7 @@ Em qualquer uma:
 
 **Escolher uma rodada passada.** O seletor **Rodada**, no topo da seção, leva o painel inteiro para como estava depois daquela rodada:
 
-- **Próximos jogos** mostra a previsão dos jogos que faltavam e, ao lado, o placar que aconteceu (✓ acertou o resultado, ✗ errou).
+- **Próximos jogos** mostra a previsão dos jogos que faltavam e, ao lado, o placar que aconteceu, com ✓ (saiu o resultado mais provável: vitória do mandante, empate ou vitória do visitante) ou ✗ (saiu outro resultado).
 - **Temporada** e **Cenários** partem da tabela e da força dos clubes naquele momento.
 - **Evolução**, **Histórico**, **Laboratório** e **Qualidade** contam só até aquela rodada.
 - A escolha vale também para Tabela, Confrontos e Histórico de posição, e **continua ao trocar de temporada**. É o jeito mais rápido de comparar dois anos na mesma altura do campeonato. **Palpites** não muda.
@@ -265,26 +265,15 @@ As previsões de 2022 a 2026 foram **reconstruídas**: cada uma usa só o que se
 
 **Para que serve:** ver as chances de cada jogo de uma rodada.
 
-**Como usar:** escolha a rodada com **‹** e **›**, ou clique no número para ver todas as rodadas. Os jogos aparecem numa lista em duas colunas, cada um com um resumo: times, data, barra de chances e placar mais provável. **Clique num jogo** para abrir os detalhes logo abaixo dele (clique de novo para fechar):
+**Como usar:** escolha a rodada com **‹** e **›**, ou clique no número para ver todas as rodadas. Os jogos aparecem numa lista em duas colunas, cada um com um resumo: times, data e barra de chances. **Clique num jogo** para abrir os detalhes logo abaixo dele (clique de novo para fechar):
 
 | Item | O que significa |
 |---|---|
-| **Barra colorida** | Azul = vitória do mandante, cinza = empate, laranja = vitória do visitante. A largura de cada parte é a chance. |
+| **Barra colorida** | Azul = vitória do mandante, cinza = empate, laranja = vitória do visitante. A largura de cada parte é a chance. Os três números têm uma casa decimal e somam sempre 100,0%. |
 | **Gols esperados** (ex.: 1,60 x 1,00) | A média de gols de cada time nesse jogo (λ). |
-| **Placar mais provável** | O placar **isolado** com maior chance. Veja o alerta logo abaixo. |
 | **Selo de confiança** | **Alta:** os dois clubes têm 10+ jogos no campeonato e a fonte de dados está completa.<br>**Média:** 4 a 9 jogos, ou falta algum dado.<br>**Baixa:** menos de 4 jogos; a previsão se apoia quase só nos anos anteriores. |
-| **Top 5 placares** | Os cinco placares mais prováveis. |
 | **Retrospecto** | Os últimos confrontos entre os dois, contados do ponto de vista do mandante (V/E/D). |
 | **Explicação por fator** | Botão que abre a "cascata", explicada logo abaixo. |
-
-> **Por que o placar mais provável costuma ser 1x1, mesmo com um favorito claro?**
-> Exemplo real do modelo: gols esperados de **1,60 x 1,00**.
-> - O mandante tem **51%** de chance de vencer, contra 26% de empate e 23% de derrota.
-> - Mesmo assim, o placar isolado mais provável é **1x1 (12%)**.
->
-> A explicação: a vitória do mandante se espalha por vários placares (1x0 com 11%, 2x0 com 10%, 2x1 com 10%, 3x1…), e somados eles passam de 50%. O empate concentra boa parte da sua chance num placar só, o 1x1.
->
-> **Para saber quem é o favorito, olhe a barra, não o placar.**
 
 **A cascata ("Explicação por fator")** mostra quanto cada fator mudou a chance de vitória do mandante:
 
@@ -373,9 +362,10 @@ A tela tem três cartões.
 
 **Para que serve:** ver como as chances mudaram **rodada a rodada**.
 
-São três gráficos: **Título**, **Vaga na Libertadores (qualquer fase)** e **Rebaixamento**. Cada ponto é o último cálculo salvo naquela rodada.
+Aparece um gráfico por vez. Use as setas **‹** e **›** para trocar, nesta ordem: **Título**, **Vaga na Libertadores (qualquer fase)**, **Vaga na Libertadores (fase de grupos)**, **Vaga na pré-Libertadores**, **Vaga na Sul-Americana** e **Rebaixamento**. Cada ponto é o último cálculo salvo naquela rodada.
 
-- **Escolher clubes:** clique nos brasões acima dos gráficos para escolher quem destacar. Começa com os 3 primeiros e os 3 últimos da tabela.
+- **Vagas pelas copas:** os gráficos de vaga contam os classificados pela tabela e pelas copas. Com a temporada encerrada, o último ponto é a classificação final, já com as copas. Nas rodadas anteriores, a copa só conta a partir da data em `vale_desde` (`config/overrides.json`); sem a data, a vaga dela fica reservada e não entra na chance de nenhum clube.
+- **Escolher clubes:** clique nos brasões acima do gráfico para escolher quem destacar. Começa com os 3 primeiros e os 3 últimos da tabela.
 - **Trechos tracejados:** foram **reconstruídos depois**, com os dados da época. Não são previsões feitas ao vivo.
 - **Clique numa rodada do gráfico:** aparece **"O que mudou na rodada N"**, com:
   - as 8 maiores mudanças de chance;
@@ -389,7 +379,7 @@ São três gráficos: **Título**, **Vaga na Libertadores (qualquer fase)** e **
 
 Cada previsão fica congelada antes do apito e, quando o jogo termina, é comparada com o resultado.
 
-**Filtros:**
+**Filtros** (clique em **"O modelo está acertando?"** para abrir; o bloco começa recolhido):
 
 | Filtro | Opções |
 |---|---|
@@ -401,12 +391,11 @@ Cada previsão fica congelada antes do apito e, quando o jogo termina, é compar
 
 **O que aparece:**
 
-- **Resumo da rodada** e **Acumulado da temporada:** acerto, placares exatos, Brier e log loss, comparados com duas "bases" simples. Tudo isso é explicado na [seção 7](#7-como-saber-se-o-modelo-está-acertando).
-- **Cartões dos jogos:**
-  - ✓ ou ✗;
+- **Acumulado da temporada** e **Resumo da rodada** (recolhível, no fim da aba): acerto, Brier e log loss, comparados com duas "bases" simples. Tudo isso é explicado na [seção 7](#7-como-saber-se-o-modelo-está-acertando).
+- **Jogos da rodada**, na mesma disposição de "Próximos jogos" (clique no jogo para abrir os detalhes):
   - a barra prevista;
-  - o placar previsto × o placar real;
-  - o botão **"Explicação da época"**, que mostra a cascata como ela era antes do jogo.
+  - o placar real, com ✓ se saiu o resultado mais provável (vitória do mandante, empate ou vitória do visitante) ou ✗ se saiu outro;
+  - nos detalhes, o Brier, a confiança, a versão do modelo e o botão **"Explicação da época"**, que mostra a cascata como ela era antes do jogo.
 - **Gráfico "% de acerto acumulado por rodada":** o modelo × "só Elo" × "sempre mandante". Se você fez palpites na seção **Palpites** antes dos jogos, eles aparecem como uma linha a mais. Dá para disputar com o modelo.
 - **Calibração:** explicada na [seção 7](#7-como-saber-se-o-modelo-está-acertando). Aparece a partir de 50 jogos encerrados.
 - **Pontos esperados × conquistados:**
@@ -483,7 +472,7 @@ Exemplo de leitura: "meu time está dentro da faixa dos rebaixados na rodada 20"
 
 **Resultados:**
 
-- **Cartões** com o acerto, o Brier e o log loss de quatro métodos: **seus pesos**, **modelo original**, **só Elo** e **sempre mandante**. Há também um cartão com os placares exatos acertados.
+- **Cartões** com o acerto, o Brier e o log loss de quatro métodos: **seus pesos**, **modelo original**, **só Elo** e **sempre mandante**.
 - **Gráfico do acerto acumulado** por rodada.
 - **Tabela rodada a rodada:** **verde** = seus pesos foram melhores que o original naquela rodada; **vermelho** = piores.
 
@@ -604,14 +593,13 @@ Faça os seus palpites na seção **Palpites** **antes** dos jogos. Depois, em *
 ## 9. Armadilhas de interpretação
 
 1. **"Deu 70% e perdeu, o modelo é ruim."** Não necessariamente: 70% quer dizer perder 3 em cada 10. Julgue por muitos jogos.
-2. **"O placar mais provável é 1x1, então vai empatar."** Não. O placar isolado mais provável quase sempre é 1x1 ou 1x0, mesmo com um favorito claro. Olhe a barra ([seção 6.1](#61-próximos-jogos)).
-3. **"Subiu de 2% para 4%, dobrou!"** Em termos relativos, sim, mas são só 2 p.p. e continua muito improvável. Chances pequenas oscilam muito com pouca coisa.
-4. **"No começo do campeonato o modelo ignora que meu time está voando."** É de propósito (encolhimento). Com 3 ou 4 jogos, o passado ainda pesa muito ([seção 3.6](#36-últimos-anos-prior)).
-5. **"A régua diz 95%, então está garantido."** A régua só olha pontos e número de jogos, não a força do time nem a tabela de jogos que falta. E um **n** pequeno deixa o número instável.
-6. **"Ajustei os pesos no laboratório e o acerto foi a 60%!"** Cuidado com o sobreajuste: confirme no backtest.
-7. **"23,4% é diferente de 24,1%."** Com a margem de erro da simulação (±1 p.p.), não é.
-8. **"Os números não somam 100%."** É arredondamento: cada número é mostrado sem casas decimais, ou com uma.
-9. **"A chance de Libertadores do meu time é alta."** Confira a coluna **"da Lib. via copas"**. Se uma boa parte vem das copas, ela depende de resultados que o modelo prevê de forma bem simples.
+2. **"Subiu de 2% para 4%, dobrou!"** Em termos relativos, sim, mas são só 2 p.p. e continua muito improvável. Chances pequenas oscilam muito com pouca coisa.
+3. **"No começo do campeonato o modelo ignora que meu time está voando."** É de propósito (encolhimento). Com 3 ou 4 jogos, o passado ainda pesa muito ([seção 3.6](#36-últimos-anos-prior)).
+4. **"A régua diz 95%, então está garantido."** A régua só olha pontos e número de jogos, não a força do time nem a tabela de jogos que falta. E um **n** pequeno deixa o número instável.
+5. **"Ajustei os pesos no laboratório e o acerto foi a 60%!"** Cuidado com o sobreajuste: confirme no backtest.
+6. **"23,4% é diferente de 24,1%."** Com a margem de erro da simulação (±1 p.p.), não é.
+7. **"Os números não somam 100%."** Vitória, empate e derrota de um jogo somam sempre 100,0%. Nas outras listas pode sobrar ou faltar um pouco: cada número é arredondado sozinho. E título, Libertadores e queda são chances independentes, que não precisam somar 100%.
+8. **"A chance de Libertadores do meu time é alta."** Confira a coluna **"da Lib. via copas"**. Se uma boa parte vem das copas, ela depende de resultados que o modelo prevê de forma bem simples.
 
 ---
 

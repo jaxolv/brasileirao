@@ -263,7 +263,7 @@ Manual completo da Previsão estatística, para quem não é da área de estatí
 - **"Ver tabela" com textos mais curtos:** "Atual" (antes "Atual (todos os jogos encerrados)") e "Após rodada N" (antes "Como estava após a rodada N").
 - **Histórico de posição:** todos os clubes vêm destacados por padrão, com paleta de 20 cores, e o usuário desmarca os que não quer ver. Novo botão "Destacar todos". Rótulos com escudo e posição atual de todos os clubes à direita do gráfico (antes, só os destacados).
 - **Confrontos:** brasões organizados em duas prateleiras de 10, na ordem da tabela, com posição, pontos e faixa da zona em cada cartão.
-- **Previsão estatística:** tooltips ⓘ explicando os cálculos (probabilidades, gols esperados, placar mais provável, confiança, retrospecto, explicação por fator, colunas da simulação, mapa de posições, pesos, métricas de acerto, calibração, régua e backtest) e rodapé "Como os cálculos são feitos", com os valores atuais do modelo.
+- **Previsão estatística:** tooltips ⓘ explicando os cálculos (probabilidades, gols esperados, confiança, retrospecto, explicação por fator, colunas da simulação, mapa de posições, pesos, métricas de acerto, calibração, régua e backtest) e rodapé "Como os cálculos são feitos", com os valores atuais do modelo.
 
 ## 5. Fonte de dados
 
