@@ -22,7 +22,7 @@ GLOBAIS = ["data/temporadas.json", "data/escudos.json", "config/vagas.json"]
 POR_ANO = [
     "meta.json", "times.json", "partidas.json", "competicoes_externas.json", "artilheiros.json", "assistencias.json",
     "cartoes.json", "desfalques.json", "forma_externa.json", "historico_anos.json", "modelo_saida.json",
-    "historico_probabilidades.json", "historico_previsoes.json", "historico_temporadas.json", "qualidade_modelo.json",
+    "historico_probabilidades.json", "historico_previsoes.json", "historico_temporadas.json", "qualidade_modelo.json", "modelo_rodadas.json",
 ]
 
 

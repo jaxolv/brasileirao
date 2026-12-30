@@ -32,6 +32,14 @@ def test_demo_gera_contrato(tmp_path):
         probs = ler(pasta / "historico_probabilidades.json")
         rodadas = sorted({s["rodada"] for s in probs["snapshots"]})
         assert rodadas == list(range(1, meta["rodada_atual"] + 1))  # uma linha por rodada, sem buracos
+        # o modelo de cada rodada: jogos que faltavam + os já encerrados até ela = 380
+        mr = ler(pasta / "modelo_rodadas.json")
+        assert set(map(str, range(1, meta["rodada_atual"]))) <= set(mr["rodadas"])
+        for r in ("1", "10"):
+            foto = mr["rodadas"][r]
+            assert len(foto["partidas"]) == sum(1 for p in partidas if p["rodada"] > int(r) or p["status"] != "encerrado")
+            assert all(len(v[0]) == 2 * len(mr["fatores"]) for v in foto["partidas"].values())
+            assert abs(sum(c[0][0] for c in foto["clubes"].values()) - 1) < 0.01  # um campeão por simulação
         indice = ler(tmp_path / "temporadas.json")
         assert [a["ano"] for a in indice["anos"]] == [2026]
         # segunda execução sem mudanças não duplica snapshot (idempotente)

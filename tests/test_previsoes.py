@@ -58,3 +58,26 @@ def test_snapshot_idempotente():
     assert acrescentar_snapshot(hist, snap) is True
     assert acrescentar_snapshot(hist, dict(snap)) is False
     assert acrescentar_snapshot(hist, dict(snap, chave="def", gerado_em="y")) is True
+
+
+# ------------------------------------------------------------ rodadas passadas
+
+def test_copas_so_entram_na_reconstrucao_a_partir_da_data():
+    from competicoes import copas_conhecidas
+    comps = {"libertadores": {"status": "definido", "campeao": 1, "vale_desde": "2025-11-29"},
+             "copa_do_brasil": {"status": "definido", "campeao": 2},
+             "sulamericana": {"status": "indefinido", "participantes": []}}
+    assert set(copas_conhecidas(comps, "2025-08-01")) == {"sulamericana"}
+    assert set(copas_conhecidas(comps, "2025-11-29")) == {"libertadores", "sulamericana"}
+
+
+def test_modelo_da_rodada_nao_guarda_foto_contaminada():
+    from modelo_rodadas import guardar_rodada, ler_rodadas
+    saida = {"partidas": {"9": {}}}
+    partidas = [{"id": 1, "rodada": 6, "status": "encerrado", "data_utc": "2027-01-01T00:00:00Z"}]
+    dados = ler_rodadas(None, 2027, "real", "x")
+    assert not guardar_rodada(dados, saida, partidas, 5, False)          # já há jogo da rodada 6 encerrado
+    assert not guardar_rodada(dados, {"partidas": {}}, partidas, 38, False)  # nada por jogar
+    assert not guardar_rodada(dados, saida, [], 0, False)                # pré-temporada
+    assert dados["rodadas"] == {}
+    assert ler_rodadas({**dados, "temporada": 2026}, 2027, "real", "x")["temporada"] == 2027

@@ -33,7 +33,7 @@ from dotenv import load_dotenv
 
 import utils
 from classificacao import classificar
-from competicoes import aplicar_overrides
+from competicoes import aplicar_overrides, copas_conhecidas
 from desfalques import montar_desfalques
 from escudos import atualizar_escudos, processar_imagem
 from estatisticas import montar_estatisticas
@@ -43,6 +43,7 @@ from historico_temporadas import (construir as construir_historico, gravar_ano, 
 from modelo import Insumos, Modelo
 from previsoes import (acrescentar_snapshot, atualizar_previsoes, chave_dados, frequencias_mando,
                        novo_snapshot)
+from modelo_rodadas import ARQUIVO as MODELO_RODADAS, guardar_rodada, ler_rodadas
 from prob_historica import ALVOS, combinar, p_hist_atual, treinar_com_cache
 from providers import ErroProvedor, LimiteDiarioAtingido, criar_provedor
 from providers.flashscore import id_num
@@ -201,7 +202,7 @@ def partidas_ate_data(partidas: list[dict], agora) -> list[dict]:
 # ------------------------------------------------------------ pipeline
 
 class Pipeline:
-    def __init__(self, args, ano: int):
+    def __init__(self, args, ano: int, provedor=None):
         self.args = args
         self.ano = ano
         utils.usar_temporada(ano)
@@ -211,7 +212,7 @@ class Pipeline:
         self.cfg_temporadas = read_json(utils.config_path("temporadas.json"), {}) or {}
         self.overrides = read_json(utils.config_path("overrides.json"), {}) or {}
         nome = "demo" if args.demo else args.provedor
-        self.provedor = criar_provedor(nome, ano, self.cfg_provedor, forcar=args.forcar, rodada_demo=args.demo_rodada)
+        self.provedor = provedor or criar_provedor(nome, ano, self.cfg_provedor, forcar=args.forcar, rodada_demo=args.demo_rodada)
         self.agora = self.provedor.agora
         self.modo = "demo" if args.demo else "real"
         self.avisos: list[str] = []
@@ -323,6 +324,7 @@ class Pipeline:
         saida = self.simular_e_registrar(modelo, partidas, times, comps, self.rodada_atual, self.agora,
                                          reconstruido=False, n=a.simulacoes or self.cfg_modelo["simulacao"]["n"])
         self.gravar("modelo_saida.json", saida, compacto=True)
+        self.guardar_modelo_da_rodada(saida, partidas, self.rodada_atual, reconstruido=False)
         self.guardar_como_historico(partidas, times)
         return self.gravar_meta(info, validacao, modelo)
 
@@ -514,8 +516,19 @@ class Pipeline:
         saida["rodada"] = rodada
         return saida
 
-    def reconstruir(self, partidas, historico, times, comps, registro):
+    def ler_modelo_rodadas(self) -> dict:
+        return ler_rodadas(self.ler(MODELO_RODADAS), self.ano, self.modo, self.provedor.nome)
+
+    def guardar_modelo_da_rodada(self, saida, partidas, rodada, reconstruido) -> None:
+        """Guarda o modelo como estava após a rodada (o site usa quando a pessoa escolhe uma rodada passada)."""
+        rodadas = self.ler_modelo_rodadas()
+        if guardar_rodada(rodadas, saida, partidas, rodada, reconstruido):
+            self.gravar(MODELO_RODADAS, rodadas, compacto=True)
+
+    def reconstruir(self, partidas, historico, times, comps, registro, completar=False):
         """Recalcula as rodadas passadas usando só o que se sabia em cada uma.
+
+        `completar`: não cria outra versão das previsões de jogos que já têm previsão registrada.
 
         No modo demo isso simula a temporada sendo acompanhada desde o início
         (os resultados fictícios só são 'revelados' depois de cada previsão).
@@ -523,10 +536,13 @@ class Pipeline:
         rotulo = self.modo != "demo"
         hist_prob = self.ler_hist_prob()
         ja_tem = {s["rodada"] for s in hist_prob.get("snapshots", [])}
+        versao = Modelo(self.cfg_modelo).versao
+        tem_modelo = {int(r) for r, d in self.ler_modelo_rodadas()["rodadas"].items() if d["versao"] == versao}
         n = self.cfg_modelo["simulacao"]["n_reconstrucao"]
         if self.args.simulacoes:
             n = min(n, self.args.simulacoes)
         registro = registro or {"registros": [], "versoes": {}}
+        ja_previstos = {x["partida_id"] for x in registro["registros"]} if completar else set()
         reais = {p["id"]: p for p in partidas}
         for r in range(0, self.rodada_atual):
             vista = partidas_ate_rodada(partidas, r)
@@ -540,16 +556,22 @@ class Pipeline:
             if inicio_prox:
                 agora_r = min(agora_r, min(inicio_prox) - timedelta(hours=1))
             conhecidas = partidas_ate_data(vista, agora_r)
+            # só jogos que já aconteceram de verdade: os futuros recebem a previsão "ao vivo" normal
+            proximas = [p for p in conhecidas if p.get("rodada") == r + 1 and reais[p["id"]]["status"] == STATUS_ENCERRADO
+                        and p["id"] not in ja_previstos]
+            simular_rodada = r >= 1 and (r not in ja_tem or r not in tem_modelo)
+            if not proximas and not simular_rodada:
+                continue  # nada falta nesta rodada
             ins = Insumos(partidas=conhecidas, historico=historico, temporada=self.ano, agora=agora_r, times=times,
                           forma_externa={}, desfalques={}, jogadores_partidas=self._jogadores_ate(conhecidas),
                           overrides=self.overrides, capacidades=self.provedor.capacidades, retrospectivo=True)
             modelo = Modelo(self.cfg_modelo).ajustar(ins)
-            # só jogos que já aconteceram de verdade: os futuros recebem a previsão "ao vivo" normal
-            proximas = [p for p in conhecidas if p.get("rodada") == r + 1 and reais[p["id"]]["status"] == STATUS_ENCERRADO]
             registro = atualizar_previsoes(registro, proximas, modelo, agora_r, self.base_mandante,
                                            reconstruido=rotulo, gerado_em=agora_r)
-            if r >= 1 and r not in ja_tem:
-                self.simular_e_registrar(modelo, vista, times, comps, r, agora_r, reconstruido=rotulo, n=n)
+            if simular_rodada:
+                saida = self.simular_e_registrar(modelo, vista, times, copas_conhecidas(comps, local_day(agora_r)), r, agora_r,
+                                                 reconstruido=rotulo, n=n, gravar_snapshot=r not in ja_tem)
+                self.guardar_modelo_da_rodada(saida, vista, r, reconstruido=rotulo)
         return registro
 
     def _jogadores_ate(self, vista) -> dict:

@@ -151,3 +151,17 @@ def aplicar_overrides(competicoes: dict, overrides: dict, ano: int | None = None
                               **{k: v for k, v in manual.items() if not k.startswith("_")},
                               "temporada": ano, "fonte": "manual (overrides.json)"}
     return competicoes
+
+
+def copas_conhecidas(competicoes: dict | None, dia: str | None) -> dict:
+    """Copas como se sabia em `dia` (aaaa-mm-dd), para reconstruir rodadas passadas.
+
+    Uma copa com resultado (ou finalistas) só entra a partir do seu "vale_desde";
+    sem essa data, ou antes dela, fica indefinida. É a mesma regra que o site usa
+    na tabela de cada rodada (`copaValeEm` no index.html): sem isso, a previsão
+    da rodada 5 já saberia quem ganhou a Libertadores em novembro."""
+    out = {}
+    for chave, c in (competicoes or {}).items():
+        if c.get("status") not in ("definido", "final") or (c.get("vale_desde") and dia and str(c["vale_desde"])[:10] <= dia):
+            out[chave] = c
+    return out

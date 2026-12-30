@@ -138,6 +138,7 @@ O comando faz, em ordem:
 | Outra temporada | `python atualizar_painel.py --temporada 2027` |
 | Coletar sem mostrar o navegador | `--coletar --oculto` |
 | Recalcular as previsões das rodadas passadas | `python rodar_api.py --temporada 2026 --reconstruir` |
+| O mesmo, sem o banco (usa só o que já está em `data/`) | `python reconstruir_rodadas.py --temporada 2025` |
 | Calibrar o modelo nas temporadas passadas | `python backtest.py` (de vez em quando) |
 
 **Como funcionam os vários anos**
@@ -145,6 +146,7 @@ O comando faz, em ordem:
 - Cada ano tem a sua pasta `data/<ano>/` e entra no seletor do site. O ano aberto por padrão é o `"padrao"` de `config/temporadas.json`.
 - Os anos anteriores ao escolhido saem do banco e ficam compactos em `data/historico/<ano>.json` (o banco começa em 2022: `config/provedor.json` → `historico.inicio`). Uma temporada encerrada do próprio painel vira histórico automaticamente.
 - `--reconstruir` refaz as previsões de cada rodada já disputada **usando só o que se sabia antes dela**. Elas ficam marcadas como *reconstruídas (retrospectivas)*.
+- Escolher uma **rodada** no site leva todas as seções (menos Palpites) para como estavam depois dela. O modelo de cada rodada fica em `data/<ano>/modelo_rodadas.json` (cerca de 1 MB por temporada): a atualização normal grava a rodada atual, e `reconstruir_rodadas.py` completa as que faltarem.
 - **Temporada em andamento:** o banco só tem jogos disputados. Os confrontos que faltam (turno e returno) entram como agendados, com **rodada e data estimadas** (aviso na tela), até a temporada terminar.
 - **Pré-temporada:** enquanto o banco não tiver jogos do ano, os 20 clubes vêm de `config/temporadas.json`: os do ano-base, menos os que caíram (`saem`) e mais os que subiram (`entram`). Clubes que nunca jogaram a Série A no banco (ex.: Novorizontino, Vila Nova) ficam em `config/clubes.json` → `fora_do_banco`. A tabela de jogos é **provisória** e some sozinha quando os jogos chegarem ao banco.
 

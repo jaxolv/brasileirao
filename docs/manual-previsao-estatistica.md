@@ -249,13 +249,23 @@ Em qualquer uma:
 
 > **Atalho:** dá para abrir uma visão direto pelo endereço, colocando no fim do link `#previsao/` seguido do nome da visão. Os nomes são: `rodada`, `temporada`, `cenarios`, `evolucao`, `historico`, `regua`, `laboratorio` e `qualidade`. Exemplo: `#previsao/regua`.
 >
-> **Temporada encerrada:** a seção abre direto em **Histórico de previsões**, porque não há próximos jogos para prever.
+> **Temporada encerrada:** a seção abre direto em **Histórico de previsões**, porque não há próximos jogos para prever. Para ver o que o modelo dizia no meio do campeonato, escolha uma rodada.
+
+**Escolher uma rodada passada.** O seletor **Rodada**, no topo da seção, leva o painel inteiro para como estava depois daquela rodada:
+
+- **Próximos jogos** mostra a previsão dos jogos que faltavam e, ao lado, o placar que aconteceu (✓ acertou o resultado, ✗ errou).
+- **Temporada** e **Cenários** partem da tabela e da força dos clubes naquele momento.
+- **Evolução**, **Histórico**, **Laboratório** e **Qualidade** contam só até aquela rodada.
+- A escolha vale também para Tabela, Confrontos e Histórico de posição, e **continua ao trocar de temporada**. É o jeito mais rápido de comparar dois anos na mesma altura do campeonato. **Palpites** não muda.
+- Lesões e suspensões de rodadas passadas não ficam guardadas. Uma copa só conta para as vagas a partir da data em `vale_desde` (`config/overrides.json`); sem a data, aparece como indefinida.
+
+As previsões de 2022 a 2026 foram **reconstruídas**: cada uma usa só o que se sabia antes do jogo, mas o cálculo foi feito depois. A de 2022 é a mais fraca, porque a base não tem anos anteriores a ela.
 
 ### 6.1 Próximos jogos
 
 **Para que serve:** ver as chances de cada jogo de uma rodada.
 
-**Como usar:** escolha a rodada no seletor. Cada jogo aparece num cartão com:
+**Como usar:** escolha a rodada com **‹** e **›**, ou clique no número para ver todas as rodadas. Os jogos aparecem numa lista em duas colunas, cada um com um resumo: times, data, barra de chances e placar mais provável. **Clique num jogo** para abrir os detalhes logo abaixo dele (clique de novo para fechar):
 
 | Item | O que significa |
 |---|---|
@@ -502,7 +512,7 @@ Isso cria uma **versão nova** do modelo; as previsões antigas continuam guarda
 
 **Para que serve:** o "boletim" geral do modelo.
 
-- **Temporada atual:** as métricas das previsões feitas antes dos jogos.
+- **Temporada escolhida:** as métricas das previsões feitas antes dos jogos. Se todas foram reconstruídas depois, o título avisa.
 - **Backtest walk-forward:** aparece depois de rodar `python backtest.py`.
   - O script volta às temporadas passadas e prevê cada rodada usando **só o que se sabia antes dela**, como se fosse ao vivo.
   - Com isso, ele mede o modelo contra as bases simples e escolhe os pesos dos fatores "testáveis" (os quatro com "sim" na [tabela da seção 3](#3-o-que-o-modelo-considera-os-7-fatores)).
@@ -575,7 +585,7 @@ Abra **Cenários** e, em **"Fixar o resultado de uma partida futura"**, escolha 
 Em **Cenários**, use **"Marcar um jogador como desfalque"**, com "resto da temporada". Compare as chances.
 
 **…por que o modelo acha que o visitante é favorito.**
-Em **Próximos jogos**, clique em **"Explicação por fator"** no cartão do jogo e veja que fatores puxam para cada lado.
+Em **Próximos jogos**, clique no jogo para abrir os detalhes, depois em **"Explicação por fator"**, e veja que fatores puxam para cada lado.
 
 **…por que a chance do meu time despencou.**
 Em **Evolução**, clique na rodada da queda e leia **"O que mudou na rodada"**.
@@ -679,6 +689,7 @@ Os parâmetros são os mesmos da **Régua histórica** ([seção 6.6](#66-régua
 | Backtest e calibração | `backtest.py` (`python backtest.py --sem-ajuste` só mede, sem alterar nada) |
 | Previsões guardadas | `data/<ano>/historico_previsoes.json` |
 | Chances por rodada (Evolução) | `data/<ano>/historico_probabilidades.json` |
+| O modelo como estava em cada rodada | `data/<ano>/modelo_rodadas.json` |
 | Visão técnica resumida | `README.md`, seção 7 |
 
 > Mudar qualquer valor em `fatores`, `parametros` ou `combinacao` do `config/modelo.json` cria uma **nova versão** do modelo. As previsões antigas ficam guardadas com a versão em que foram feitas.
